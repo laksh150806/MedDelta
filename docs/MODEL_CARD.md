@@ -12,13 +12,13 @@ The browser runs multinomial logistic regression over unigram/bigram counts. Pyt
 - No patient records or proprietary datasets.
 - No pharmacist review of the training or evaluation data to date.
 - Explicit training and evaluation template families in `data/action-templates.json`.
-- The optional training environment is pinned in `requirements-training.txt`.
+- The optional scikit-learn version is pinned in `requirements-training.txt`.
 - Regenerate with `python scripts/train_action_model.py`.
 - Export parity tests compare JavaScript scores with Python reference scores.
 
 ## Evaluation and its limits
 
-`npm run evaluate` produces `docs/evaluation.json`. It covers 10 action cue families absent from classifier training, expanded into 30 fictional instructions, plus 16 unsupported instructions.
+`npm run evaluate` produces `research/reports/extraction-v2.json`. The original v0.5 output remains at `docs/evaluation.json`. It covers 10 action cue families absent from classifier training, expanded into 30 fictional instructions, plus 16 unsupported instructions.
 
 The current synthetic development results are 30/30 complete suggestions matching the fixture fields, 10/10 action cues classified as expected, and 16/16 unsupported lines rejected. The strict baseline covers none of the 30 expanded-language examples. **These examples deliberately exercise the new supported constructions. The parser was designed with those constructions in mind. This is not a blinded, independent, or clinically representative benchmark, and the result is not a claim of clinical accuracy.** The expanded extractor combines learned action classification with hand-written field rules; the improvement cannot be attributed solely to the model.
 

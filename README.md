@@ -4,9 +4,11 @@ A working medication-record comparison prototype. Open dated source records, ins
 
 ![MedDelta medication review workspace with fictional sample records](docs/preview.png)
 
-**Status:** Working v0.5 prototype with 63 automated behavioral tests, local printed-English OCR, PDF/photo import, a local action classifier, and source-linked extraction review. A frozen temporal benchmark and reviewer lab are included; pharmacist-reviewed validation is still pending.
+**Phase 1 review candidate v0.5.1.** All 79 automated tests passed. The existing developer-authored benchmarks are preserved. Updated runs are regression checks on previously seen examples. Pharmacist review and independent evaluation are pending.
 
-**Hosted demo:** https://meddelta-review.lakshnagori1508.chatgpt.site (private to the project owner). Everyone with this repository can run the same application locally.
+[Status and results](PROJECT_STATUS.md) · [Architecture](ARCHITECTURE.md) · [Research plan](RESEARCH_PLAN.md) · [Roadmap](MASTER_ROADMAP.md) · [Security](SECURITY.md) · [Ownership audit](docs/OWNERSHIP_AND_LICENSES.md) · [Changelog](CHANGELOG.md)
+
+**Hosted demo:** https://meddelta-review.lakshnagori1508.chatgpt.site (private to the project owner). The hosted version may differ from this branch.
 
 ## Run locally
 
@@ -18,12 +20,21 @@ cd MedDelta
 npm start
 ```
 
-Open http://localhost:3000. No package installation, API key, database, or paid service is needed. The hosted copy uses private Sites access. Google Fonts is an optional presentation dependency; system fonts are the fallback.
+Open http://localhost:3000. No package installation, API key, database, or paid service is needed. The hosted copy uses private Sites access. The local server binds to 127.0.0.1 and uses local assets and system fonts.
 
 ## Test
 
 ```sh
-npm test
+npm run verify
+```
+
+For headless browser checks, keep the local server running and use Python Playwright with system Chromium or Playwright Chromium in another terminal.
+
+```sh
+python scripts/smoke_pdf.py
+python scripts/smoke_ocr.py
+python scripts/smoke_validation.py
+python scripts/smoke_review.py
 ```
 
 ## What works
@@ -56,13 +67,13 @@ Change Metformin 500 mg orally twice daily.
 Stop Cetirizine.
 ```
 
-Matching uses the exact normalized medicine name, not brand-to-ingredient resolution. Written amounts are not automatically classified as strength or administered dose. Expanded wording such as `Please increase Metformin to 500 mg by mouth twice a day.` can be reviewed using **Source records → Review extraction**. Expanded suggestions and all instructions in OCR-derived records do not enter the comparison until the reviewer confirms them. OCR can omit or misread content; a completeness warning remains after field confirmation. Qualifiers outside the supported grammar are rejected rather than discarded. Missing route information remains unspecified. Document dates order evidence; clinical effective dates are not inferred. A later instruction does not automatically resolve an earlier conflict. Reviewer notes do not modify the original findings or certify safety.
+Matching uses the exact normalized medicine name, not brand-to-ingredient resolution. Comparison recognizes exact g/mg/mcg mass equivalence and retains the written amount and unit. Positive decimals can have up to nine integer and six fractional digits. Written amounts are not automatically classified as strength or administered dose. Expanded wording such as `Please increase Metformin to 500 mg by mouth twice a day.` can be reviewed using **Source records → Review extraction**. Expanded suggestions and all instructions in OCR-derived records do not enter the comparison until the reviewer confirms them. OCR can omit or misread content; a completeness warning remains after field confirmation. Unsupported qualifiers can lead to rejection or misinterpretation. Inspect every source line. Missing route information remains unspecified. Document dates order evidence; clinical effective dates are not inferred. A later instruction does not automatically resolve an earlier conflict. Reviewer notes do not modify the original findings or certify safety.
 
 Use only fictional or appropriately de-identified records. Exported files contain source text and notes. There is no server-side patient database or analytics. The site host still receives ordinary page requests.
 
 ## Architecture
 
-- `dist/engine.js`: pure parsing and temporal-comparison functions, sample cases.
+- `dist/engine.js`: strict parsing, compatibility API and sample cases. See `dist/temporal.js` for history rules and `dist/amounts.js` for exact mass comparison.
 - `dist/app.js`: browser workflow, extraction review, evidence panels, editing, notes, exports.
 - `dist/extraction.js`, `dist/review.js`: suggestions, field validation, and review provenance.
 - `dist/classifier.js`, `dist/action-model.js`: local model inference and exported weights.
@@ -82,7 +93,7 @@ Use only fictional or appropriately de-identified records. Exported files contai
 
 ## Next research milestone
 
-Use the new review kit to collect pharmacist judgments before revealing predictions, then document disagreements and adjudication. A second independent reviewer and a separately authored external test set would strengthen the evidence. Expanded-rule and language-model baselines remain future research comparisons. Handwriting, multilingual extraction, and broader medication matching remain future work.
+After owner review, use the [pharmacist protocol](docs/PHARMACIST_REVIEW.md) to collect independent judgments and plan a fresh, separately authored holdout. Local language models remain future work. Handwriting, multilingual extraction, and broader medication matching remain future work.
 
 See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for scope, evaluation design, prior work, and the semester plan.
 
@@ -131,6 +142,8 @@ npm run benchmark
 npm run benchmark:check
 ```
 
-On the 24 developer-authored evaluation packets, full history matches **20/24** proposed labels and the latest-pair baseline matches **18/24**. Both provide non-abstaining findings on **16/24** packets. The full-history method has **one wrong non-abstaining finding** (equivalent units), versus three for the baseline. Five abstentions correctly match insufficient-evidence labels; three miss clear expanded wording. These constructed cases are not independent clinical validation, and the reference labels still need pharmacist review.
+**Historical v0.5 results.** On the 24 developer-authored evaluation packets, full history matches **20/24** proposed labels and the latest-pair baseline matches **18/24**. Both provide non-abstaining findings on **16/24** packets. The full-history method has **one wrong non-abstaining finding** (equivalent units), versus three for the baseline. Five abstentions correctly match insufficient-evidence labels; three miss clear expanded wording. These constructed cases are not independent clinical validation, and the reference labels still need pharmacist review.
 
 Read [the protocol, metrics, known failures, and reviewer procedure](docs/VALIDATION_PROTOCOL.md). The [complete benchmark report](dist/validation/benchmark-report.json) preserves every result. The comparison algorithm was not tuned on this evaluation during v0.5.
+
+**Phase 1 regression.** Current strict full history matches 21/24 with 16/24 covered. Expanded predictions in the Node-only experiment remain unreviewed. The browser still requires confirmation. See [all variants, limitations and failure analysis](PROJECT_STATUS.md). The current commands write to `research/reports/`. To reproduce the exact original reports, use the [detached worktree instructions](RESEARCH_PLAN.md).
