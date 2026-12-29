@@ -1,0 +1,22 @@
+import {readFileSync, readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+
+const read = name => readFileSync(new URL('../' + name, import.meta.url));
+const historical = JSON.parse(read('research/v0.5.json'));
+function check(files, prefix = '') {
+  for (const [file, hash] of Object.entries(files)) {
+    assert.equal(createHash('sha256').update(read(prefix + file)).digest('hex'), hash, prefix + file);
+  }
+  console.log(Object.keys(files).length, prefix || 'historical v0.5', 'files verified');
+}
+check(historical.sha256);
+for (const vendor of ['pdfjs', 'tesseract']) {
+  const dir = 'dist/vendor/' + vendor + '/';
+  const manifest = JSON.parse(read(dir + 'VENDOR.json'));
+  const files = manifest.sha256 ?? manifest.files;
+  const list = readdirSync(new URL('../' + dir, import.meta.url), {recursive: true, withFileTypes: true})
+    .filter(entry => entry.isFile());
+  assert.equal(list.length, Object.keys(files).length + 1, 'Untracked vendor asset in ' + dir);
+  check(files, dir);
+}

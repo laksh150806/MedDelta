@@ -1,3 +1,4 @@
+import {validAmount} from './amounts.js';
 import {sourceLocation} from './provenance.js';
 export const ACTIONS=['listed','start','continue','change','stop'];
 export const UNITS=['mg','mcg','g','ml','units'];
@@ -6,7 +7,7 @@ export const SCHEDULES=['once daily','twice daily','three times daily','once wee
 export function validFields(fields){
  if(!fields || typeof fields.name!=='string'||! /^[a-z][a-z -]{1,60}$/i.test(fields.name)||!ACTIONS.includes(fields.action))return false;
  if(fields.action==='stop')return true;
- return Number.isFinite(Number(fields.amount))&&Number(fields.amount)>0&&UNITS.includes(fields.unit)&&ROUTES.includes(fields.route)&&SCHEDULES.includes(fields.frequency);
+ return validAmount(fields.amount)&&UNITS.includes(fields.unit)&&ROUTES.includes(fields.route)&&SCHEDULES.includes(fields.frequency);
 }
 export function reviewMatches(doc,review){return !!review && review.documentText===doc.text && review.documentDate===doc.date && review.documentTitle===doc.title && typeof review.reviewer==='string' && review.reviewer.trim().length>0 && typeof review.at==='string' && !Number.isNaN(Date.parse(review.at)) && Array.isArray(review.lines);}
 export function confirmedEvent(doc,line,source){

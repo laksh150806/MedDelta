@@ -43,7 +43,7 @@ with sync_playwright() as p:
     page.locator('#add-record').click();page.locator('#record-text').fill('Preserve this draft.')
     for file,expected in {'locked.pdf':'password-protected','11-pages.pdf':'up to 10 pages','corrupt.pdf':'Invalid PDF'}.items():
         page.locator('#record-file').set_input_files(ROOT/'tests/fixtures/pdf'/file)
-        page.wait_for_function("document.querySelector('#pdf-error').textContent.length > 0",timeout=15000)
+        page.locator('#pdf-error:not(:empty)').first.wait_for(state='attached',timeout=15000)
         assert expected.lower() in page.locator('#pdf-error').inner_text().lower(),file
         page.locator('#pdf-dialog [data-close="pdf-dialog"]').first.click()
         assert page.locator('#record-text').input_value()=='Preserve this draft.'

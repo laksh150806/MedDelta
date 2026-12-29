@@ -1,3 +1,4 @@
+import {VERSION} from '../engine.js';
 import {LABELS,LABEL_NAMES,benchmarkRows,scoreRows,PROTOCOL_VERSION} from './benchmark.js';
 import {createSession,saveJudgment,validateSession,exposePredictions} from './review-state.js';
 const $=selector=>document.querySelector(selector);
@@ -26,7 +27,7 @@ function renderCase(){
 }
 function comparison(){
  const rows=benchmarkRows(dataset.cases,session.judgments);
- return {protocol:PROTOCOL_VERSION,datasetId:dataset.id,datasetSha256:hash,scope:'Agreement with this reviewer’s self-entered labels. No adjudication or clinical validation. Predicted findings with any source issue count as abstentions.',reviewer:session.reviewer,exposure:session.exposure,revisedAfterExposure:session.judgments.filter(r=>r.afterExposure).map(r=>r.caseId),results:Object.fromEntries(['development','evaluation'].map(s=>[s,Object.fromEntries(['full','pair'].map(m=>[m,scoreRows(rows.filter(r=>r.split===s),m)]))])),rows};
+ return {applicationVersion:VERSION,protocol:PROTOCOL_VERSION,datasetId:dataset.id,datasetSha256:hash,scope:'Agreement with this reviewer’s self-entered labels. No adjudication or clinical validation. Predicted findings with any source issue count as abstentions.',reviewer:session.reviewer,exposure:session.exposure,revisedAfterExposure:session.judgments.filter(r=>r.afterExposure).map(r=>r.caseId),results:Object.fromEntries(['development','evaluation'].map(s=>[s,Object.fromEntries(['full','pair'].map(m=>[m,scoreRows(rows.filter(r=>r.split===s),m)]))])),rows};
 }
 function renderResults(){
  if(!resultsVisible)return;

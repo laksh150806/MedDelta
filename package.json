@@ -1,6 +1,6 @@
 {
   "name": "meddelta",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,8 @@
     "evaluate:check": "node scripts/evaluate.mjs --check",
     "train": "python scripts/train_action_model.py",
     "benchmark": "node scripts/benchmark.mjs",
-    "benchmark:check": "node scripts/benchmark.mjs --check"
+    "benchmark:check": "node scripts/benchmark.mjs --check",
+    "integrity:check": "node scripts/integrity.mjs",
+    "verify": "npm run integrity:check && npm test && npm run evaluate:check && npm run benchmark:check"
   }
 }

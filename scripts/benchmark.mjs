@@ -1,17 +1,63 @@
-import fs from 'node:fs';
-import crypto from 'node:crypto';
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join, resolve} from 'node:path';
+import {parseArgs} from 'node:util';
 import {VERSION} from '../dist/engine.js';
-import {PROTOCOL_VERSION,benchmarkRows,scoreRows,validateDataset} from '../dist/validation/benchmark.js';
-const base=new URL('../dist/validation/',import.meta.url);
-const read=name=>fs.readFileSync(new URL(name,base),'utf8');
-const manifest=JSON.parse(read('manifest.json'));
-for(const [file,expected] of Object.entries(manifest.files))if(crypto.createHash('sha256').update(read(file)).digest('hex')!==expected)throw new Error('Frozen dataset changed: '+file+'. Version the dataset instead of silently changing labels.');
-const dataset=JSON.parse(read('cases.json')),reference=JSON.parse(read('reference-labels.json'));
-validateDataset(dataset,reference);
-const rows=benchmarkRows(dataset.cases,reference.labels);
-const results=Object.fromEntries(['development','evaluation'].map(split=>[split,Object.fromEntries(['full','pair'].map(method=>[method,scoreRows(rows.filter(r=>r.split===split),method)]))]));
-const report={applicationVersion:VERSION,engineSha256:crypto.createHash('sha256').update(fs.readFileSync(new URL('../dist/engine.js',import.meta.url))).digest('hex'),protocol:PROTOCOL_VERSION,datasetId:dataset.id,datasetHashes:manifest.files,referenceStatus:reference.status,scope:'Developer-authored fictional text challenge; no pharmacist validation. Engine outputs with any source issue are counted as abstentions. No OCR or human confirmations are simulated. This is not independent clinical performance.',methods:{full:'All supplied records; current strict parser and comparison rules.',pair:'Same parser/rules, restricted to the two most recent dated records. Invalid dates still force abstention.'},results,rows};
-const output=JSON.stringify(report,null,2)+'\n',target=new URL('benchmark-report.json',base);
-if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==output)throw new Error('Benchmark report is stale. Run npm run benchmark and review changes.');}
-else fs.writeFileSync(target,output);
-for(const [split,methods] of Object.entries(results))for(const [method,m] of Object.entries(methods))console.log(`${split} / ${method}: ${m.exactMatches}/${m.total} exact; ${m.covered}/${m.total} non-abstaining; ${m.wrongNonAbstaining} wrong non-abstaining; ${m.unsupportedResolution.count} unsupported resolutions.`);
+import {PROTOCOL_VERSION, scoreRows} from '../dist/validation/benchmark.js';
+import {loadDataset, sha256} from '../research/dataset.mjs';
+import {methods, runMethod} from '../research/methods.mjs';
+
+const {values} = parseArgs({options: {dataset: {type: 'string'}, check: {type: 'boolean'}}});
+const root = fileURLToPath(new URL('../', import.meta.url));
+const bundled = join(root, 'dist/validation');
+const dir = values.dataset ? resolve(values.dataset) : bundled;
+const {manifest, manifestSha256, dataset, reference} = loadDataset(dir);
+const historical = JSON.parse(readFileSync(join(root, 'research/v0.5.json')));
+const original = manifestSha256 === historical.sha256['dist/validation/manifest.json'];
+if (!original && (dataset.id === 'meddelta-temporal-v1' || dir === bundled)) {
+  throw new Error('Frozen manifest changed. Use a new dataset ID and directory.');
+}
+
+const labels = new Map(reference.labels.map(row => [row.caseId, row.label]));
+const mapMethods = fn => Object.fromEntries(Object.keys(methods).map(name => [name, fn(name)]));
+const rows = dataset.cases.map(({id, split, family, target, records}) => ({
+  caseId: id, split, family, expected: labels.get(id),
+  ...mapMethods(name => runMethod({target, records}, name)),
+}));
+const results = {};
+for (const split of ['development', 'evaluation']) {
+  const subset = rows.filter(row => row.split === split);
+  results[split] = mapMethods(name => scoreRows(subset, name));
+}
+const sources = [
+  'scripts/benchmark.mjs', 'research/methods.mjs', 'research/dataset.mjs',
+  ...['engine', 'amounts', 'dates', 'language', 'temporal', 'provenance', 'review', 'extraction',
+    'classifier', 'action-model', 'validation/benchmark'].map(n => 'dist/' + n + '.js'),
+];
+const report = {
+  schemaVersion: 2, protocol: 'temporal-experiments-v2', scoring: PROTOCOL_VERSION,
+  applicationVersion: VERSION,
+  sourceSha256: Object.fromEntries(sources.map(f => [f, sha256(readFileSync(join(root, f)))])),
+  datasetId: dataset.id, manifestSha256, datasetHashes: manifest.files,
+  authorship: dataset.authorship, datasetStatus: manifest.status, referenceStatus: reference.status,
+  scope: (original ? 'Post-inspection regression on exposed developer cases. ' : 'External input. Independence and authorization require separate verification. ')
+    + 'Text only. Expanded predictions are unreviewed research outputs. No clinical validation inferred.',
+  methods, results, rows,
+};
+const output = JSON.stringify(report, null, 2) + '\n';
+const target = values.dataset
+  ? join(root, 'artifacts', 'benchmark-' + sha256(output) + '.json')
+  : join(root, 'research/reports/temporal-v2.json');
+if (values.check) {
+  if (readFileSync(target, 'utf8') !== output) throw new Error('Stale report: ' + target);
+} else {
+  mkdirSync(new URL('../artifacts/', import.meta.url), {recursive: true});
+  writeFileSync(target, output, {mode: 0o600});
+}
+console.log(target);
+for (const [split, group] of Object.entries(results)) {
+  for (const [name, m] of Object.entries(group)) {
+    console.log(split, name, m.exactMatches + '/' + m.total, 'exact,', m.covered, 'covered,',
+      m.wrongNonAbstaining, 'wrong covered,', m.unsupportedResolution.count, 'unsupported resolutions');
+  }
+}

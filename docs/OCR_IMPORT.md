@@ -33,7 +33,7 @@ Tesseract.js 6.0.1, tesseract.js-core 6.1.2, and English `4.0.0_best_int` weight
 
 The tools and model load from the application's origin only when OCR is requested. No external OCR service, runtime CDN, API key, or package installation is needed. OCR runs in a short-lived worker, supervised by another worker so cancellation/timeout can terminate initialization as well as recognition. Workers are stopped after each page. Engine language-data IndexedDB caching is disabled; ordinary HTTP caching of static application assets may still occur. Document content is held in memory.
 
-The first OCR run downloads roughly 7 MB of application assets (before any HTTP transfer compression) and can take longer on a phone. The site still makes ordinary page/asset requests; Google Fonts is optional presentation traffic unrelated to record content. Browser tests run recognition with external requests blocked.
+The first OCR run downloads roughly 7 MB of application assets (before any HTTP transfer compression) and can take longer on a phone. The site still makes ordinary page/asset requests; the local build uses system fonts without third-party requests. Browser tests run recognition with external requests blocked.
 
 ## Bounds and failure behavior
 

@@ -12,7 +12,7 @@ FIXTURES=ROOT/'tests/fixtures/ocr'
 
 def recognize(page):
     page.locator('#pdf-ocr').click()
-    page.wait_for_function("document.querySelectorAll('[data-ocr-key]').length>0 || document.querySelector('#pdf-error').textContent.length>0",timeout=120000)
+    page.locator('[data-ocr-key], #pdf-error:not(:empty)').first.wait_for(state='attached',timeout=120000)
     assert not page.locator('#pdf-error').inner_text(),page.locator('#pdf-error').inner_text()
 
 def key_for(page,medicine):
@@ -28,12 +28,12 @@ def exported(page):
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,**({'executable_path':shutil.which('chromium')} if shutil.which('chromium') else {}))
     context=browser.new_context(viewport={'width':1440,'height':1000})
-    # Local-only OCR must still work when the optional web fonts/CDNs are unavailable.
+    # Local-only OCR must still work when the external requests are blocked.
     context.route('**/*',lambda route:route.continue_() if urlparse(route.request.url).hostname in ('localhost','127.0.0.1') else route.abort())
     page=context.new_page();errors=[];requests=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     context.on('request',lambda r:requests.append((r.method,r.url)))
-    page.goto('http://localhost:3000',wait_until='networkidle');requests.clear()
+    page.goto('http://localhost:3000',wait_until='networkidle')
     page.locator('#add-record').click();page.locator('#sample-scan').click();recognize(page)
     assert not page.locator('[data-pdf-key]:checked').count()
     assert page.locator('#pdf-apply').is_disabled()
@@ -89,7 +89,7 @@ with sync_playwright() as p:
     for name in ['blank.png','corrupt.png']:
         page.locator('#record-file').set_input_files(FIXTURES/name)
         if name=='blank.png':page.locator('#pdf-ocr').click()
-        page.wait_for_function("document.querySelector('#pdf-error').textContent.length>0",timeout=120000)
+        page.locator('#pdf-error:not(:empty)').first.wait_for(state='attached',timeout=120000)
         assert ('No printed text' if name=='blank.png' else 'could not be decoded') in page.locator('#pdf-error').inner_text()
         cancel(page);assert page.locator('#record-text').input_value()=='Preserve this draft.'
     # Cancel while the worker is loading/recognizing, then successfully retry the same file.
@@ -99,7 +99,7 @@ with sync_playwright() as p:
     assert page.locator('#record-text').input_value()=='Preserve this draft.'
     context.route('**/vendor/tesseract/eng.traineddata.gz',lambda route:route.abort())
     page.locator('#sample-scan').click();page.locator('#pdf-ocr').click()
-    page.wait_for_function("document.querySelector('#pdf-error').textContent.length>0",timeout=15000)
+    page.locator('#pdf-error:not(:empty)').first.wait_for(state='attached',timeout=15000)
     assert 'could not load' in page.locator('#pdf-error').inner_text()
     cancel(page);context.unroute('**/vendor/tesseract/eng.traineddata.gz')
     timeout_result=page.evaluate("""async()=>{const {recognizeCanvas}=await import('./ocr.js');const canvas=document.createElement('canvas');canvas.width=100;canvas.height=100;try{await recognizeCanvas(canvas,{timeoutMs:1});return 'unexpected success';}catch(e){return e.message;}}""")

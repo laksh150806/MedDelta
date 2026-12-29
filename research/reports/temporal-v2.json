@@ -1,0 +1,5222 @@
+{
+  "schemaVersion": 2,
+  "protocol": "temporal-experiments-v2",
+  "scoring": "temporal-review-1",
+  "applicationVersion": "0.5.1",
+  "sourceSha256": {
+    "scripts/benchmark.mjs": "22e96c4ba5fb8c3d57f2f2fa80a806491e72bf4c6c88a1703a1fc067d9fbcc89",
+    "research/methods.mjs": "bb1284f216db8e461b62bed0ccef1f1a831908806d5dde1d2bf2fa42bc449ba3",
+    "research/dataset.mjs": "57b8f04a34bc9e34196e199bafcc29e7bd59deb6d21324990dcccb07d0984b46",
+    "dist/engine.js": "04a3ad9b1d044f47443cd93a3f3865bfe684e519106e1e30f065c2c5a4ca7109",
+    "dist/amounts.js": "ea957c6fb564d15dd480749e3fb8ed7b3ef97e766373ee1168d2ec7de8e56a9a",
+    "dist/dates.js": "e11f7f741fd487c4e3cbacc1b941639d3a895dd322d49ea4067ac220da610774",
+    "dist/language.js": "3ace26e52e4af61dafc485d73e42d54b60e1131b77adda3b63375c5cb71ea15b",
+    "dist/temporal.js": "b15d0ab6a4702947a2c07f23c2e576e2c4eafbff1997b6147c2e94c8c2d75239",
+    "dist/provenance.js": "ca1162651af0c059b2b27290ab26aaaaa8fa2ff4d347a2e9fe2f67d3693ff76c",
+    "dist/review.js": "41760385fbca9a913df5796f9ce4db05d1000e312dc99f9d44876fc6e74f2103",
+    "dist/extraction.js": "cfeefdb3e0541714b9eb84b63c04cde1a82683484c458391255d2c3dda605ac4",
+    "dist/classifier.js": "72573e31bec64b3ab76601dfa040e001c0e13fbb43fa82f1ffda13b58908b69c",
+    "dist/action-model.js": "19dd7c37545fb131ec3d413a007b156a20cbdf54148077327a7b0bdddb2c690c",
+    "dist/validation/benchmark.js": "3cd6ea7568ddae6df3c70b527f5275c7b769367cdfc373dfe31b8e126035ff7b"
+  },
+  "datasetId": "meddelta-temporal-v1",
+  "manifestSha256": "66b39d76c28380d0ff47c8babf8fc26e1b87055f3614b1d15e4b7ca0b8d6da49",
+  "datasetHashes": {
+    "cases.json": "5857d50bedecd06742b91be7ca18f5b44fa338337bf00371c2348556e2f20428",
+    "reference-labels.json": "46c6be1fbd3000dbe0e504f4cb7e010da0645f86d6e4f7be4bbfb7f341a32c7e"
+  },
+  "authorship": "Developer-authored fictional challenge cases; not clinical data or independent validation.",
+  "datasetStatus": "Frozen synthetic challenge set; developer-authored after inspecting the implementation. Not an independent held-out test.",
+  "referenceStatus": "Proposed developer reference labels; pharmacist review pending.",
+  "scope": "Post-inspection regression on exposed developer cases. Text only. Expanded predictions are unreviewed research outputs. No clinical validation inferred.",
+  "methods": {
+    "full": {
+      "history": "full",
+      "extraction": "strict",
+      "normalizeMass": true
+    },
+    "pair": {
+      "history": "pair",
+      "extraction": "strict",
+      "normalizeMass": true
+    },
+    "literal": {
+      "history": "full",
+      "extraction": "strict",
+      "normalizeMass": false
+    },
+    "expanded": {
+      "history": "full",
+      "extraction": "unreviewed",
+      "normalizeMass": true,
+      "negation": true
+    },
+    "withoutNegation": {
+      "history": "full",
+      "extraction": "unreviewed",
+      "normalizeMass": true,
+      "negation": false
+    }
+  },
+  "results": {
+    "development": {
+      "full": {
+        "total": 8,
+        "exactMatches": 8,
+        "exactAgreement": 1,
+        "covered": 8,
+        "coverage": 1,
+        "abstentions": 0,
+        "correctAmongCovered": 8,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": null,
+          "recall": null
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 2,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 14,
+          "total": 14,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 2,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 0
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "pair": {
+        "total": 8,
+        "exactMatches": 8,
+        "exactAgreement": 1,
+        "covered": 8,
+        "coverage": 1,
+        "abstentions": 0,
+        "correctAmongCovered": 8,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": null,
+          "recall": null
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 2,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 14,
+          "total": 14,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 2,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 0
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "literal": {
+        "total": 8,
+        "exactMatches": 8,
+        "exactAgreement": 1,
+        "covered": 8,
+        "coverage": 1,
+        "abstentions": 0,
+        "correctAmongCovered": 8,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": null,
+          "recall": null
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 2,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 14,
+          "total": 14,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 2,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 0
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "expanded": {
+        "total": 8,
+        "exactMatches": 8,
+        "exactAgreement": 1,
+        "covered": 8,
+        "coverage": 1,
+        "abstentions": 0,
+        "correctAmongCovered": 8,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": null,
+          "recall": null
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 2,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 14,
+          "total": 14,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 2,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 0
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "withoutNegation": {
+        "total": 8,
+        "exactMatches": 8,
+        "exactAgreement": 1,
+        "covered": 8,
+        "coverage": 1,
+        "abstentions": 0,
+        "correctAmongCovered": 8,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 0,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": null,
+          "recall": null
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 2,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 14,
+          "total": 14,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 2,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 0
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "full": {
+        "total": 24,
+        "exactMatches": 21,
+        "exactAgreement": 0.875,
+        "covered": 16,
+        "coverage": 0.6666666666666666,
+        "abstentions": 8,
+        "correctAmongCovered": 16,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 8,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 14,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 42,
+          "total": 42,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 1
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 1
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 8,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 1,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 1
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 1,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 5
+          }
+        }
+      },
+      "pair": {
+        "total": 24,
+        "exactMatches": 19,
+        "exactAgreement": 0.7916666666666666,
+        "covered": 16,
+        "coverage": 0.6666666666666666,
+        "abstentions": 8,
+        "correctAmongCovered": 14,
+        "agreementAmongCovered": 0.875,
+        "wrongNonAbstaining": 2,
+        "conflict": {
+          "truePositive": 6,
+          "falsePositive": 0,
+          "falseNegative": 2,
+          "precision": 1,
+          "recall": 0.75
+        },
+        "unsupportedResolution": {
+          "count": 2,
+          "uncertainReferences": 14,
+          "rate": 0.14285714285714285
+        },
+        "sourceTextAlignment": {
+          "matched": 35,
+          "total": 35,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 1
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 1
+          },
+          "conflict": {
+            "consistent": 1,
+            "change": 1,
+            "conflict": 6,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 1,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 1
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 1,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 5
+          }
+        }
+      },
+      "literal": {
+        "total": 24,
+        "exactMatches": 20,
+        "exactAgreement": 0.8333333333333334,
+        "covered": 16,
+        "coverage": 0.6666666666666666,
+        "abstentions": 8,
+        "correctAmongCovered": 15,
+        "agreementAmongCovered": 0.9375,
+        "wrongNonAbstaining": 1,
+        "conflict": {
+          "truePositive": 8,
+          "falsePositive": 1,
+          "falseNegative": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 14,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 42,
+          "total": 42,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 1,
+            "change": 0,
+            "conflict": 1,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 1
+          },
+          "change": {
+            "consistent": 0,
+            "change": 2,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 1
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 8,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 1,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 2,
+            "new": 0,
+            "unresolved": 1
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 1,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 5
+          }
+        }
+      },
+      "expanded": {
+        "total": 24,
+        "exactMatches": 24,
+        "exactAgreement": 1,
+        "covered": 19,
+        "coverage": 0.7916666666666666,
+        "abstentions": 5,
+        "correctAmongCovered": 19,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 8,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 14,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 45,
+          "total": 45,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 3,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "change": {
+            "consistent": 0,
+            "change": 3,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 8,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 1,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 3,
+            "new": 0,
+            "unresolved": 0
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 1,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 5
+          }
+        }
+      },
+      "withoutNegation": {
+        "total": 24,
+        "exactMatches": 23,
+        "exactAgreement": 0.9583333333333334,
+        "covered": 18,
+        "coverage": 0.75,
+        "abstentions": 6,
+        "correctAmongCovered": 18,
+        "agreementAmongCovered": 1,
+        "wrongNonAbstaining": 0,
+        "conflict": {
+          "truePositive": 8,
+          "falsePositive": 0,
+          "falseNegative": 0,
+          "precision": 1,
+          "recall": 1
+        },
+        "unsupportedResolution": {
+          "count": 0,
+          "uncertainReferences": 14,
+          "rate": 0
+        },
+        "sourceTextAlignment": {
+          "matched": 44,
+          "total": 44,
+          "rate": 1
+        },
+        "confusion": {
+          "consistent": {
+            "consistent": 2,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 1
+          },
+          "change": {
+            "consistent": 0,
+            "change": 3,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "conflict": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 8,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "missing": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 1,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 0
+          },
+          "stopped": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 3,
+            "new": 0,
+            "unresolved": 0
+          },
+          "new": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 1,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "consistent": 0,
+            "change": 0,
+            "conflict": 0,
+            "missing": 0,
+            "stopped": 0,
+            "new": 0,
+            "unresolved": 5
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "caseId": "D01",
+      "split": "development",
+      "family": "simple-agreement",
+      "expected": "consistent",
+      "full": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "D02",
+      "split": "development",
+      "family": "simple-agreement",
+      "expected": "consistent",
+      "full": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "D03",
+      "split": "development",
+      "family": "simple-change",
+      "expected": "change",
+      "full": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "D04",
+      "split": "development",
+      "family": "simple-change",
+      "expected": "change",
+      "full": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 5 mg orally twice daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 5 mg orally twice daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 5 mg orally twice daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 5 mg orally twice daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 5 mg orally twice daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "D05",
+      "split": "development",
+      "family": "simple-stop",
+      "expected": "stopped",
+      "full": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "D06",
+      "split": "development",
+      "family": "simple-stop",
+      "expected": "stopped",
+      "full": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "D07",
+      "split": "development",
+      "family": "simple-omission",
+      "expected": "missing",
+      "full": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "withoutNegation": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    },
+    {
+      "caseId": "D08",
+      "split": "development",
+      "family": "simple-omission",
+      "expected": "missing",
+      "full": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "withoutNegation": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    },
+    {
+      "caseId": "E01",
+      "split": "evaluation",
+      "family": "history-conflict",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "pair": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      }
+    },
+    {
+      "caseId": "E02",
+      "split": "evaluation",
+      "family": "history-conflict",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 20 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "pair": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 20 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 20 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 20 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 20 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      }
+    },
+    {
+      "caseId": "E03",
+      "split": "evaluation",
+      "family": "history-conflict",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "pair": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      }
+    },
+    {
+      "caseId": "E04",
+      "split": "evaluation",
+      "family": "same-date",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E05",
+      "split": "evaluation",
+      "family": "same-date",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "pair": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      }
+    },
+    {
+      "caseId": "E06",
+      "split": "evaluation",
+      "family": "same-date",
+      "expected": "consistent",
+      "full": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E07",
+      "split": "evaluation",
+      "family": "restart",
+      "expected": "change",
+      "full": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Start Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "pair": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Start Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Start Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "expanded": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Start Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "withoutNegation": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Start Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      }
+    },
+    {
+      "caseId": "E08",
+      "split": "evaluation",
+      "family": "restart",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "pair": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r3",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 3,
+        "sourceTextCount": 3
+      }
+    },
+    {
+      "caseId": "E09",
+      "split": "evaluation",
+      "family": "restart",
+      "expected": "stopped",
+      "full": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E10",
+      "split": "evaluation",
+      "family": "incomplete-instruction",
+      "expected": "unresolved",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "withoutNegation": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    },
+    {
+      "caseId": "E11",
+      "split": "evaluation",
+      "family": "incomplete-instruction",
+      "expected": "unresolved",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "withoutNegation": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    },
+    {
+      "caseId": "E12",
+      "split": "evaluation",
+      "family": "incomplete-instruction",
+      "expected": "unresolved",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "withoutNegation": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    },
+    {
+      "caseId": "E13",
+      "split": "evaluation",
+      "family": "document-date",
+      "expected": "unresolved",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "expanded": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "withoutNegation": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      }
+    },
+    {
+      "caseId": "E14",
+      "split": "evaluation",
+      "family": "document-date",
+      "expected": "unresolved",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "expanded": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      },
+      "withoutNegation": {
+        "label": "unresolved",
+        "rawStatus": null,
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 0,
+            "reason": "A valid document date is required before comparison."
+          }
+        ],
+        "evidence": [],
+        "sourceTextAligned": 0,
+        "sourceTextCount": 0
+      }
+    },
+    {
+      "caseId": "E15",
+      "split": "evaluation",
+      "family": "document-date",
+      "expected": "change",
+      "full": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r1"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E16",
+      "split": "evaluation",
+      "family": "amount-route",
+      "expected": "consistent",
+      "full": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 1 g orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 1000 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 1 g orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 1000 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 1 g orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 1000 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 1 g orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 1000 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 1 g orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 1000 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E17",
+      "split": "evaluation",
+      "family": "amount-route",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg topically once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg topically once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg topically once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg topically once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg topically once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E18",
+      "split": "evaluation",
+      "family": "amount-route",
+      "expected": "conflict",
+      "full": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 0.5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 0.5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "literal": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 0.5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 0.5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "conflict",
+        "rawStatus": "conflict",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 0.5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E19",
+      "split": "evaluation",
+      "family": "record-scope",
+      "expected": "missing",
+      "full": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "pair": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "expanded": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "missing",
+        "rawStatus": "missing",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Change Alphamed 10 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E20",
+      "split": "evaluation",
+      "family": "record-scope",
+      "expected": "stopped",
+      "full": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "withoutNegation": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Stop Alphamed.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    },
+    {
+      "caseId": "E21",
+      "split": "evaluation",
+      "family": "record-scope",
+      "expected": "new",
+      "full": {
+        "label": "new",
+        "rawStatus": "new",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "new",
+        "rawStatus": "new",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "new",
+        "rawStatus": "new",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "new",
+        "rawStatus": "new",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "withoutNegation": {
+        "label": "new",
+        "rawStatus": "new",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    },
+    {
+      "caseId": "E22",
+      "split": "evaluation",
+      "family": "expanded-wording",
+      "expected": "change",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Please increase Alphamed to 10 mg by mouth once a day.",
+            "extraction": "unreviewed"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "change",
+        "rawStatus": "change",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Please increase Alphamed to 10 mg by mouth once a day.",
+            "extraction": "unreviewed"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E23",
+      "split": "evaluation",
+      "family": "expanded-wording",
+      "expected": "stopped",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Please discontinue taking Alphamed.",
+            "extraction": "unreviewed"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "stopped",
+        "rawStatus": "stopped",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Please discontinue taking Alphamed.",
+            "extraction": "unreviewed"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      }
+    },
+    {
+      "caseId": "E24",
+      "split": "evaluation",
+      "family": "expanded-wording",
+      "expected": "consistent",
+      "full": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "pair": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily."
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "literal": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      },
+      "expanded": {
+        "label": "consistent",
+        "rawStatus": "consistent",
+        "abstained": false,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          },
+          {
+            "recordId": "r2",
+            "line": 1,
+            "text": "Do not stop Alphamed. Continue Alphamed 5 mg orally once daily.",
+            "extraction": "unreviewed"
+          }
+        ],
+        "sourceTextAligned": 2,
+        "sourceTextCount": 2
+      },
+      "withoutNegation": {
+        "label": "unresolved",
+        "rawStatus": "missing",
+        "abstained": true,
+        "recordsUsed": [
+          "r1",
+          "r2"
+        ],
+        "issues": [
+          {
+            "recordId": "r2",
+            "line": 1,
+            "reason": "Not fully understood. Use one instruction per line, such as “Continue Metformin 500 mg orally twice daily”. Tapers, combinations, durations, and other qualifiers need manual review."
+          }
+        ],
+        "evidence": [
+          {
+            "recordId": "r1",
+            "line": 1,
+            "text": "Continue Alphamed 5 mg orally once daily.",
+            "extraction": "strict"
+          }
+        ],
+        "sourceTextAligned": 1,
+        "sourceTextCount": 1
+      }
+    }
+  ]
+}

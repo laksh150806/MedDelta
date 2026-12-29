@@ -1,9 +1,9 @@
 import {compareRecords,parseRecord,regimen,DEMOS,VERSION,validDate} from './engine.js';
 import {extractionDraft} from './extraction.js';
 import {ACTIONS,UNITS,ROUTES,SCHEDULES,validFields} from './review.js';
-import {openPdf} from './pdf-import.js';
+import {openDocument} from './documents.js';
 import {selectedPdfText} from './pdf-layout.js';
-import {openImage,recognizeCanvas,OCR_VERSION} from './ocr.js';
+import {recognizeCanvas,OCR_VERSION} from './ocr.js';
 import {needsOcrReview,sourceLocation} from './provenance.js';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -72,8 +72,7 @@ async function startPdfImport(file){
  $('#pdf-workspace').hidden=true;$('.pdf-preview').classList.remove('zoomed');$('#pdf-zoom').setAttribute('aria-pressed','false');$('#pdf-zoom').textContent='Enlarge preview';$('#pdf-error').textContent='';$('#pdf-warnings').innerHTML='';$('#pdf-checked').checked=false;$('#pdf-status').textContent='Opening document locally…';$('#pdf-apply').disabled=true;
  if(!$('#pdf-dialog').open)$('#pdf-dialog').showModal();
  try{
-  const open=file.name.toLowerCase().endsWith('.pdf')?openPdf:openImage;
-  const session=await open(file,{signal:pdfController.signal,onProgress:message=>{if(token===pdfToken)$('#pdf-status').textContent=message;}});
+  const session=await openDocument(file,{signal:pdfController.signal,onProgress:message=>{if(token===pdfToken)$('#pdf-status').textContent=message;}});
   if(token!==pdfToken){await session.destroy();return;}pdfSession=session;
   $('#pdf-file-name').textContent=file.name;$('#pdf-page').innerHTML=session.pages.map(p=>`<option value="${p.number}">${p.number} of ${session.pageCount}</option>`).join('');
   renderImportWarnings();$('#pdf-workspace').hidden=false;
@@ -168,7 +167,7 @@ $('#extraction-form').addEventListener('submit',e=>{
   if(row.blocked)return {line:row.line,source:row.source,confirmed:false,reason:row.reason};
   const el=$(`#extraction-lines [data-row="${index}"]`),fields=Object.fromEntries([...el.querySelectorAll('[data-field]')].map(input=>[input.dataset.field,input.value.trim()]));
   const confirmed=el.querySelector('[data-confirm]').checked;
-  if(confirmed&&!validFields(fields))error=`Check all fields on line ${row.line}. A medicine and action are required; non-stop instructions also need a positive amount, unit, route, and frequency.`;
+  if(confirmed&&!validFields(fields))error=`Check all fields on line ${row.line}. Enter a medicine and action. For non-stop instructions, include a positive decimal (up to 9 digits before and 6 after the point), unit, route and frequency.`;
   return {line:row.line,source:row.source,fields,suggestedFields:row.suggestedFields,confirmed,method:row.method,modelVersion:row.prediction?.modelVersion||null};
  });
  if(error){$('#extraction-error').textContent=error;return;}

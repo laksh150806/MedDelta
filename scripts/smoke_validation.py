@@ -34,13 +34,13 @@ with sync_playwright() as p:
  assert report['exposure']['D01']
  page.locator('#lab-reset').click();assert 'Practice 0/8' in page.locator('#lab-progress').inner_text()
  page.locator('#lab-import').set_input_files({'name':'review.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
- page.wait_for_function("document.querySelector('#lab-progress').textContent.includes('Practice 1/8')")
+ page.locator('#lab-progress:has-text("Practice 1/8")').first.wait_for(state='attached',timeout=30000)
  assert page.locator('#lab-label').input_value()=='unresolved'
  assert 'already been revealed' in page.locator('#lab-exposure').inner_text()
  assert page.locator('#lab-results').is_hidden()
  bad={**report,'datasetSha256':'wrong-dataset'}
  page.locator('#lab-import').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':json.dumps(bad).encode()})
- page.wait_for_function("document.querySelector('#lab-error').textContent.length>0")
+ page.locator('#lab-error:not(:empty)').first.wait_for(state='attached',timeout=30000)
  assert 'different dataset' in page.locator('#lab-error').inner_text()
  assert 'Practice 1/8' in page.locator('#lab-progress').inner_text()
  page.locator('#lab-split').select_option('evaluation');assert page.locator('[data-case]').count()==24

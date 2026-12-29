@@ -1,0 +1,15 @@
+{
+  "commit": "057cee5ac020f91c449cb7947765b04dd1a8ef3c",
+  "sha256": {
+    "docs/evaluation.json": "9421984541ebbcb9836b9d76b5947f1edb7b4604e02c1c08896561c971993a78",
+    "docs/meddelta-review-pack.pdf": "14fc7385cd7bf278d2fd8ddeeadb4886c4124eba6d6b8938651b27fbe42424df",
+    "dist/validation/benchmark-report.json": "54a9465c7f25ca684b790351a8f191c096fe7ae5d14402e646179de4792f3b33",
+    "dist/validation/cases.json": "5857d50bedecd06742b91be7ca18f5b44fa338337bf00371c2348556e2f20428",
+    "dist/validation/reference-labels.json": "46c6be1fbd3000dbe0e504f4cb7e010da0645f86d6e4f7be4bbfb7f341a32c7e",
+    "dist/validation/manifest.json": "66b39d76c28380d0ff47c8babf8fc26e1b87055f3614b1d15e4b7ca0b8d6da49",
+    "dist/validation/benchmark.js": "3cd6ea7568ddae6df3c70b527f5275c7b769367cdfc373dfe31b8e126035ff7b",
+    "dist/validation/reviewer-guide.html": "2638f8422c11c063ee67844de7041f75884c55a65eaa1c58a77218f4caa14bae",
+    "dist/validation/review-pack.pdf": "14fc7385cd7bf278d2fd8ddeeadb4886c4124eba6d6b8938651b27fbe42424df",
+    "dist/validation/blank-review.csv": "ae5068e0bc6e4062e86c41398a4f685b2ad71cbf3a186e319a55daf78523e07f"
+  }
+}
