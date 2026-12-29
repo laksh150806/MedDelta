@@ -17,22 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run behavioral tests
-        run: npm test
-      - name: Check browser JavaScript syntax
+      - name: Check browser, server and research JavaScript syntax
         run: |
-          node --check dist/app.js
-          node --check dist/engine.js
-          node --check dist/extraction.js
-          node --check dist/classifier.js
-          node --check dist/pdf-import.js
-          node --check dist/pdf-layout.js
-          node --check dist/ocr.js
-          node --check dist/ocr-worker.js
-          node --check dist/validation/benchmark.js
-          node --check dist/validation/review-state.js
-          node --check dist/validation/lab.js
-      - name: Verify reproducible development evaluation
-        run: npm run evaluate:check
-      - name: Verify frozen temporal benchmark
-        run: npm run benchmark:check
+          for file in server.js dist/*.js dist/validation/*.js scripts/*.mjs research/*.mjs; do
+            node --check "$file"
+          done
+      - name: Check historical and vendor integrity, behavior and current reports
+        run: npm run verify
