@@ -8,3 +8,4 @@ for suite in review pdf ocr validation spans hybrid longitudinal; do
   kill -0 "$pid"
   python "scripts/smoke_${suite}.py"
 done
+python scripts/smoke_platform.py

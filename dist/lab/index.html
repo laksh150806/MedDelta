@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local research lab · MedDelta</title><link rel="stylesheet" href="lab.css"><script type="module" src="lab.js"></script></head>
+<body><header><a href="/">Δ &nbsp; MedDelta</a><span>Local research lab &nbsp; / &nbsp; 0.9</span></header>
+<main><p class="tag">Fictional data only &nbsp; · &nbsp; Simulation</p><h1 id="title">Research workspace</h1>
+<p>Study documentary evidence. No clinical guidance, real records or human study submissions.</p>
+<section id="login"><h2>Open a local session</h2>
+<p>Start <code>npm run platform</code> and open this page at 127.0.0.1 on port 3217. Use your workspace token to reconnect. Creating or restoring requires the operator token from <code>~/.meddelta5/operator.token</code>.</p>
+<label>Local token<input id="token" type="password" autocomplete="off" maxlength="64"></label>
+<div><button id="connect">Connect</button> <button id="create" class="alt">Create workspace</button></div>
+<details><summary>Restore a protected backup</summary>
+<label>MDB1 file<input type="file" id="archive"></label><label>Passphrase<input type="password" autocomplete="off" id="restorePass"></label>
+<button id="restore">Restore as new workspace</button></details></section>
+<nav id="session" hidden><button id="refresh">Refresh</button> <button class="alt" id="leave">End session</button></nav>
+<p role="status" id="status"></p><section hidden id="issued"><strong>Save this token privately before leaving</strong><p id="secret"></p><button id="hide">Dismiss token</button></section>
+<div id="desk"></div></main></body></html>

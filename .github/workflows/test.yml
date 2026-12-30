@@ -16,10 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22.24.0"
       - name: Check browser, server and research JavaScript syntax
         run: |
-          for file in server.js dist/*.js dist/nlp/*.js dist/hybrid/*.js dist/longitudinal/*.js dist/validation/*.js scripts/*.mjs research/*.mjs research/nlp/*.mjs research/phase3/*.mjs research/phase4/*.mjs; do
+          for file in server.js dist/*.js dist/nlp/*.js dist/hybrid/*.js dist/longitudinal/*.js dist/validation/*.js dist/lab/*.js platform/*.mjs research/phase5/*.mjs scripts/*.mjs research/*.mjs research/nlp/*.mjs research/phase3/*.mjs research/phase4/*.mjs; do
             node --check "$file"
           done
       - name: Check historical and vendor integrity, behavior and current reports

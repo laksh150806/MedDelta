@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;color:#193936;background:#f3f6f3;font:16px/1.55 system-ui,sans-serif}
+header,nav,.row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end}
+header{background:#113f3b;color:white;justify-content:space-between;padding:1rem 6%;align-items:center;font-size:.95rem}
+a{font-size:1.35rem;color:inherit;text-decoration:none;font-weight:700}
+main{max-width:1050px;margin:auto;padding:2rem 5%;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:.4rem 0 .85rem}
+h1{font:500 clamp(2.1rem,5vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.045em}
+h2{font-size:1.35rem}
+.tag{color:#28695c;font-weight:700;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase}
+section,article,details{background:white;margin:1rem 0;border:1px solid #ceddd5;border-radius:14px;padding:clamp(.85rem,3vw,1.6rem)}
+article{border-left:5px solid #548776}
+article.warn,#issued{border-left:5px solid #ab6212;background:#fffbf3}
+label,summary{font-size:.92rem;font-weight:650}label{display:block;flex:1 1 145px;margin:.55rem 0;min-width:0}
+input,textarea,select,button{border:1px solid #96b1a5;border-radius:8px;font:inherit;padding:.6rem;max-width:100%}
+input,textarea,select{width:100%;display:block;background:white;margin-top:.25rem;font-weight:400;color:inherit}
+textarea,pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow:auto;max-height:23rem}
+button,summary{cursor:pointer}
+button{background:#14574f;color:white;border-color:#14574f;font-weight:600;margin:.35rem 0;padding:.55rem .9rem}
+.alt{background:white;color:#14574f}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #bf6924;outline-offset:2px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:.65rem;border-bottom:1px solid #dbe4df;white-space:nowrap}
+th{background:#e9f4ed}#status{color:#833d16;min-height:1.5em}
+canvas{width:100%;max-width:480px;display:block;background:#f1f6f3;border-radius:10px}
+blockquote{white-space:pre-wrap;margin:0;padding:.65rem 1rem;background:#eef5f2}
+[hidden]{display:none!important}
