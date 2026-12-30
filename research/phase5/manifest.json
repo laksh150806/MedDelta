@@ -1,0 +1,15 @@
+{
+  "version": "chains-1",
+  "source": "AI-assisted developer fixtures only",
+  "counts": {
+    "development": 128,
+    "challenge": 384
+  },
+  "sha256": {
+    "development.jsonl": "aa9ff364bf95d41dd4860fedb50808c246ea95a6869ba36b5785c71c0cc43b45",
+    "challenge.jsonl": "00c722e111971f6999cbef18c24ebf11f0488d7277a42baaf742fbc5faebaf25",
+    "families.txt": "5c45b67357b031dd05d4df185c8e10015c84d361c65c0089d8ecc9e3cde6a51f",
+    "build.py": "4c8a4ae5cc8687789b45f5715f8583df97a92aa3003abeda7aea4492e0c5bc19",
+    "PLAN.md": "7ea0159b75f3a3cd043555cc53a99b2bd5a2dbb29c9b36dbcd3b068b66621861"
+  }
+}

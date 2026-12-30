@@ -1,0 +1,66 @@
+# development
+pause s h r|12h 23r|23
+cease s x t|13s|13
+unclear s t? r|-|23
+conflict s t= r|12c|23
+second x s y t|13s 24s|24
+incomplete s u r|-|13
+repeated s s t|12p 23s|12
+past p s t|23s|12
+reversed t3 s1 h2|23h|31
+conditional s i t|-|13
+occluded s o r|-|12
+escalate s d t|12a 23s|12
+explicit e j r|12h 23r|12
+same h r= x|12c|12
+refill s t r h|12s 23r 34h|34
+route b v t|-|12
+# challenge
+loop s t r t r|12s 23r 34s 45r|45
+lapse s h x r t|12h 24r 45s|24
+repeat-pause h h r|12p 23r|12
+omission s x z y|24s|14
+unknown-end s h r? t|-|34
+unknown-opening s? h r t|-|34
+unknown-other s x? t y|13s|13
+partial s hM r|-|23
+nested sM t2 x r|-|12
+ordered-month sA tM rB|12s 23r|23
+within-year sY x tM|-|13
+same-month sM tM rB|-|23
+separate-years sY tB rC|12s 23r|12
+conflict-late s h r= t|12h 23c|34
+conflict-early h r= t r|12c|34
+parallel-clash s x t1 y|13c 24s|13
+two-clashes s t= x y=|12c 34c|34
+out-of-order r3 h2 s1|32h 21r|21
+reverse-stop t4 r3 t2 s1|43s 32r 21s|43
+interleaved x s h y r|14s 23h 35r|14
+long-loop s h r h r h r t|12h 23r 34h 45r 56h 67r 78s|67
+partial-loop s h r tM rB|-|23
+dual-cycle x s y t w r y h|13s 24s 35r 46r 57s 68h|57
+unpaired s t z h|12s|24
+retrospective p x r y|24s|13
+prior-unspecified s q r|-|23
+relative s h l t|12h|24
+conditional-end s t f|12s|23
+negated s n r|-|13
+ambiguous s Z t|13s|12
+written-change s k r|-|23
+form-change b g t|-|12
+unit-change s m h|-|13
+dose-loop s d s h r|12a 23a 34h 45r|23
+frequency s a h r|12f 23h 34r|12
+two-changes s c t|23s|12
+reassert s x s y s|13p 24s 35p|35
+dose-clash s d= t|12c|12
+same-day-duplicate s s= t|-|23
+no-stop h t r|23r|12
+conditional-other s I2 x y|34s|34
+ocr-end x s o y|14s|23
+ocr-middle s o r h|-|34
+noise s ! x t|14s|14
+no-mention x ! y z|13s|34
+effective-order j3 e1 r4|21h 13r|21
+reversal e3 j1 r4|-|13
+dated-past P x r|13r|13
