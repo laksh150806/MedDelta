@@ -16,7 +16,7 @@ const policy = [
   "object-src 'none'", "base-uri 'none'", "frame-ancestors 'none'", "form-action 'none'",
 ].join('; ');
 
-export function createServer() {
+export function createServer(api) {
   return http.createServer(async (req, res) => {
     res.setHeader('Content-Security-Policy', policy);
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
@@ -28,6 +28,7 @@ export function createServer() {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    if (api && req.url.startsWith('/api/')) return api(req,res);
     if (!['GET', 'HEAD'].includes(req.method)) {
       res.writeHead(405, {Allow: 'GET, HEAD'}).end();
       return;

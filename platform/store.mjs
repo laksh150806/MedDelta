@@ -12,7 +12,7 @@ const secret=()=>randomBytes(32).toString('hex');
 const max=4*1024*1024;
 function seal(key,scope,value){
   const payload=Buffer.from(JSON.stringify(value));
-  requireThat(payload.length<=max+256,413);
+  requireThat(payload.length<=(scope==='backup1'?max:max-512*1024),413);
   const nonce=randomBytes(12);
   const cipher=createCipheriv('aes-256-gcm',key,nonce);
   cipher.setAAD(Buffer.from(scope));
@@ -88,6 +88,7 @@ export function storage(dir){
       return transaction(()=>{
         const {id,role,body,rev}=access(token);
         requireThat(expected===rev,409);
+        requireThat(db.prepare('SELECT count(*) AS n FROM audit WHERE space=?').get(id).n<2000,413);
         const grant=who=>{
           requireThat(role==='developer'&&['author','left','right','adjudicator'].includes(who),403);
           const value=secret();
@@ -114,20 +115,20 @@ export function storage(dir){
       const {role,body,id}=access(token);requireThat(role==='developer',403);
       const salt=randomBytes(16);
       const archive=seal(key,'backup1',{body,audit:audit(id)});
-      const pw=derive(pass,salt);
-      const cipher=createCipheriv('aes-256-gcm',pw,salt.subarray(0,12));
+      const pw=derive(pass,salt),nonce=randomBytes(12);
+      const cipher=createCipheriv('aes-256-gcm',pw,nonce);
       cipher.setAAD(Buffer.from('MDB1'));
       const result=Buffer.concat([cipher.update(archive),cipher.final()]);
-      return {backup:'MDB1.'+Buffer.concat([salt,cipher.getAuthTag(),result]).toString('base64')};
+      return {backup:'MDB1.'+Buffer.concat([salt,nonce,cipher.getAuthTag(),result]).toString('base64')};
     },
     restore(token,pass,archive){
       requireThat(digest(token)===admin,403);
       requireThat(typeof archive==='string'&&archive.startsWith('MDB1.')&&archive.length<6200000);
       const all=Buffer.from(archive.slice(5),'base64');
       requireThat(all.length>60&&all.toString('base64')===archive.slice(5));
-      const cipher=createDecipheriv('aes-256-gcm',derive(pass,all.subarray(0,16)),all.subarray(0,12));
-      cipher.setAAD(Buffer.from('MDB1'));cipher.setAuthTag(all.subarray(16,32));
-      const {body,audit:prior}=open(key,'backup1',Buffer.concat([cipher.update(all.subarray(32)),cipher.final()]));
+      const cipher=createDecipheriv('aes-256-gcm',derive(pass,all.subarray(0,16)),all.subarray(16,28));
+      cipher.setAAD(Buffer.from('MDB1'));cipher.setAuthTag(all.subarray(28,44));
+      const {body,audit:prior}=open(key,'backup1',Buffer.concat([cipher.update(all.subarray(44)),cipher.final()]));
       requireThat(body.schema==='workspace-1');
       return transaction(()=>insert(body,prior));
     }
