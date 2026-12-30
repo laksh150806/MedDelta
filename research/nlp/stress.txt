@@ -1,0 +1,22 @@
+# Supplemental developer-authored probes after implementation. Separate from the frozen split.
+# Each line is either an expected abstention (!) or explicitly marked source evidence.
+!Hold Norevo pending the pharmacist's call.
+!Start Mirtilo if unclear and stop Fenlume.
+!Stop this drug, resume the other after 48 h.
+!New order: Start Zelvion 5 mg daily. Prior text below.
+!Continue Virelo 1,5 mg daily.
+!Stop temporarily.
+!Take half of the blue tablet twice a day.
+!Start something 5 mg daily.
+!Stop everything.
+!Stop Norevo unless confirmed by the team.
+!Start Zelve 10 mg daily for zero days.
+!Start vitamins 2 mg daily.
+[action=hold|Withhold] [name|Zelve] [condition|unless the review is complete].
+[negation|Don't] [action=stop|discontinue] [name|Zelve] [date|today].
+[action=continue|Continue] [name|Norevo] [quantity|2] [unit|mg] [route|by mouth] [frequency|every other day].
+[action=restart|Resume] [name|Norevo] [date|in two weeks].
+[action=change|Increase] [name|Zelve] from [previous|0.125 mg] to [quantity|0.25] [unit|mg] [frequency|nightly].
+[action=hold|Pause] [name|Norevo] [duration|for 3 weeks].
+[action=stop|Cease] [name|Norevo]. [action=restart|Resume] [name|Zelve] [date|tomorrow].
+[action=continue|Maintain] [name|Norevo] [quantity|3] [unit|mg] [frequency|weekly] [date|effective 2028-02-29].
