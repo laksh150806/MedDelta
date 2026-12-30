@@ -47,7 +47,7 @@ Paired changes in percentage points for full agreement minus comparator, descrip
 | Expanded rules | −27.1 [−39.1, −15.9] | −27.6 [−39.6, −16.7] | −0.26 [−0.78, 0] |
 | Name agreement | −1.0 [−2.9, 0] | −1.0 [−3.1, 0] | 0 [0, 0] |
 
-**stress-20** replays the previously seen Phase 2 probes. Clauses scored 13/20 with four false positives. Expanded rules reached 20/20. Full agreement reached 14/20 with zero false positives and only 2/8 positives recovered. This is targeted repair. The original comparison path remains unchanged.
+**stress-20** replays the previously seen Phase 2 probes. Clauses scored 13/20 with four false positives. Expanded rules reached 20/20. Full agreement reached 14/20 with zero false positives and only 2/8 positives recovered. This is targeted repair. These scores concern the span methods. The workspace adds generic-name filtering around the unchanged legacy engine. The expanded parser is not the production comparison algorithm.
 
 ## Separate experiments
 
