@@ -20,7 +20,13 @@ export function ocrLines(data,pageNumber,width,height){
   const text=String(row.text||'').replace(/\s+/g,' ').trim();if(!text)continue;
   const score=Number.isFinite(row.confidence)?Math.max(0,Math.min(100,row.confidence)):null;
   const box=row.bbox,validBox=box&&['x0','y0','x1','y1'].every(k=>Number.isFinite(box[k]))&&box.x0>=0&&box.y0>=0&&box.x1>box.x0&&box.y1>box.y0&&box.x1<=width&&box.y1<=height;
-  lines.push({page:pageNumber,line:lines.length+1,text,originalText:text,method:'ocr',confidence:score,needsCloserLook:score===null||score<85,bbox:validBox?{...box}:null,imageWidth:width,imageHeight:height});
+  const words=[];
+  if(row.words?.length<=512)for(const word of row.words){
+    const b=word.bbox;
+    if(!b||![b.x0,b.y0,b.x1,b.y1].every(Number.isFinite)||b.x0<0||b.y0<0||b.x0>=b.x1||b.y0>=b.y1||b.x1>width||b.y1>height)continue;
+    words.push({text:String(word.text??'').trim(),bbox:{...b},confidence:Number.isFinite(word.confidence)?word.confidence:null});
+  }
+  lines.push({...(words.length?{words}:{}),page:pageNumber,line:lines.length+1,text,originalText:text,method:'ocr',confidence:score,needsCloserLook:score===null||score<85,bbox:validBox?{...box}:null,imageWidth:width,imageHeight:height});
  }
  // Never silently discard recognized text if an engine update changes the block shape.
  if(!lines.length&&data.text?.trim())throw new Error('OCR returned text without line positions. Please transcribe and check this page manually.');

@@ -1,3 +1,4 @@
+import {faintInk,reconstruct,sections} from './longitudinal/layout.js';
 import {setupProtection} from './protected-export.js';
 import {prepareScan,originalRegion,ambiguousNumber} from './scan.js';
 import {regimen,DEMOS,validDate} from './engine.js';
@@ -74,7 +75,7 @@ function renderImportWarnings(){
 }
 async function startPdfImport(file){
  const token=++pdfToken;pdfController?.abort();await pdfSession?.destroy().catch(()=>{});if(token!==pdfToken)return;pdfSession=null;pdfController=new AbortController();pdfKeys=new Set();pdfViewed=new Set();pdfBusy=true;
- $('#ocr-rotation').value='0';$('#ocr-enhance').checked=false;
+ $('#ocr-layout').value='original';$('#ocr-rotation').value='0';$('#ocr-enhance').checked=false;
  $('#pdf-workspace').hidden=true;$('.pdf-preview').classList.remove('zoomed');$('#pdf-zoom').setAttribute('aria-pressed','false');$('#pdf-zoom').textContent='Enlarge preview';$('#pdf-error').textContent='';$('#pdf-warnings').innerHTML='';$('#pdf-checked').checked=false;$('#pdf-status').textContent='Opening document locally…';$('#pdf-apply').disabled=true;
  if(!$('#pdf-dialog').open)$('#pdf-dialog').showModal();
  try{
@@ -107,7 +108,7 @@ function updatePdfSelection(){
  $('#pdf-apply').disabled=pdfBusy||!pdfSession||!pdfKeys.size||!$('#pdf-checked').checked;
  for(const id of ['pdf-select-page','pdf-clear-page','pdf-page','pdf-checked'])$('#'+id).disabled=pdfBusy;
  $('#pdf-ocr').disabled=pdfBusy||!page||!pdfViewed.has(page.number)||page.method==='ocr';
- $('#ocr-rotation').disabled=$('#ocr-enhance').disabled=$('#pdf-ocr').disabled;
+ $('#ocr-layout').disabled=$('#ocr-rotation').disabled=$('#ocr-enhance').disabled=$('#pdf-ocr').disabled;
  $('#pdf-ocr').textContent=page?.method==='ocr'?'OCR complete · correct lines below':'Read this page with OCR';
 }
 $('#pdf-ocr').addEventListener('click',async()=>{
@@ -116,21 +117,32 @@ $('#pdf-ocr').addEventListener('click',async()=>{
  const canvas=document.createElement('canvas');
  try{
   await session.render(page.number,canvas,{ocr:true});if(token!==pdfToken)return;
-  const prepared=prepareScan(canvas,{rotation:Number($('#ocr-rotation').value),enhance:$('#ocr-enhance').checked});
-  const lines=await recognizeCanvas(prepared.canvas,{signal:pdfController.signal,onProgress:message=>{if(token===pdfToken)$('#pdf-status').textContent=message;}});
+  const faded=$('#ocr-enhance').checked&&faintInk(canvas);
+  const prepared=prepareScan(canvas,{rotation:Number($('#ocr-rotation').value),enhance:$('#ocr-enhance').checked&&!faded});
+  prepared.transform.contrastSkipped=faded;
+  const recognized=await recognizeCanvas(prepared.canvas,{signal:pdfController.signal,onProgress:message=>{if(token===pdfToken)$('#pdf-status').textContent=message;}});
   if(token!==pdfToken)return;
+  const mode=$('#ocr-layout').value;
+  const layout=reconstruct(recognized,prepared.transform,mode);
+  const lines=layout.lines;
   for(const line of page.lines)pdfKeys.delete(`${page.number}:${line.line}`);
   page.lines=lines.map(line=>({...line,page:page.number,scanTransform:prepared.transform,
     originalRegion:originalRegion(line.bbox,prepared.transform),needsCloserLook:line.needsCloserLook||ambiguousNumber(line.text)}));page.method='ocr';page.ocrAt=new Date().toISOString();
   page.warnings=[`Page ${page.number} was read with OCR. Text can be missed or misread; document completeness remains unverified. Check the entire original page.`];
+  if(faded)page.warnings.push('Faint text detected. Contrast and deskew skipped to preserve the source.');
+  if(mode!=='original')page.warnings.push(layout.applied?'Reconstructed reading order. Check every proposed row and dose against the page.':'Layout uncertain. Original order retained.');
+  if(layout.possibleTable)page.warnings.push('Possible table. Cell associations need manual verification.');
   if(lines.some(line=>ambiguousNumber(line.text)))page.warnings.push('Possible OCR number or unit corruption. Verify the original without guessing.');
+  for(const h of sections(session.pages).filter(h=>h.page===page.number&&h.role!=='body')){
+    page.warnings.push('Line '+h.line+' may be a '+h.role+'. Verify context across pages.');
+  }
   renderImportWarnings();renderPdfLines();
   $('#pdf-status').textContent=`${lines.length} OCR lines ready. Correct any errors, then select the medication instructions. Nothing is selected automatically.`;
  }catch(error){if(token===pdfToken&&error.name!=='AbortError'){$('#pdf-error').textContent=error.message;$('#pdf-status').textContent='OCR did not finish. Any earlier extracted lines have been kept.';}}
  finally{canvas.width=0;canvas.height=0;if(token===pdfToken){pdfBusy=false;$('#pdf-lines').inert=false;updatePdfSelection();}}
 });
 $('#pdf-zoom').addEventListener('click',()=>{const zoomed=$('.pdf-preview').classList.toggle('zoomed');$('#pdf-zoom').setAttribute('aria-pressed',String(zoomed));$('#pdf-zoom').textContent=zoomed?'Fit preview':'Enlarge preview';});
-$('#pdf-page').addEventListener('change',()=>{$('#ocr-rotation').value='0';$('#ocr-enhance').checked=false;renderPdfPage();});
+$('#pdf-page').addEventListener('change',()=>{$('#ocr-layout').value='original';$('#ocr-rotation').value='0';$('#ocr-enhance').checked=false;renderPdfPage();});
 $('#pdf-lines').addEventListener('change',e=>{const key=e.target.dataset.pdfKey;if(!key||pdfBusy)return;e.target.checked?pdfKeys.add(key):pdfKeys.delete(key);$('#pdf-checked').checked=false;updatePdfSelection();});
 $('#pdf-lines').addEventListener('input',e=>{
  const key=e.target.dataset.ocrKey;if(!key||pdfBusy)return;
@@ -144,7 +156,7 @@ $('#pdf-apply').addEventListener('click',()=>{
  try{const selected=selectedPdfText(pdfSession.pages,pdfKeys);if(selected.lines.some(l=>!pdfViewed.has(l.page)))throw new Error('View every selected page before importing.');
   const assetId=crypto.randomUUID(),file=pdfSession.file,ocrUsed=pdfSession.pages.some(p=>p.method==='ocr');
   pdfFiles.set(assetId,{file,url:URL.createObjectURL(file)});
-  pendingSourceImport={type:pdfSession.type,assetId,fileName:file.name,fileBytes:file.size,sha256:pdfSession.sha256,pdfjsVersion:pdfSession.type==='pdf'?'6.4.299':null,ocrUsed,ocrEngine:ocrUsed?OCR_VERSION:null,pageCount:pdfSession.pageCount,importedAt:new Date().toISOString(),importedText:selected.text,lines:selected.lines,warnings:pdfSession.pages.flatMap(p=>p.warnings),pages:pdfSession.pages.map(p=>({number:p.number,method:p.method,ocrAt:p.ocrAt||null,extractedLineCount:p.lines.length})),visualCheckAcknowledged:true};
+  pendingSourceImport={type:pdfSession.type,assetId,fileName:file.name,fileBytes:file.size,sha256:pdfSession.sha256,pdfjsVersion:pdfSession.type==='pdf'?'6.4.299':null,ocrUsed,ocrEngine:ocrUsed?OCR_VERSION:null,pageCount:pdfSession.pageCount,importedAt:new Date().toISOString(),importedText:selected.text,lines:selected.lines,sectionHints:sections(pdfSession.pages),warnings:pdfSession.pages.flatMap(p=>p.warnings),pages:pdfSession.pages.map(p=>({number:p.number,method:p.method,ocrAt:p.ocrAt||null,extractedLineCount:p.lines.length})),visualCheckAcknowledged:true};
   $('#record-text').value=selected.text;if(!$('#record-title').value.trim())$('#record-title').value=file.name.replace(/\.(pdf|png|jpe?g|webp)$/i,'').slice(0,100);
   renderSourceImportInfo();$('#form-error').textContent='';closePdfImport();toast(ocrUsed?'OCR draft imported. Save the date, then review and confirm the fields.':'Selected lines imported. Enter the document date before saving.');
  }catch(error){$('#pdf-error').textContent=error.message;}
