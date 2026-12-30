@@ -1,3 +1,4 @@
+import {unclearName} from '../hybrid/proposals.js';
 import {parseRecord as legacyParse} from '../engine.js';
 import {compareTimeline} from '../temporal.js';
 import {extractionDraft as legacyDraft} from '../extraction.js';
@@ -5,11 +6,11 @@ import {reviewMatches} from '../review.js';
 import {sourceLocation, needsOcrReview} from '../provenance.js';
 import {draft, suspicious} from './extract.js';
 
-export const VERSION = '0.6.0';
+export const VERSION = '0.7.0';
 // General words and field markers can fit the legacy name grammar. They are
 // never sufficient identification. This screen is not a drug dictionary.
 const vague = /\b(?:temporarily|permanently|everything|something|nothing|medicine|medicines|drug|drugs|pills?|vitamins?|supplements?|medication|medications|it|this|that|immediately|unknown|unsure|unclear|example|pending|dose|strength|possibly|pause|restarting|discharge|effective)\b/i;
-const unsafeName = name => !name || vague.test(name);
+const unsafeName = name => unclearName(name) || vague.test(name);
 const reason = 'Possible directive, field label or ambiguous identity. Check the original manually.';
 
 export function parseRecord(doc) {

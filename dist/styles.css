@@ -11,9 +11,9 @@
 
 .pdf-preview.zoomed canvas{width:180%;max-width:none}.pdf-toolbar #pdf-zoom{font-size:11px;white-space:nowrap}
 .export-privacy {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:0 0 16px;color:#506461;font-size:13px}
-#span-review {background:#f4f8f6;border:1px solid #cddeda;border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
-#span-review summary {cursor:pointer;color:#175449;font-weight:700}
-#span-review section {padding:14px 0;border-top:1px solid #cddeda}
-#span-review select {max-width:100%;width:100%}
-#span-review blockquote {margin:8px 0;white-space:pre-wrap}
-#span-review li {font-size:14px;line-height:1.6}
+:is(#span-review,#hybrid-review) {background:#f4f8f6;border:1px solid #cddeda;border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+:is(#span-review,#hybrid-review) summary {cursor:pointer;color:#175449;font-weight:700}
+:is(#span-review,#hybrid-review) section {padding:14px 0;border-top:1px solid #cddeda}
+:is(#span-review,#hybrid-review) select {max-width:100%;width:100%}
+:is(#span-review,#hybrid-review) blockquote {margin:8px 0;white-space:pre-wrap}
+:is(#span-review,#hybrid-review) li {font-size:14px;line-height:1.6}

@@ -1,7 +1,8 @@
 import {regimen,DEMOS,validDate} from './engine.js';
 import {compareRecords,parseRecord,VERSION,extractionDraft,countsOnly} from './nlp/workspace.js';
 import {showSpans} from './nlp/review-panel.js';
-let readSpans;
+import {hybridPanel,cancelHybrid} from './hybrid/panel.js';
+let readSpans, readHybrid;
 import {ACTIONS,UNITS,ROUTES,SCHEDULES,validFields} from './review.js';
 import {openDocument} from './documents.js';
 import {selectedPdfText} from './pdf-layout.js';
@@ -148,6 +149,7 @@ $('#record-text').addEventListener('input',renderSourceImportInfo);
 for(const [id,name,type] of [['sample-pdf','fictional-followup.pdf','application/pdf'],['sample-scan','fictional-printed-scan.png','image/png']])$('#'+id).addEventListener('click',async()=>{const button=$('#'+id);button.disabled=true;try{const response=await fetch('./samples/'+name);if(!response.ok)throw new Error('The sample could not be loaded.');const file=new File([await response.blob()],name,{type});if($('#editor-dialog').open)await startPdfImport(file);}catch(error){$('#form-error').textContent=error.message;}finally{button.disabled=false;}});
 function openExtraction(id){
  const doc=docs.find(d=>d.id===id);if(!doc)return;
+ readHybrid=hybridPanel($('#hybrid-review'),doc);
  readSpans=showSpans($('#span-review'),doc);
  extractionDocId=id;extractionRows=extractionDraft(doc);$('#extraction-error').textContent='';$('#extraction-reviewer').value=doc.extractionReview?.reviewer||'';
  const select=(name,values,current)=>`<select data-field="${name}">${name==='action'?'<option value="">Select after checking the source</option>':''}${values.map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${v==='listed'?'Listed (no explicit action)':v==='unspecified'?'Not stated':esc(v)}</option>`).join('')}</select>`;
@@ -160,6 +162,7 @@ function openExtraction(id){
  $('#extraction-dialog').showModal();
 }
 function updateStopFields(row){const action=row.querySelector('[data-field="action"]');if(!action)return;for(const name of ['amount','unit','route','frequency'])row.querySelector(`[data-field="${name}"]`).disabled=action.value==='stop';}
+$('#extraction-dialog').addEventListener('close',cancelHybrid);
 $('#extraction-lines').addEventListener('input',e=>{if(e.target.dataset.field)e.target.closest('.extraction-row').querySelector('[data-confirm]').checked=false;});
 $('#extraction-lines').addEventListener('change',e=>{if(e.target.dataset.field==='action')updateStopFields(e.target.closest('.extraction-row'));});
 $('#extraction-form').addEventListener('submit',e=>{
@@ -175,7 +178,7 @@ $('#extraction-form').addEventListener('submit',e=>{
  });
  if(error){$('#extraction-error').textContent=error;return;}
  const save=()=>{
-  const review={documentText:doc.text,documentDate:doc.date,documentTitle:doc.title,reviewer,at:new Date().toISOString(),lines,spanReview:readSpans()};
+  const review={documentText:doc.text,documentDate:doc.date,documentTitle:doc.title,reviewer,at:new Date().toISOString(),lines,spanReview:readSpans(),hybridReview:readHybrid()};
   docs=docs.map(d=>d.id===doc.id?{...d,extractionReview:review,extractionHistory:[...(d.extractionHistory||[]),...(d.extractionReview?[d.extractionReview]:[])]}:d);
   resetReview();recalculate();$('#extraction-dialog').close();toast(`${lines.filter(r=>r.confirmed).length} instructions confirmed. Comparison updated.`);
  };
