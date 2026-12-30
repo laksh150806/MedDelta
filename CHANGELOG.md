@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 · Phase 2 development candidate
+
+- Verified Phase 1 at ee4a35b and preserved the legacy engine, frozen inputs and reports.
+- Added meddelta-spans-v1 with separately reviewable mention spans and source-bound decisions, numeric roles, uncertainty, conditional actions, negation and limited temporal expressions.
+- Froze 360 developer-authored lines from 60 families. Added six configurations, exact and selective metrics, source and scope checks, resource measurements, stress probes and an external dataset adapter.
+- Added a counts-only download, warnings about plaintext exports and workspace safeguards for vague identities and misleading content.
+- Added offline blank review packet preparation, paired agreement analysis, onboarding and unsent drafts. No new model weights or project license.
+- Added 18 automated tests and one Chromium workflow. See [results](docs/phase2/RESULTS.md) for observed failures.
+
 ## 0.5.1 · Phase 1 review candidate
 
 - Preserved the original v0.5 commit, frozen cases, references, review kit, scoring module and both reports. Added hash verification for historical and vendor files.

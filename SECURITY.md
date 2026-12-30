@@ -1,5 +1,13 @@
 # Privacy, security and clinical safety
 
+## v0.6 safeguards and remaining hazards
+
+Full medication and lab exports are unencrypted. The UI warns before download. Full medication exports now include annotation decisions and source offsets in addition to prior review data. Use **Export counts only** to omit text, dates, hashes, names, evidence and reviewer attribution. Counts for a small case can still be sensitive. Inspect the downloaded file and do not treat it as anonymized.
+
+The workspace rejects likely document directives and vague identities before comparison or span review. This is a limited heuristic. A maliciously worded line can still resemble a valid instruction. New review content uses text nodes, bounded line lengths, checked source spans and a separate decision gate. Unrecognized clauses cause abstention. Proposed span maps must reproduce a local draft. A matching span does not ensure clinical meaning. There is no model tool access, credential use for inference or autonomous action.
+
+Offline reviewer tools process plaintext. Use trusted, access-controlled paths outside the project and never point them at web roots or shared folders. Do not use names in filenames, codes or categories. Keep mapping keys and responses separate, verify original forms and protect metadata. The stress study and additional browser tests are documented in [results](docs/phase2/RESULTS.md). See the [updated dependency review](docs/OWNERSHIP_AND_LICENSES.md).
+
 MedDelta is a local research prototype. Use fictional material or appropriately authorized de-identified records only. Never enter identifying patient data. A reviewer must check original records and resolve uncertainty outside the tool. There is no prescribing, diagnosis, interaction check or verified current medication list.
 
 ## Handling boundary

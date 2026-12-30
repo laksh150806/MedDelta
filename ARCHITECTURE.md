@@ -1,5 +1,14 @@
 # MedDelta architecture and repository audit
 
+## v0.6.0 additions
+
+The [v0.5.1 architecture audit](#runtime-paths) below remains the foundation. The application version now lives in `dist/nlp/workspace.js`. The legacy engine and validation lab keep the pinned 0.5.1 algorithm identifier so the historical v2 reports still reproduce.
+
+- `dist/nlp/extract.js` separates explicit clause boundaries, advances a cursor over modifiers, action, name, amount and time, and rejects unmatched text. Each span remains relative to the original line. Multiple action mentions can conflict. No logic resolves their intent.
+- `dist/nlp/schema.js` defines the [field contract](docs/phase2/SCHEMA.md) and checks offsets and field domains. `workspace.js` adds conservative identity and directive checks to the legacy app and span path. `review-panel.js` creates text nodes, reads separate decisions and stores spanReview under extractionReview. Existing eligibility gates govern legacy comparison events. No new model inference enters the timeline.
+- `research/nlp/` is outside the web root. It holds the frozen data generator, development-only cue fit, ablations, scoring, profiles, source-only packet generator and external-corpus adapter. `scripts/reviewer.mjs` handles private review forms offline. The legacy temporal lab continues to use its own format and fixed split.
+- Current debt includes narrow English tokenization, manual identity screening, single-step taper tails, coarse whole-line review and redundant legacy fields. A production candidate needs separate testing of correction burden and authorization boundaries.
+
 Phase 1 reviewed the six-commit history through `057cee5`, 286 tracked paths at that revision, and the changes in v0.5.1. The browser is the processing boundary. `dist/` is checked-in application source, including generated weights and vendored files. There is no bundling step. Keep the directory intact.
 
 ## Runtime paths

@@ -1,0 +1,19 @@
+# Local model feasibility and limitations
+
+The shipped application uses local JavaScript, the existing action model and bundled document tools. No external model, tokenizer, inference library or new runtime dependency was downloaded into the project, integrated or redistributed. Only public catalogue metadata was queried. Hardware estimates below are arithmetic planning floors, not measured model performance.
+
+| Candidate and metadata revision | Possible role | Feasibility and decision |
+| --- | --- | --- |
+| [d4data/biomedical-ner-all](https://huggingface.co/d4data/biomedical-ner-all/tree/015a4050c9ac99722e61c547aa9b4282bcbedc7f) | DistilBERT token classifier. Catalogue tag Apache-2.0. | 66,427,476 reported parameters, about 63 MiB at 8 bits or 253 MiB at float32 before overhead. Evaluate label mapping, offsets and training-data provenance. Entity tags alone cannot bind instructions to events. |
+| [Microsoft BiomedBERT abstracts and full text](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext/tree/e1354b7a3a09615f6aba48dfad4b7a613eef7062) | English masked language encoder. Catalogue tag MIT. | Would need a trained extraction head, licensed labels and comparison with general-domain encoders. Pretraining on biomedical articles does not establish medication-document performance. No measured CPU or browser result. |
+| [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) | Small general instruction model. Catalogue tag Apache-2.0. | 494,032,768 reported parameters, approximately 236 MiB at four bits or 471 MiB at eight bits before cache and runtime costs. Generation can hallucinate fields and follow document instructions. Defer until rights, runtime and safety review. |
+
+## Decision process for a later approved study
+
+1. Verify owner and institutional approval, weights, base models, training data, tokenizer, quantization tool, exported graphs, bundled runtimes and attribution obligations. A repository tag alone cannot establish redistribution rights.
+2. Establish a CPU-only, offline baseline on target machines. Compare cold load, warm throughput, tail latency, peak resident memory, model size, power and failure recovery. Include low-memory devices. The present environment offered an 8 GiB cap and two CPU equivalents. The [measured JavaScript experiments](RESULTS.md) do not estimate transformer performance.
+3. For browser feasibility, assess local ONNX/WASM SIMD in a cancellable worker with optional WebGPU only after license review. Validate operator coverage and quantization drift against the original model. Memory includes tokenization, graph copies, activations and possible key/value caches. Test concurrent OCR and model workloads. Provide offline assets with checksums and no remote fallback.
+4. Bound tokens, execution time, output length and allowed fields. Constrain generation to a schema. Treat all model text as untrusted. Verify original offsets, mention binding, numeric equality, clause scope and contradictions. Abstain on fabricated text, ambiguous identity or unsupported rewrites. Structural validity cannot guarantee meaning. Never grant document text tool access or clinical authority.
+5. Compare against frozen rules and the linear baseline on separate author groups. Report ungrounded fields, qualifier loss, missing evidence, calibration, reviewer correction effort and subgroup failures. Keep all proposals pending human review. No model is approved for clinical decisions.
+
+The current trigram cue experiment underperformed rules on evaluation and remains research-only. The new rule extractor is restricted to bounded English constructions, single-token names and limited temporal syntax. Local inference does not solve incorrect interpretation or consent.

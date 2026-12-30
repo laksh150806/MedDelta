@@ -1,8 +1,19 @@
 # MedDelta project status
 
-**v0.5.1 Phase 1 review candidate. Phase 2 has not started.** This is a browser-local software research prototype. The supplied cases are fictional, the reference labels are developer proposals and pharmacist review is pending.
+## Phase 2 delivery
 
-## Recovery and verification
+The branch `phase-2-biomedical-nlp` descends from the verified Phase 1 revision `ee4a35b`. [Acceptance review](docs/phase2/ACCEPTANCE.md) recommends a research-prototype merge subject to owner approval. No branch has been merged. No pharmacist review or clinical validation has occurred.
+
+- **Verification** covered 97 Node tests, five Chromium suites, both legacy report checks, pinned historical and vendor hashes and the new reproducibility check. No new runtime packages. No private records used.
+- **Workflow** adds a separate evidence panel, raw offsets, pending/confirmed/rejected decisions and a counts-only download. [Schema](docs/phase2/SCHEMA.md). Complex annotations do not enter timeline calculations.
+- **Research** covers 240 development and 120 evaluation lines from 60 fictional families. Clause rules matched 114/120 including 36 empty decisions. They abstained on 42 lines. The trigram experiment matched 96/120. Both legacy systems abstained throughout this challenge split. Supplemental stress testing exposed four false accepts and three misses in 20 cases. [Full metrics and limitations](docs/phase2/RESULTS.md).
+- **Review gate** requires consideration of false accepts, limited English syntax, synthetic data dependence, independent authoring and reviewer permissions, and outstanding ownership and licensing questions. [Reviewer kit](docs/phase2/REVIEW_KIT.md) and [local model feasibility](docs/phase2/LOCAL_AI.md). No external weights or endorsements obtained.
+
+The remaining tables describe the original recovery work and use the legacy comparison protocol.
+
+**v0.6.0 Phase 2 development candidate. Phase 3 awaits owner approval.** This is a browser-local software research prototype. The supplied cases are fictional, the reference labels are developer proposals and pharmacist review is pending.
+
+## Historical Phase 1 recovery and verification
 
 | Area | Original v0.5 | Phase 1 |
 | --- | --- | --- |
@@ -41,4 +52,4 @@ Temporal evaluation uses 24 packets. All methods also matched and covered 8/8 pr
 - Confirm contributor rights, institutional restrictions, trained-data provenance, font redistribution and bundled notices. [Ownership audit](docs/OWNERSHIP_AND_LICENSES.md). No project license selected.
 - Review [security and safety](SECURITY.md). Untrusted files, manual review errors, exact-name ambiguity, plaintext exports and incomplete evidence remain significant risks. Other browsers and real-world document accuracy are unverified.
 - Approve or revise the [draft review procedure](docs/PHARMACIST_REVIEW.md). Independent authorship, qualified review, adjudication, data permissions and a locked evaluation remain outstanding.
-- After Phase 1 review, consider the v0.6 development taxonomy, negative examples and field-level baselines in the [roadmap](MASTER_ROADMAP.md).
+- Review the v0.6 findings before deciding on the [next milestone](MASTER_ROADMAP.md).

@@ -1,5 +1,13 @@
 # Research plan and reproducibility
 
+## v0.6 span extraction protocol
+
+Read the [frozen plan](research/nlp/v1/PLAN.md), [method and results](docs/phase2/RESULTS.md), [schema](docs/phase2/SCHEMA.md), [independent validation kit](docs/phase2/REVIEW_KIT.md) and [feasibility review](docs/phase2/LOCAL_AI.md). The plan and input hashes predate the extractor. The development team authored both splits. These are software measurements. Preserve v1, its failure probes and all older outputs. A future independent corpus must be separately governed, registered and evaluated once by a custodian.
+
+Run `npm run nlp:check` to reconstruct all rows, check their hashes, fit the development cue learner, score all six methods and compare deterministic JSON. `npm run nlp:profile` measures hardware-dependent observations separately. `npm run nlp:stress` reports the additional post-implementation stress test. The legacy reproducibility commands below remain available.
+
+## Historical Phase 1 protocol
+
 **Phase 1 is a recovery and regression study.** The developer authored the v1 challenge after inspecting the implementation. Phase 1 explicitly examined its errors. Even independent re-annotation cannot turn those inputs into an unseen test set. No pharmacist validation, clinical effectiveness, superiority or novelty has been established.
 
 ## Questions to register before independent testing

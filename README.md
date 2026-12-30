@@ -4,7 +4,7 @@ A working medication-record comparison prototype. Open dated source records, ins
 
 ![MedDelta medication review workspace with fictional sample records](docs/preview.png)
 
-**Phase 1 review candidate v0.5.1.** All 79 automated tests passed. The existing developer-authored benchmarks are preserved. Updated runs are regression checks on previously seen examples. Pharmacist review and independent evaluation are pending.
+**Phase 2 development milestone v0.6.0.** All 97 automated tests and five browser suites passed. The existing developer-authored benchmarks are preserved. Updated runs are regression checks on previously seen examples. Pharmacist review and independent evaluation are pending.
 
 [Status and results](PROJECT_STATUS.md) · [Architecture](ARCHITECTURE.md) · [Research plan](RESEARCH_PLAN.md) · [Roadmap](MASTER_ROADMAP.md) · [Security](SECURITY.md) · [Ownership audit](docs/OWNERSHIP_AND_LICENSES.md) · [Changelog](CHANGELOG.md)
 
@@ -15,7 +15,7 @@ A working medication-record comparison prototype. Open dated source records, ins
 Install Node.js 22 or later, then run:
 
 ```sh
-git clone https://github.com/laksh150806/MedDelta.git
+git clone --branch phase-2-biomedical-nlp https://github.com/laksh150806/MedDelta.git
 cd MedDelta
 npm start
 ```
@@ -35,7 +35,16 @@ python scripts/smoke_pdf.py
 python scripts/smoke_ocr.py
 python scripts/smoke_validation.py
 python scripts/smoke_review.py
+python scripts/smoke_spans.py
 ```
+
+## Phase 2 evidence review
+
+Open **Source records → Review extraction → Evidence spans** to inspect names, actions, units, dates, conditions and negation against source offsets. Confirm or reject the interpretation separately. These annotations stay out of the comparison. **Export counts only** omits records, citations and reviewer text. Full downloads are unencrypted.
+
+[Schema and workflow](docs/phase2/SCHEMA.md) · [Dataset and results](docs/phase2/RESULTS.md) · [Reviewer materials](docs/phase2/REVIEW_KIT.md) · [Local model feasibility](docs/phase2/LOCAL_AI.md)
+
+Run `npm run nlp:check` to verify the frozen 360-line fictional challenge, `npm run nlp:stress` for additional failure probes, and `npm run nlp:profile` for machine-specific timing and memory. With port 3000 free and Playwright installed, `npm run browser:check` starts and stops its own local server.
 
 ## What works
 
@@ -93,7 +102,7 @@ Use only fictional or appropriately de-identified records. Exported files contai
 
 ## Next research milestone
 
-After owner review, use the [pharmacist protocol](docs/PHARMACIST_REVIEW.md) to collect independent judgments and plan a fresh, separately authored holdout. Local language models remain future work. Handwriting, multilingual extraction, and broader medication matching remain future work.
+After owner review, use the [span review kit](docs/phase2/REVIEW_KIT.md) and [temporal review protocol](docs/PHARMACIST_REVIEW.md) to collect independent judgments and plan a fresh, separately authored holdout. Local language models remain future work. Handwriting, multilingual extraction, and broader medication matching remain future work.
 
 See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for scope, evaluation design, prior work, and the semester plan.
 

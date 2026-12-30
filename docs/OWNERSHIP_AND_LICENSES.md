@@ -1,5 +1,11 @@
 # Ownership and dependency audit
 
+## Phase 2 supplement
+
+No project license selected. No additional runtime dependencies or third-party weights integrated. Phase 2 adds developer-authored fictional templates, generated references, scripts, original rules and a cue learner trained in memory. Confirm contribution rights and permitted academic AI assistance before distribution. Obtain explicit reuse and publication rights for any external annotations.
+
+The npm registry bulk advisory endpoint returned HTTP 200 with an empty object for the exact four package versions listed below during this review. The query included only package names and versions. This is a point-in-time result with limited coverage. Bundled codec libraries, browser components, scripts, training tools and components outside npm still require advisory monitoring. Keep the existing notice, font and weight questions open. See the [model catalogue assessment](phase2/LOCAL_AI.md). Metadata tags do not authorize use or redistribution.
+
 Scope covers the project at `057cee5` and Phase 1. This inventory supports owner review. It grants no rights and makes no legal determination. **No project license has been chosen or applied.** Public visibility and `private: true` in package.json do not grant a general redistribution license.
 
 ## Ownership register
