@@ -69,3 +69,28 @@ test('catalogue never receives implicit permission to merge',()=>{
     assert.equal(result.confirmedId,null);
   }
 });
+import {mask,agreement} from '../research/phase4/review.mjs';
+const practice=()=>mask(load('development.jsonl').trim().split('\n').slice(0,3).map(JSON.parse));
+test('longitudinal masking removes family, target and original identifiers',()=>{
+  const {forms,key}=practice();
+  assert.equal(forms.length,key.length);
+  for(const f of forms){
+    assert.deepEqual(Object.keys(f),['code','docs','decision','reason','evidence']);
+    assert.equal(f.decision,null);
+    assert.ok(key.some(r=>r.code===f.code));
+  }
+});
+test('fictional agreement exercise separates missingness from withholding',()=>{
+  const {forms}=practice();
+  const left=forms.map(f=>({...f,decision:'withhold',reason:'exercise'}));
+  const r=agreement(forms,left,left.slice(1));
+  assert.equal(r.missing.length,1);assert.equal(r.paired,2);assert.equal(r.kappa,null);
+  left[0].decision='stops';
+  assert.throws(()=>agreement(forms,left,left));
+  left[0].evidence=left[0].docs.map(d=>({id:d.id,start:0,end:d.text.length,text:d.text}));
+  assert.equal(agreement(forms,left,left).kappa,1);
+  assert.equal(agreement(forms,left,forms.map(f=>({...f,decision:'withhold',reason:'exercise'}))).kappa,0);
+  const forged=structuredClone(left);
+  forged[0].evidence[0].start=1;
+  assert.throws(()=>agreement(forms,forged,left));
+});
