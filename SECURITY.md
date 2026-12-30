@@ -1,5 +1,13 @@
 # Privacy, security and clinical safety
 
+## v0.7 controls and residual risk
+
+**Password-protected copy** encrypts full medication JSON locally with Web Crypto. MDX1 stores a four-byte version, random 16-byte salt, random 12-byte nonce and AES-256-GCM ciphertext including a 128-bit tag. The version is authenticated. PBKDF2-SHA256 uses 600,000 iterations. Use a unique high-entropy passphrase and keep it separately. Files are capped at 32 MiB. Decryption saves plaintext locally without importing the report. Default full review, validation lab and reviewer forms remain plaintext. Keep sensitive downloads off shared and synced folders. Password protection cannot secure an active tab, malicious extensions, weak passphrases or a compromised device. No secure erasure guarantee.
+
+Worker checks, source constraints and isolated human decisions limit unintended execution and timeline effects. A grammatically valid string can still misidentify medication. Do not enable the research generator for user documents. Local model bytes and experimental artifacts are digest checked. A digest cannot authenticate a compromised repository or native dependency. Use a trusted revision, separate least-privileged offline environment and reviewed binaries. Worker termination is a resource bound, not an OS sandbox. Parser vulnerabilities, oversized decoded inputs, document prompt injection, misleading columns and numeric OCR errors remain risks.
+
+The npm bulk advisory check returned no entries for the four exact [inventory](sbom.cdx.json) packages at review. This excludes embedded transitives, WebAssembly internals, fonts and optional native research packages. Recheck before deployment. The CI workflow runs integrity, syntax, tests and deterministic report replay on main and its pull requests. Browser suites, OCR measurements, training and generation require separate runs. No automatic deployment.
+
 ## v0.6 safeguards and remaining hazards
 
 Full medication and lab exports are unencrypted. The UI warns before download. Full medication exports now include annotation decisions and source offsets in addition to prior review data. Use **Export counts only** to omit text, dates, hashes, names, evidence and reviewer attribution. Counts for a small case can still be sensitive. Inspect the downloaded file and do not treat it as anonymized.

@@ -24,4 +24,4 @@ Use the [author instructions and pharmacist handbook](../phase2/REVIEW_KIT.md) w
 
 Use coded identifiers, least privilege, encrypted institutional storage and a named custodian. No patient data, external AI services, personal cloud sync or forwarding. Stop on accidental disclosure, isolate the material and notify the custodian per site incident policy. Record access and deletion. Agree exact retention, withdrawal cutoff and publication permissions in the ethics submission. Destroy linkage separately under approved policy. No public release of individual responses by default.
 
-The 12-form exercise prepared from development families tests the packet mechanics only. Public exposure to developer materials compromises masking. Exclude exposed cases and keep this exercise out of evaluation.
+The [12-form exercise](practice-forms.jsonl) prepared from development families tests the packet mechanics only. Public exposure to developer materials compromises masking. Exclude exposed cases and keep this exercise out of evaluation.

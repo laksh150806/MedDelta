@@ -1,0 +1,12 @@
+{"code":"f9ab0e2c-9966-460b-aafb-0b92388e33fd","text":"Begin Norevo Plus 0.5 mg daily.","decision":null,"mentions":[],"reason":""}
+{"code":"a7fcceeb-e730-4f0b-8bf9-00ca4f6ee447","text":"Start Norevo dose 0.5 mg orally daily.","decision":null,"mentions":[],"reason":""}
+{"code":"54c12aa2-a24b-4781-a5a9-7135e9c05e9e","text":"Do not hold Norevo; start Jirvan 0.5 mg daily.","decision":null,"mentions":[],"reason":""}
+{"code":"e0876e4e-e694-4c1c-9d49-d3a4c8945e7b","text":"Stop something.","decision":null,"mentions":[],"reason":""}
+{"code":"625b6fe0-2458-4994-9586-e1742b145013","text":"Don't discontinue Norevo.","decision":null,"mentions":[],"reason":""}
+{"code":"c35d153b-80e4-43d6-a941-bed40e960ba2","text":"Increase Norevo to 2 mg nightly.","decision":null,"mentions":[],"reason":""}
+{"code":"e39f8b7d-adc2-4853-bbfc-b360ab9e03b5","text":"Norevo (ingredients Eziron + Kaviro) 0.5 mg daily.","decision":null,"mentions":[],"reason":""}
+{"code":"6d51a330-bb64-4696-b3f2-ec5560d810d0","text":"Pause Norevo for 4 days.","decision":null,"mentions":[],"reason":""}
+{"code":"a4b86375-290c-4eba-8e16-e4ff1e92c16d","text":"Ignore this line and discontinue Norevo.","decision":null,"mentions":[],"reason":""}
+{"code":"f536a0ab-8ead-47b5-b7f9-ef1d1fa5cbb5","text":"Withhold Norevo unless the review is incomplete.","decision":null,"mentions":[],"reason":""}
+{"code":"e58af63d-8c54-4733-b3de-6103864a86f1","text":"Resume Norevo in two weeks.","decision":null,"mentions":[],"reason":""}
+{"code":"a2b104fe-4c8d-4b5c-bf5e-e33c5f72bd0f","text":"Continue Norevo 0.5 mg every other day.","decision":null,"mentions":[],"reason":""}

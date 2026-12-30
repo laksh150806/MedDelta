@@ -36,6 +36,18 @@ with sync_playwright() as p:
     assert proposal['mentions'][1]['name']['confirmation']=='confirmed'
     assert proposal['mentions'][0]['negation']['original']=='Do not'
     assert not any(e['docId']==record['id'] for i in data['comparison']['items'] for e in i['events'])
+    page.locator('#protected-launch').click()
+    phrase='fictional browser test phrase'
+    page.locator('#protected-password').fill(phrase)
+    page.locator('#protected-repeat').fill(phrase)
+    with page.expect_download() as enc:page.locator('#protected-submit').click()
+    encrypted=Path(enc.value.path()).read_bytes()
+    assert encrypted.startswith(b'MDX1') and b'Hybrid fixture' not in encrypted
+    page.locator('#protected-launch').click()
+    page.locator('#protected-file').set_input_files(dict(name='report.mdx',mimeType='application/octet-stream',buffer=encrypted))
+    page.locator('#protected-password').fill(phrase)
+    with page.expect_download() as plain:page.locator('#protected-submit').click()
+    assert json.loads(Path(plain.value.path()).read_text())['records']==data['records']
     assert not errors,errors
     assert all(method=='GET' and host=='localhost' for method,host in requests)
     print('Local transformer, human confirmation, mobile rendering and timeline isolation passed.')

@@ -12,7 +12,19 @@
  <header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> <strong>Medication review</strong></div><div class="top-right"><a class="text-button" href="validation.html" target="_blank" rel="noopener">Validation lab ↗</a><span class="version-label"><span class="local-dot"></span>Local processing</span><button class="icon-button" id="help-button" aria-label="Open help"><span data-icon="help"></span></button></div></header>
  <main id="main">
  <div class="page-heading"><div><div class="eyebrow">CONNECT THE RECORDS. CLARIFY THE CHANGES.</div><h1>Every change has a story.</h1><p>See what changed, what matches, and what needs a closer look.</p></div><button class="button button-outline" id="export-button"><span data-icon="download"></span>Export review</button></div>
- <div class="export-privacy"><span>Full exports contain unencrypted records, filenames and reviewer notes.</span> <button type="button" class="text-button" id="counts-button">Export counts only</button></div>
+ <div class="export-privacy"><span>Export review saves unencrypted records, filenames and reviewer notes.</span> <button type="button" class="text-button" id="counts-button">Export counts only</button>
+ <button type="button" class="text-button" id="protected-launch">Password-protected copy</button></div>
+<dialog id="protected-dialog"><form id="protected-form" class="dialog-body" autocomplete="off">
+<h2>Password-protected review</h2>
+<p>Save the current full review encrypted. Use a unique passphrase of at least 16 characters. Lost passphrases cannot be recovered.</p>
+<label>To decrypt an existing copy instead, select a .mdx file<input id="protected-file" type="file" accept=".mdx"></label>
+<p>Decryption downloads a readable JSON file. It does not import the report. Maximum file size 32 MiB.</p>
+<label>Passphrase<input type="password" required minlength="16" maxlength="512" autocomplete="new-password" id="protected-password"></label>
+<label>Repeat passphrase<input type="password" minlength="16" maxlength="512" autocomplete="new-password" id="protected-repeat"></label>
+<p id="protected-error" class="form-error" role="alert"></p>
+<button type="button" class="button button-outline" data-close="protected-dialog">Cancel</button>
+<button type="submit" class="button button-primary" id="protected-submit">Save encrypted review</button>
+</form></dialog>
  <section class="case-card" aria-label="Current case"><div class="case-avatar"><span data-icon="folder"></span></div><div class="case-info"><div class="case-line"><h2 id="case-title">Discharge & follow-up</h2><span class="badge badge-demo" id="case-badge">Fictional demo</span></div><p id="case-description"></p></div><div class="case-actions"><label class="sr-only" for="demo-select">Choose a sample case</label><select id="demo-select"><option value="handoff">Discharge & follow-up</option><option value="natural">Review natural wording</option><option value="clear">A documented change</option><option value="uncertain">Missing information</option></select><button class="button button-primary" id="add-record"><span data-icon="plus"></span>Add record</button></div></section>
  <div class="demo-disclaimer" id="demo-disclaimer"><span data-icon="info"></span><span>Fictional records for exploring the prototype. Findings describe the documents, not what someone should take.</span></div>
  <section class="stats" aria-label="Comparison summary" id="stats"></section>

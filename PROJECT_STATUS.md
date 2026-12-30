@@ -1,8 +1,16 @@
 # MedDelta project status
 
-## Phase 2 delivery
+## Phase 3 · v0.7.0 development candidate
 
-The branch `phase-2-biomedical-nlp` descends from the verified Phase 1 revision `ee4a35b`. [Acceptance review](docs/phase2/ACCEPTANCE.md) recommends a research-prototype merge subject to owner approval. No branch has been merged. No pharmacist review or clinical validation has occurred.
+Owner-approved fast-forwards preserved v0.5.0, v0.5.1 and v0.6.0 on main. [Technical review and rights register](docs/phase3/CLEARANCE.md). The Phase 2 gate passed 97 tests and five browser suites. Phase 3 passes 112 tests and six Chromium suites, including a real local transformer, isolated decisions and protected export. No changes to historical datasets or reports. No Phase 3 merge or Phase 4 authorization.
+
+- [Study](docs/phase3/STUDY.md) covers 512 new fictional lines, 384 challenge cases, eight full comparisons and 48 constrained generation trials. Expanded rules performed best. Full agreement sacrificed substantial coverage. OCR enhancement harmed the faded fixture.
+- [Implementation](ARCHITECTURE.md) and [model cards](docs/phase3/MODELS.md) document a small trained transformer, an offline Qwen experiment and exclusions. No pretrained clinical extraction model was cleared for integration.
+- [Independent validation](docs/phase3/VALIDATION.md) remains pending after three planning enquiries. No participant study, response rate or correction-time estimate. [Academic scope](docs/phase3/ACADEMIC.md). Release and Apache licensing remain blocked on ownership and redistribution evidence.
+
+## Historical Phase 2 delivery
+
+The branch `phase-2-biomedical-nlp` descends from the verified Phase 1 revision `ee4a35b`. [Acceptance review](docs/phase2/ACCEPTANCE.md) recommends a research-prototype merge subject to owner approval. Both approved branches have since merged. No pharmacist review or clinical validation has occurred.
 
 - **Verification** covered 97 Node tests, five Chromium suites, both legacy report checks, pinned historical and vendor hashes and the new reproducibility check. No new runtime packages. No private records used.
 - **Workflow** adds a separate evidence panel, raw offsets, pending/confirmed/rejected decisions and a counts-only download. [Schema](docs/phase2/SCHEMA.md). Complex annotations do not enter timeline calculations.
@@ -11,7 +19,7 @@ The branch `phase-2-biomedical-nlp` descends from the verified Phase 1 revision 
 
 The remaining tables describe the original recovery work and use the legacy comparison protocol.
 
-**v0.6.0 Phase 2 development candidate. Phase 3 awaits owner approval.** This is a browser-local software research prototype. The supplied cases are fictional, the reference labels are developer proposals and pharmacist review is pending.
+This is a browser-local software research prototype. The supplied cases are fictional, the reference labels are developer proposals and pharmacist review is pending.
 
 ## Historical Phase 1 recovery and verification
 
@@ -49,7 +57,7 @@ Temporal evaluation uses 24 packets. All methods also matched and covered 8/8 pr
 ## Review decisions and remaining risks
 
 - Review compatibility of stricter numeric, wording and server rules. No hosted instance was changed. See [architecture and debt](ARCHITECTURE.md) and [change log](CHANGELOG.md).
-- Confirm contributor rights, institutional restrictions, trained-data provenance, font redistribution and bundled notices. [Ownership audit](docs/OWNERSHIP_AND_LICENSES.md). No project license selected.
+- Confirm contributor rights, institutional restrictions, trained-data provenance, font redistribution and bundled notices. [Ownership audit](docs/OWNERSHIP_AND_LICENSES.md). Apache-2.0 conditionally approved, pending clearance.
 - Review [security and safety](SECURITY.md). Untrusted files, manual review errors, exact-name ambiguity, plaintext exports and incomplete evidence remain significant risks. Other browsers and real-world document accuracy are unverified.
 - Approve or revise the [draft review procedure](docs/PHARMACIST_REVIEW.md). Independent authorship, qualified review, adjudication, data permissions and a locked evaluation remain outstanding.
-- Review the v0.6 findings before deciding on the [next milestone](MASTER_ROADMAP.md).
+- Review the v0.7 findings before deciding on the [next milestone](MASTER_ROADMAP.md).

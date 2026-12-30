@@ -4,7 +4,13 @@ A working medication-record comparison prototype. Open dated source records, ins
 
 ![MedDelta medication review workspace with fictional sample records](docs/preview.png)
 
-**Phase 2 development milestone v0.6.0.** All 97 automated tests and five browser suites passed. The existing developer-authored benchmarks are preserved. Updated runs are regression checks on previously seen examples. Pharmacist review and independent evaluation are pending.
+**v0.7.0 development candidate** on `phase-3-local-ai`. Main remains at v0.6.0. Use fictional or appropriately authorized de-identified records only. Clinical effectiveness and independent performance are unknown.
+
+[Study and data card](docs/phase3/STUDY.md) · [Model cards and CPU measurements](docs/phase3/MODELS.md) · [Validation and ethics](docs/phase3/VALIDATION.md) · [Literature](docs/phase3/ACADEMIC.md) · [Rights status](docs/phase3/CLEARANCE.md)
+
+**Try the local experiment.** Save a fictional record such as “Do not stop Zelve; hold Norevo.” Open **Source records → Review extraction → Hybrid evidence check**. Run the local transformer and inspect literal offsets. A saved decision stays outside the comparison. On the developer challenge the expanded rules recovered 163/200 positive lines and full agreement recovered 58/200. The hybrid remains experimental.
+
+Use **Password-protected copy** to encrypt a review or save a decrypted JSON copy locally. **Export review** and lab exports are plaintext. The optional OCR enhancement can erase faint text. Compare every selected line against its original.
 
 [Status and results](PROJECT_STATUS.md) · [Architecture](ARCHITECTURE.md) · [Research plan](RESEARCH_PLAN.md) · [Roadmap](MASTER_ROADMAP.md) · [Security](SECURITY.md) · [Ownership audit](docs/OWNERSHIP_AND_LICENSES.md) · [Changelog](CHANGELOG.md)
 
@@ -15,7 +21,7 @@ A working medication-record comparison prototype. Open dated source records, ins
 Install Node.js 22 or later, then run:
 
 ```sh
-git clone --branch phase-2-biomedical-nlp https://github.com/laksh150806/MedDelta.git
+git clone --branch phase-3-local-ai https://github.com/laksh150806/MedDelta.git
 cd MedDelta
 npm start
 ```
@@ -28,17 +34,9 @@ Open http://localhost:3000. No package installation, API key, database, or paid 
 npm run verify
 ```
 
-For headless browser checks, keep the local server running and use Python Playwright with system Chromium or Playwright Chromium in another terminal.
+Verification uses Node 22 and Python 3.12. With Python Playwright, system Chromium and port 3000 free, run `npm run browser:check` for all six browser suites. Stop any previous server first. The runner starts and stops its own server. Standard verification needs no PyTorch or external weights.
 
-```sh
-python scripts/smoke_pdf.py
-python scripts/smoke_ocr.py
-python scripts/smoke_validation.py
-python scripts/smoke_review.py
-python scripts/smoke_spans.py
-```
-
-## Phase 2 evidence review
+## Evidence review
 
 Open **Source records → Review extraction → Evidence spans** to inspect names, actions, units, dates, conditions and negation against source offsets. Confirm or reject the interpretation separately. These annotations stay out of the comparison. **Export counts only** omits records, citations and reviewer text. Full downloads are unencrypted.
 
@@ -102,7 +100,7 @@ Use only fictional or appropriately de-identified records. Exported files contai
 
 ## Next research milestone
 
-After owner review, use the [span review kit](docs/phase2/REVIEW_KIT.md) and [temporal review protocol](docs/PHARMACIST_REVIEW.md) to collect independent judgments and plan a fresh, separately authored holdout. Local language models remain future work. Handwriting, multilingual extraction, and broader medication matching remain future work.
+After owner review, use the [span review kit](docs/phase2/REVIEW_KIT.md) and [temporal review protocol](docs/PHARMACIST_REVIEW.md) to collect independent judgments and plan a fresh, separately authored holdout. A constrained CPU generation experiment is available for frozen fictional inputs only. Handwriting, multilingual extraction, and broader medication matching remain future work.
 
 See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for scope, evaluation design, prior work, and the semester plan.
 

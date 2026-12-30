@@ -17,3 +17,7 @@
 :is(#span-review,#hybrid-review) select {max-width:100%;width:100%}
 :is(#span-review,#hybrid-review) blockquote {margin:8px 0;white-space:pre-wrap}
 :is(#span-review,#hybrid-review) li {font-size:14px;line-height:1.6}
+#protected-dialog {width:min(510px, calc(100vw - 24px));color:var(--ink)}
+#protected-form {line-height:1.5;overflow-wrap:anywhere}
+#protected-form input {display:block;width:100%;min-width:0;margin:6px 0 16px}
+#protected-form button {margin:5px 0;max-width:100%;white-space:normal}

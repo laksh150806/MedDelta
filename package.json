@@ -12,11 +12,12 @@
     "benchmark": "node scripts/benchmark.mjs",
     "benchmark:check": "node scripts/benchmark.mjs --check",
     "integrity:check": "node scripts/integrity.mjs",
-    "verify": "npm run integrity:check && npm test && npm run evaluate:check && npm run benchmark:check && npm run nlp:check",
+    "verify": "npm run integrity:check && npm test && npm run evaluate:check && npm run benchmark:check && npm run nlp:check && npm run phase3:check",
     "nlp": "node scripts/nlp.mjs",
     "nlp:check": "node research/nlp/build.mjs && node scripts/nlp.mjs --check",
     "nlp:profile": "node research/nlp/profile.mjs",
     "nlp:stress": "node research/nlp/probe.mjs",
-    "browser:check": "bash scripts/browser-check.sh"
+    "browser:check": "bash scripts/browser-check.sh",
+    "phase3:check": "node scripts/sbom.mjs --check && python3 research/phase3/challenge/build.py && node research/phase3/study.mjs --check"
   }
 }

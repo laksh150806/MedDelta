@@ -11,3 +11,5 @@ Retain all bundled licenses, copyright, attribution and warranty text intact. [D
 | Research-only tools | Python, NumPy, scikit-learn, PyTorch, llama.cpp, llama-cpp-python, Playwright, browser and fixture tools retain upstream terms. No third-party model weights, executable runtimes or terminology databases are bundled by Phase 3. |
 
 Do not redistribute unresolved assets on the basis of this inventory. Obtain full upstream notices, corresponding sources and written clearance as applicable before release.
+
+[Model and tokenizer records](docs/phase3/MODELS.md) distinguish the first-party fictional transformer from the optional Qwen CPU experiment and excluded biomedical models. [Dataset provenance and trace limitations](docs/phase3/STUDY.md) apply to template sources, generated labels, model output excerpts, OCR fixtures and study artifacts. No separately transferable rights in earlier contributions, project names or future human annotations are asserted.

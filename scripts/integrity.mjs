@@ -12,6 +12,7 @@ function check(files, prefix = '', description = 'historical v0.5') {
 }
 check(historical.sha256);
 check(JSON.parse(read('research/frozen.json')), '', 'Phase 1 reports and Phase 2 research inputs');
+check(JSON.parse(read('research/phase3/pins.json')), '', 'Phase 2 reports and Phase 3 experiments');
 for (const vendor of ['pdfjs', 'tesseract']) {
   const dir = 'dist/vendor/' + vendor + '/';
   const manifest = JSON.parse(read(dir + 'VENDOR.json'));

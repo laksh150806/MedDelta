@@ -65,6 +65,7 @@ with sync_playwright() as p:
     source=record['sourceImport'];assert source['type']=='image' and source['ocrUsed']
     assert len(source['sha256'])==64 and source['lines'][0]['originalText']==original
     assert source['lines'][0]['text']==original.rstrip('.') and source['lines'][0]['bbox']
+    assert source["lines"][0]["originalRegion"]==source["lines"][0]["bbox"] and source["lines"][0]["scanTransform"]["degrees"]==0
     events=[e for i in report['comparison']['items'] for e in i['events'] if e['docTitle']=='OCR integration example']
     assert len(events)==3 and all(e['extraction']=='human-confirmed' for e in events)
     assert events[0]['sourceLocation']['sourceType']=='image'

@@ -1,3 +1,4 @@
+import {setupProtection} from './protected-export.js';
 import {prepareScan,originalRegion,ambiguousNumber} from './scan.js';
 import {regimen,DEMOS,validDate} from './engine.js';
 import {compareRecords,parseRecord,VERSION,extractionDraft,countsOnly} from './nlp/workspace.js';
@@ -190,8 +191,12 @@ $('#extraction-form').addEventListener('submit',e=>{
  };
  if(Object.keys(notes).length)confirmAction('Recalculate with reviewed fields?','Existing medication review notes will be cleared because the extracted evidence may change. Export first if you want to keep them.',save);else save();
 });
+function fullReport(){
+ return {application:'MedDelta',version:VERSION,exportedAt:new Date().toISOString(),caseType:edited?'user-edited':'fictional-demo',limitations:'Experimental local action classifier plus field rules; expanded suggestions and OCR-derived records require human confirmation. OCR is for upright printed English; recognition can omit or misread text, and completeness is unverified. Rule-based comparison. No clinical validation, brand mapping, effective-date inference, or treatment recommendations. All unsupported text requires manual review. Reviewer notes do not certify safety.',records:docs,comparison:result,reviewNotes:notes};
+}
+setupProtection(fullReport);
 function exportReport(aggregate=false){
- const report=aggregate?countsOnly(result):{application:'MedDelta',version:VERSION,exportedAt:new Date().toISOString(),caseType:edited?'user-edited':'fictional-demo',limitations:'Experimental local action classifier plus field rules; expanded suggestions and OCR-derived records require human confirmation. OCR is for upright printed English; recognition can omit or misread text, and completeness is unverified. Rule-based comparison. No clinical validation, brand mapping, effective-date inference, or treatment recommendations. All unsupported text requires manual review. Reviewer notes do not certify safety.',records:docs,comparison:result,reviewNotes:notes};
+ const report=aggregate?countsOnly(result):fullReport();
  const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=aggregate?'meddelta-counts.json':`meddelta-review-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast(aggregate?'Only summary counts exported.':'Review exported with source records and notes.');
 }
 document.addEventListener('click',e=>{

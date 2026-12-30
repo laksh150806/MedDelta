@@ -10,3 +10,4 @@ __pycache__/
 .env.*
 meddelta-review-*.json
 meddelta-validation-review*.json
+*.mdx

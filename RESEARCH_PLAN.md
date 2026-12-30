@@ -1,5 +1,11 @@
 # Research plan and reproducibility
 
+## Phase 3 study and future validation
+
+The [pre-training plan](research/phase3/challenge/PLAN.md), [dataset card and experiment registry](docs/phase3/STUDY.md), [model records](docs/phase3/MODELS.md) and [literature and paper outline](docs/phase3/ACADEMIC.md) document the hypothesis, paired results and limitations. Keep the v2 challenge closed to tuning. Agreement reduced unsupported counts but lost coverage. Improved rules had lower conditional error than agreement. No evidence supports a claim of clinical benefit or novelty.
+
+[Validation protocol](docs/phase3/VALIDATION.md) and [draft consent](docs/phase3/PARTICIPATION.md) separate institutional review, individual permission and reuse. No human endpoints are available. Future independent work requires fresh authors, adjudication, blinded custody, prespecified primary outcomes and authorized data handling.
+
 ## v0.6 span extraction protocol
 
 Read the [frozen plan](research/nlp/v1/PLAN.md), [method and results](docs/phase2/RESULTS.md), [schema](docs/phase2/SCHEMA.md), [independent validation kit](docs/phase2/REVIEW_KIT.md) and [feasibility review](docs/phase2/LOCAL_AI.md). The plan and input hashes predate the extractor. The development team authored both splits. These are software measurements. Preserve v1, its failure probes and all older outputs. A future independent corpus must be separately governed, registered and evaluated once by a custodian.

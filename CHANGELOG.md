@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 · Phase 3 development candidate
+
+- Fast-forwarded approved Phase 1 and 2 revisions in order and preserved milestone tags.
+- Added versioned developer challenge, paired comparisons, model and dataset records, literature review and independent validation materials.
+- Trained a compact local transformer. Added opt-in source agreement, isolated review, and a separate CPU-only constrained generation study.
+- Added scan rotation, optional deskew, OCR region tracing, fictional identity ranking, protected review downloads and an integrity-checked vendor inventory.
+- Documented coverage losses, OCR failures and unresolved rights. No model or annotation can independently establish clinical correctness. No new project license or Phase 3 merge.
+
 ## 0.6.0 · Phase 2 development candidate
 
 - Verified Phase 1 at ee4a35b and preserved the legacy engine, frozen inputs and reports.

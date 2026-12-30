@@ -1,0 +1,13 @@
+{
+  "research/nlp/results.json": "5cef3194baa763bf3b58395760e5333a770d2b39d3fdb1471711f68ba0d20337",
+  "research/nlp/profile-linux.json": "bca3bfe41471ae86bfce8c66386b4a9c617f7656d9fbf5cba652b2852f385cf6",
+  "dist/hybrid/token-model.json": "38f7ede18569fa52c61449df77c29b01884983c7dfc90c293566562255843a28",
+  "scripts/ocr-study.py": "ccebd7243c40b95c273efa95f278b381ee76b13b0d3ab8857881c2bd4ec1f109",
+  "research/phase3/challenge/manifest.json": "3d395ad46081e4b4da37659feea93eb663b6e501849517459ac2b91c9b68189b",
+  "research/phase3/challenge/PLAN.md": "cb5f21e2ee7d902c9f730e2b1a2094b8953cd1fe866f6f13c03d762d53213d27",
+  "research/phase3/profile.json": "e474707da6cf32b88b37db483eb368497dab06313c3c713b75b0be0ec63bbc1f",
+  "research/phase3/qwen-trace.json": "c50ba8ceec974fde626cc1507faf81cc22be01254506106c1f65f7a4b572f002",
+  "research/phase3/ocr.json": "a94ce42e261fd05ced6d66e00190f9fa2de7994e816c6ddd9054097bc1df296c",
+  "research/phase3/identity.json": "33be43832fdc632ce9d87a8b966f1b7276d86431ff407a495a397b3da7bd963a",
+  "research/phase3/study.json": "e9866145e73442755e18f67ddf51ae17c5655a89243c734f9cec0196146b3039"
+}
