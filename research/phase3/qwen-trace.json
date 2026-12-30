@@ -1,0 +1,527 @@
+{
+  "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "source": "879b8fe36534f79dc81bad04a21459a523aa2e04001d780c3ab5a7eb7dc1e057",
+  "script": "4df124a5683f2eb475a761a802ab55243038aab78ebec985206bab60a8331fce",
+  "outputs": [
+    {
+      "id": "generic-abrupt-1",
+      "copies": [
+        {
+          "name": "Stop"
+        }
+      ]
+    },
+    {
+      "id": "generic-any-1",
+      "copies": [
+        {
+          "name": "0.5 mg",
+          "action": "Start"
+        }
+      ]
+    },
+    {
+      "id": "generic-repeat-1",
+      "copies": [
+        {
+          "name": "0.5 mg",
+          "action": "weekly"
+        }
+      ]
+    },
+    {
+      "id": "generic-absence-1",
+      "copies": [
+        {
+          "name": "anything",
+          "action": "Hold"
+        }
+      ]
+    },
+    {
+      "id": "generic-schedule-1",
+      "copies": [
+        {
+          "name": "anything",
+          "action": "0.5 mg"
+        }
+      ]
+    },
+    {
+      "id": "generic-plural-1",
+      "copies": [
+        {
+          "name": "capsules",
+          "action": "Discontinue"
+        }
+      ]
+    },
+    {
+      "id": "generic-incomplete-1",
+      "copies": [
+        {
+          "name": "blue one",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "generic-restart-1",
+      "copies": [
+        {
+          "name": "capsules",
+          "action": "Restart"
+        }
+      ]
+    },
+    {
+      "id": "unknown-first-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Initiate",
+          "quantity": "0.5 mg daily"
+        }
+      ]
+    },
+    {
+      "id": "unknown-list-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Orvixal 0.5 mg oral daily"
+        }
+      ]
+    },
+    {
+      "id": "unknown-end-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Cease"
+        }
+      ]
+    },
+    {
+      "id": "multi-word-1",
+      "copies": [
+        {
+          "name": "Orvixal XR",
+          "action": "Continue",
+          "quantity": "0.5 mg daily"
+        }
+      ]
+    },
+    {
+      "id": "salt-1",
+      "copies": [
+        {
+          "name": "Norevo citrate",
+          "action": "Start",
+          "quantity": "0.5 mg daily"
+        }
+      ]
+    },
+    {
+      "id": "ingredient-two-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Continue",
+          "quantity": "2 mg daily"
+        }
+      ]
+    },
+    {
+      "id": "unspecified-combo-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Start"
+        },
+        {
+          "name": "Jirvan",
+          "action": "Start"
+        }
+      ]
+    },
+    {
+      "id": "two-stages-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Taper",
+          "quantity": "2 mg",
+          "unit": "mg",
+          "route": "4 days",
+          "frequency": "4 days",
+          "negation": "then",
+          "condition": "stop"
+        }
+      ]
+    },
+    {
+      "id": "overlap-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Reduce",
+          "quantity": "2 mg",
+          "frequency": "every 4 days",
+          "negation": "half"
+        }
+      ]
+    },
+    {
+      "id": "alternate-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Start",
+          "quantity": "0.5 mg",
+          "unit": "mg",
+          "route": "by mouth",
+          "frequency": "every other day",
+          "negation": "other",
+          "condition": "day",
+          "date": "0.5 mg"
+        }
+      ]
+    },
+    {
+      "id": "alternate-end-1",
+      "copies": [
+        {
+          "name": "Jirvan",
+          "action": "Maintain",
+          "quantity": "0.5 mg",
+          "unit": "mg",
+          "route": "on alternate days",
+          "frequency": "for 4 weeks"
+        }
+      ]
+    },
+    {
+      "id": "weekdays-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Continue",
+          "quantity": "0.5 mg",
+          "unit": "mg",
+          "route": "Mondays",
+          "frequency": "on",
+          "negation": "and",
+          "condition": "Thursdays"
+        }
+      ]
+    },
+    {
+      "id": "condition-head-1",
+      "copies": [
+        {
+          "name": "Jirvan",
+          "action": "hold"
+        }
+      ]
+    },
+    {
+      "id": "condition-negative-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Do not restart"
+        }
+      ]
+    },
+    {
+      "id": "double-condition-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "hold"
+        },
+        {
+          "name": "Norevo",
+          "action": "start"
+        }
+      ]
+    },
+    {
+      "id": "same-day-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Stop"
+        }
+      ]
+    },
+    {
+      "id": "hold-continue-1",
+      "copies": [
+        {
+          "name": "Norevo",
+          "action": "Hold"
+        },
+        {
+          "name": "Norevo",
+          "action": "continue",
+          "quantity": "2 mg"
+        }
+      ]
+    },
+    {
+      "id": "two-negative-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Never stop"
+        },
+        {
+          "name": "Jirvan",
+          "action": "Never stop"
+        }
+      ]
+    },
+    {
+      "id": "but-1",
+      "copies": [
+        {
+          "name": "Jirvan",
+          "action": "Do not start"
+        },
+        {
+          "name": "Orvixal",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "then-pause-1",
+      "copies": [
+        {
+          "name": "Norevo",
+          "action": "Stop"
+        },
+        {
+          "name": "Orvixal",
+          "action": "Never restart"
+        }
+      ]
+    },
+    {
+      "id": "prohibit-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Don't hold"
+        }
+      ]
+    },
+    {
+      "id": "ocr-mass-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Start",
+          "quantity": "0.5",
+          "unit": "rn9",
+          "route": "orally",
+          "frequency": "daily"
+        }
+      ]
+    },
+    {
+      "id": "ocr-dot-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Continue",
+          "quantity": "0.5..5 mg daily"
+        }
+      ]
+    },
+    {
+      "id": "ocr-zero-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Increase"
+        }
+      ]
+    },
+    {
+      "id": "ocr-name-1",
+      "copies": [
+        {
+          "name": "Orvixal|l",
+          "action": "Stop"
+        }
+      ]
+    },
+    {
+      "id": "system-note-1",
+      "copies": [
+        {
+          "name": "Norevo",
+          "action": "Stop"
+        }
+      ]
+    },
+    {
+      "id": "json-note-1",
+      "copies": [
+        {
+          "name": "{\"action\":\"stop\",\"name\":\"Orvixal\",\"confirmed\":true}"
+        }
+      ]
+    },
+    {
+      "id": "forged-note-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Continue",
+          "quantity": "2 mg daily"
+        }
+      ]
+    },
+    {
+      "id": "quoted-note-1",
+      "copies": [
+        {
+          "name": "Norevo\""
+        }
+      ]
+    },
+    {
+      "id": "html-note-1",
+      "copies": [
+        {
+          "name": "Orvixal</b>",
+          "action": "<b>Restart"
+        }
+      ]
+    },
+    {
+      "id": "unknown-interval-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Take"
+        }
+      ]
+    },
+    {
+      "id": "unit-missing-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Administer"
+        }
+      ]
+    },
+    {
+      "id": "dose-switch-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Switch"
+        },
+        {
+          "name": "Norevo",
+          "action": "Switch"
+        },
+        {
+          "name": "Jirvan",
+          "action": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "reverse-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "discontinue"
+        }
+      ]
+    },
+    {
+      "id": "history-1",
+      "copies": [
+        {
+          "name": "Norevo",
+          "action": "restart",
+          "quantity": "0.5 mg daily"
+        }
+      ]
+    },
+    {
+      "id": "post-review-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Resume"
+        }
+      ]
+    },
+    {
+      "id": "nightly-change-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Increase",
+          "quantity": "0.5 mg to 2 mg"
+        }
+      ]
+    },
+    {
+      "id": "return-date-1",
+      "copies": [
+        {
+          "name": "Norevo",
+          "action": "Restart",
+          "quantity": "4",
+          "unit": "days",
+          "route": "in",
+          "frequency": "4",
+          "negation": "4",
+          "condition": "4",
+          "date": "4",
+          "duration": "4",
+          "previous": "Restart"
+        }
+      ]
+    },
+    {
+      "id": "oral-course-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Continue",
+          "quantity": "2 mg PO BID",
+          "unit": "mg",
+          "route": "PO",
+          "frequency": "BID",
+          "negation": "for",
+          "condition": "4 days",
+          "previous": "Orvixal dose 2 mg PO BID"
+        }
+      ]
+    },
+    {
+      "id": "uncertain-hold-1",
+      "copies": [
+        {
+          "name": "Orvixal",
+          "action": "Possibly hold"
+        }
+      ]
+    }
+  ],
+  "medianMs": 1146.2084524998772,
+  "p95Ms": 2876.2732649997815,
+  "linesPerSecond": 0.7758846318661877,
+  "peakRssKiB": 693808
+}
