@@ -1,0 +1,272 @@
+{
+  "browser": "156.0.8078.79",
+  "rows": [
+    {
+      "kind": "clean",
+      "enhance": false,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 4,
+      "regions": 4,
+      "cer": 0.0,
+      "wer": 0.0,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "clean",
+      "enhance": true,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 4,
+      "regions": 4,
+      "cer": 0.0,
+      "wer": 0.0,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "faded",
+      "enhance": false,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 4,
+      "regions": 4,
+      "cer": 0.0,
+      "wer": 0.0,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "faded",
+      "enhance": true,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [],
+      "error": "No printed text was recognized. Use a clearer, upright image. Handwriting is not supported.",
+      "angle": 0,
+      "exact": 0,
+      "regions": 0,
+      "cer": 1.0,
+      "wer": 1.0,
+      "exactNumberUnits": 0
+    },
+    {
+      "kind": "skew",
+      "enhance": false,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily,",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine,",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 2,
+      "regions": 4,
+      "cer": 0.024096385542168676,
+      "wer": 0.14285714285714285,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "skew",
+      "enhance": true,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": -4,
+      "exact": 4,
+      "regions": 4,
+      "cer": 0.0,
+      "wer": 0.0,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "rotated",
+      "enhance": false,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "'Xal|ed pIoH",
+        "\u2018QUIAISY do1s",
+        "APpj@am Bow 0Z aA|9Z Wels",
+        "\u2018Ajlep Bu G'0 OASION 2NUIU0D"
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 0,
+      "regions": 4,
+      "cer": 0.891566265060241,
+      "wer": 1.0,
+      "exactNumberUnits": 0
+    },
+    {
+      "kind": "rotated",
+      "enhance": true,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": 180,
+      "exact": 4,
+      "regions": 4,
+      "cer": 0.0,
+      "wer": 0.0,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "columns",
+      "enhance": false,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily. Stop Kelvine.",
+        "Start Zelve 20 mcg weekly. Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 0,
+      "regions": 2,
+      "cer": 0.3373493975903614,
+      "wer": 0.2857142857142857,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "columns",
+      "enhance": true,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily. Stop Kelvine.",
+        "Start Zelve 20 mcg weekly. Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 0,
+      "regions": 2,
+      "cer": 0.3373493975903614,
+      "wer": 0.2857142857142857,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "table",
+      "enhance": false,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily.",
+        "Stop Kelvine.",
+        "Start Zelve 20 mcg weekly.",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 2,
+      "regions": 4,
+      "cer": 0.3373493975903614,
+      "wer": 0.2857142857142857,
+      "exactNumberUnits": 2
+    },
+    {
+      "kind": "table",
+      "enhance": true,
+      "expected": [
+        "Continue Norevo 0.5 mg daily.",
+        "Start Zelve 20 mcg weekly.",
+        "Stop Kelvine.",
+        "Hold Calrex."
+      ],
+      "actual": [
+        "Continue Norevo 0.5 mg daily.",
+        "Stop Kelvine.",
+        "Start Zelve 20 mcg weekly.",
+        "Hold Calrex."
+      ],
+      "error": null,
+      "angle": 0,
+      "exact": 2,
+      "regions": 4,
+      "cer": 0.3373493975903614,
+      "wer": 0.2857142857142857,
+      "exactNumberUnits": 2
+    }
+  ]
+}

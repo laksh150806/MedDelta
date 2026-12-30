@@ -1,0 +1,22 @@
+[
+ ["Norevo","5 mg","tablet","F01"],
+ ["Eziron","10 mg","tablet","F02"],
+ ["Norevo XR","5 mg","extended release","F03"],
+ ["Noreva","","","F04"],
+ ["Minvyl + Lorpen","","","F05"],
+ ["Zelve Duo","","","F05"],
+ ["Calrex","","","F07"],
+ ["Jirvan","","","F09"],
+ ["Jyrvan","","","F10"],
+ ["Trinor","","","F06"],
+ ["Kelv1ne","","","F06"],
+ ["Cairex","","","F07"],
+ ["Nor evo","10 mg","tablet","F02"],
+ ["Lorpen + Minvyl","","","F05"],
+ ["Norevo","","",null],
+ ["Eziron","5 mg","",null],
+ ["Jirvyn","","",null],
+ ["Unknown","","",null],
+ ["Norevo","3 mg","tablet",null],
+ ["Calrex","","capsule",null]
+]
