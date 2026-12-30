@@ -1,0 +1,11 @@
+{
+  "version": "longitudinal-1",
+  "source": "AI-assisted developer fixtures only",
+  "sha256": {
+    "families.txt": "dc24856ae406b736028ed831b6e29932e6905b85a098be107971ab1897c4d5c9",
+    "PLAN.md": "fd0d9d2bc0294f0495f56c2b3ec9c2b7032f685d4a9e76ecba29eb402879d46d",
+    "build.py": "a0cc867f8c89f19b3b96772adbef750b88a6b27044a337433a87609f7fc49b23",
+    "development.jsonl": "5cacd6d55ea817845eaac3932f3893522cd050cd9415c3d32219951f18cb883c",
+    "challenge.jsonl": "b1692f882c97f42570e10accf47510a9632ac6eabf11805aad3809ba2f63a952"
+  }
+}

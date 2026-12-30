@@ -1,0 +1,7 @@
+# Longitudinal challenge 1 · prior design
+
+Measure which single documentary relationship, if any, is supported for the shared literal medication across two dated records. Preserve same-date contradictions as a distinct positive class. Withhold on ambiguity, uncertain order, relative future timing, unmapped layout, unresolved identity and negation. Compare documentary actions without inferring treatment status. Amount changes require explicit comparable values. Course language alone does not certify adherence.
+
+Each family has eight linked substitutions. Split by family, never by individual row. Related semantic operations and slot vocabulary recur. These developer-visible templates are AI-assisted regression cases. No independent, practice or pharmacist observations. Freeze before implementing the graph. No optimization on evaluation results. Preserve errors, including questionable labels, for audit.
+
+Compare document order only, effective-time graph and a neural name gate on the same pairs. Report multiclass exact, conditional error, positive exact, false accepts on expected withholding and missed positives. At equal coverage compare a deterministic ranking and the same proposals reordered by transformer corroboration. Resolve score ties by a fixed hash of case ID, never gold. Plot cumulative errors. Scores are ordinal. Bootstrap families together with replacement, 4000 draws, seed 804. Separate original v2 mention metrics and scan experiments from this relation task. No clinical claims.
