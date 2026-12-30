@@ -1,0 +1,11 @@
+{
+  "id": "meddelta-instructions-v1",
+  "schema": "meddelta-spans-v1",
+  "authorship": "Developer-authored fictional templates. No pharmacist review. No independent test.",
+  "split": "Disjoint construction families, six variants each. Shared vocabulary and attributes.",
+  "files": {
+    "families.txt": "c1e756415334b4ebc456c5c3a66062723fbba09e4ac4ff91dbd789b508ed2e59",
+    "development.jsonl": "7619e4ac3fb12b796bbc0fba6de4587993312a9779df3568b972144826cfe4e6",
+    "evaluation.jsonl": "446e1cc91bfb709764e59f97c8cd153092085130c83fef980f970a563949c5d9"
+  }
+}
