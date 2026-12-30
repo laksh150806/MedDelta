@@ -28,7 +28,7 @@ All configurations share the same proposal extraction. Document order uses creat
 
 ## Findings
 
-| Pair method | Exact /384 | Positive /200 | Accepted | Coverage | Wrong / accepted | False accepts /184 | Missed positives |
+| Pair method | Exact /384 | Positive /200 | Accepted | Coverage | Wrong / accepted | False accepts /184 | Abstained positives |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Document date | 335 | 151 | 167 | 43.49% | 16/167 | 0 | 33 |
 | Effective graph | 343 | 159 | 159 | 41.41% | 0/159 | 0 | 41 |
@@ -36,7 +36,7 @@ All configurations share the same proposal extraction. Document order uses creat
 | Rule rank, matched | 311 | 127 | 127 | 33.07% | 0/127 | 0 | 73 |
 | Neural rank, matched | 311 | 127 | 127 | 33.07% | 0/127 | 0 | 73 |
 
-False acceptance counts only proposals on expected-withhold cases. Wrong accepted includes wrong relationship classes on positives. A missed positive is an empty output on a positive case. The 16 document-order errors are class substitutions. Fixed-policy family-paired percentile intervals use 4,000 draws of 48 families with replacement, seed 804. Changes below are percentage points. These descriptive intervals condition on the observed families and selection sets. They do not quantify author bias or unseen construction types.
+False acceptance counts only proposals on expected-withhold cases. Wrong accepted includes wrong relationship classes on positives. The historical JSON field `falseRejects` counts abstentions on positive cases. Across 200 positives, the document-date baseline correctly classified 151 (75.5%), abstained on 33 and accepted 16 with the wrong class. Thus 49/200 positives were missed or incorrectly handled. All 167 accepted cases were positive and 16/167 were wrong (9.58%). The other 184 cases all required withholding and were correctly withheld. Total abstentions were 217/384. Exact agreement was (151 + 184)/384. For the effective graph 41/200 positives were withheld and none misclassified. For each gate and matched configuration 73/200 were withheld and none misclassified. Fixed-policy family-paired percentile intervals use 4,000 draws of 48 families with replacement, seed 804. Changes below are percentage points. These descriptive intervals condition on the observed families and selection sets. They do not quantify author bias or unseen construction types.
 
 | Pair | Exact change [95% interval] | Coverage change | Wrong per case change |
 |---|---|---|---|
@@ -44,7 +44,7 @@ False acceptance counts only proposals on expected-withhold cases. Wrong accepte
 | Gate minus graph | −8.33 [−16.67, −2.08] | −8.33 [−16.67, −2.08] | 0 [0, 0] |
 | Neural minus rule rank at 127 | 0 [−10.94, 10.94] | 0 [−10.94, 10.94] | 0 [0, 0] |
 
-Equal full-sample coverage can differ within bootstrap draws because the selected families differ. A zero-width interval is a feature of resampling zero observed errors. It does not bound future failures. There was no demonstrated advantage from neural ranking. The graph traded eight additional missed positives for removing 16 wrong classifications. Intervals for graph improvement include zero.
+Equal full-sample coverage can differ within bootstrap draws because the selected families differ. A zero-width interval is a feature of resampling zero observed errors. It does not bound future failures. There was no demonstrated advantage from neural ranking. The graph traded eight additional abstained positives for removing 16 wrong classifications. Intervals for graph improvement include zero.
 
 **Error taxonomy.** The graph recovered 40/56 stops, 16/32 restarts, 16/24 holds, 8/8 repetitions, 16/16 amount changes, 16/16 frequency changes, 15/16 tapers and 32/32 same-day contradictions. It withheld eight examples in each of five families involving differing route specificity, reversed effective chronology, later retrospective reporting, prior cessation followed by “today”, and parallel clauses. One decimal taper failed. These are exposed errors. Preserve the labels and investigate under a new development protocol.
 
@@ -52,7 +52,7 @@ Equal full-sample coverage can differ within bootstrap draws because the selecte
 
 All eight v2 methods were replayed unchanged. For equal acceptance at 40/384, each method's covered set was thinned by case hash. This controls the count, without modeling confidence or forcing the same cases. The 40-line comparison is exploratory. Entity F1 retains the full 240-name denominator. Alignment counts include canonical action labels validated against an allowed vocabulary.
 
-| Method | Full exact /384 | Full missed positives | Matched positive exact /200 | Wrong /40 | False accepts | Name F1 | Fields /760 | Aligned / emitted |
+| Method | Full exact /384 | Full abstained positives | Matched positive exact /200 | Wrong /40 | False accepts | Name F1 | Fields /760 | Aligned / emitted |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Strict | 173 | 182 | 17 | 23 | 23 | .121 | 68 | 182/182 |
 | Linear | 175 | 165 | 17 | 23 | 23 | .121 | 50 | 149/149 |
