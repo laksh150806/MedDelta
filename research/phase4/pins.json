@@ -1,0 +1,12 @@
+{
+  "research/phase4/manifest.json": "5d7531107b58e1c0fc19fd8a857cab46b198fed32b777027f0b54fb792309dde",
+  "research/phase4/ocr.json": "3acd19f6099b105807602a2d772cc041fb0ed4020d5d9412e9f45f473c9077eb",
+  "research/phase4/inventory.json": "c1e597a97d517ac369c34f808aa6f902052aea57bbe5be1842b5cdcf39d87f3f",
+  "research/phase4/results.json": "1faba9c4a02c5595d4777dfba9d12c8b889fa4c540634183e429e8396201f0fb",
+  "research/phase4/profile.json": "b54b425ef3411d3484af61ab48812f0493c881045a836925af12beea4aecf501",
+  "scripts/ocr4.py": "0423aa0affc2699dfe81fae2ca18cb83b0d6a6c631b06037c4cf84fbb255182f",
+  "dist/longitudinal/layout.js": "28ed80418faa08a180a88f30f939ea343de0437510b434cedfc2f1440616d715",
+  "docs/phase4/notices/MozillaQuickJS.txt": "7fdaed3d938f3dfce7189db07e74773c23789143a55db81a95d09dcbfda267b0",
+  "docs/phase4/notices/Naptha.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "docs/phase4/notices/QuickJS.txt": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d"
+}

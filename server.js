@@ -11,7 +11,7 @@ const types = {
   gz: 'application/gzip', pdf: 'application/pdf', wasm: 'application/wasm', ttf: 'font/ttf',
 };
 const policy = [
-  "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "worker-src 'self'",
+  "default-src 'self'", "connect-src 'self'", "frame-src 'none'",  "script-src 'self' 'wasm-unsafe-eval'", "worker-src 'self'",
   "img-src 'self' blob: data:", "font-src 'self' blob: data:", "style-src 'self' 'unsafe-inline'",
   "object-src 'none'", "base-uri 'none'", "frame-ancestors 'none'", "form-action 'none'",
 ].join('; ');
@@ -19,6 +19,12 @@ const policy = [
 export function createServer() {
   return http.createServer(async (req, res) => {
     res.setHeader('Content-Security-Policy', policy);
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    res.setHeader('Cache-Control', 'no-store');
+    if (!/^(localhost|127\.0\.0\.1)(:\d{1,5})?$/i.test(req.headers.host??'')) {
+      res.writeHead(421).end();
+      return;
+    }
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');

@@ -26,6 +26,14 @@ with sync_playwright() as p:
     page.locator('#history-open').click()
     lab=page.locator('#history-lab')
     assert lab.locator('mark').count()>3
+    editor=lab.locator('#pair-edit')
+    editor.locator('summary').click()
+    editor.locator('button').click()
+    assert 'overlap' in editor.inner_text() and 'withhold' in editor.inner_text()
+    editor.locator('input').first.fill('2027-02')
+    editor.locator('button').click()
+    assert 'restarts' in editor.inner_text()
+    editor.locator('summary').click()
     def section(name):
         lab.locator('[data-panel="'+name+'"]').click()
         assert lab.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')

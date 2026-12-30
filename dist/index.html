@@ -26,6 +26,15 @@
 <button type="button" data-panel="study">Benchmarks</button>
 </div>
 <label>Reviewer code<input maxlength="80" id="history-reviewer" autocomplete="off"></label>
+<details id="pair-edit"><summary>Explore two fictional records with incomplete dates</summary>
+<p>Use YYYY, YYYY-MM, YYYY-MM-DD or leave the date empty. This exercise stays outside your review and exports.</p>
+<label>Document A date<input maxlength="10" value="2028-02"></label>
+<label>Document A text<textarea maxlength="1500">Hold Tivora.</textarea></label>
+<label>Document B date<input maxlength="10" value="2028-02-10"></label>
+<label>Document B text<textarea maxlength="1500">Restart Tivora.</textarea></label>
+<button type="button" class="button button-outline">Compare fictional dates</button>
+<div aria-live="polite"></div>
+</details>
 <p role="status" aria-live="polite"></p>
 <section class="history-body" aria-label="Evidence explorer"></section>
 </div></dialog>

@@ -4,9 +4,9 @@
   "version": 1,
   "metadata": {
     "component": {
-      "name": "meddelta-browser-vendor-assets",
+      "name": "meddelta-assets-and-research-tools",
       "type": "application",
-      "version": "0.7.0"
+      "version": "0.8.0"
     }
   },
   "components": [
@@ -2209,6 +2209,177 @@
         {
           "alg": "SHA-256",
           "content": "10fff78484067759c43028a02a72d76d0b90eb17302bb23b58a9ec5410bc928b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / giflib",
+      "version": "fa37672085ce4b3d62c51627ab3c8cf2dda8009a",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / leptonica",
+      "version": "4af068b56a9674da915debea4ed7e1b9885b17e8",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / libjpeg",
+      "version": "6c0fcb8ddee365e7abc4d332662b06900612e923",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / libpng",
+      "version": "a37d4836519517bdce6cb9d956092321eca3e73b",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / libtiff",
+      "version": "b51bb157123264e26d34c09cc673d213aea61fc7",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / libwebp",
+      "version": "20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / openlibm",
+      "version": "ae2d91698508701c83cab83714d42a1146dccf85",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / tesseract",
+      "version": "5a21eebeacd77dd181eec17317de7e3a20b7b9fb",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "Tesseract core source reference / zlib",
+      "version": "21767c654d31d2dccdde4330529775c6c5fd5389",
+      "scope": "optional",
+      "description": "Submodule in tesseract.js-core v6.1.2. Inclusion in compiled binary requires verification."
+    },
+    {
+      "type": "library",
+      "name": "QuickJS",
+      "version": "3d5e064e9dd67c70f7962836505a7fa067bf0a4e",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pdf.js.quickjs",
+      "version": "b62f7cd527363ca2c1fe7467f274bc9acbf78c24",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Liberation Sans",
+      "version": "1.07.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0 with Liberation font exception"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "naptha/tessdata English best_int",
+      "version": "b86746569320a6103cea84cc2b8d9ee74f0f45d3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "torch",
+      "version": "2.9.1+cpu",
+      "scope": "optional",
+      "purl": "pkg:pypi/torch@2.9.1%2Bcpu"
+    },
+    {
+      "type": "library",
+      "name": "llama-cpp-python",
+      "version": "0.3.38",
+      "scope": "optional",
+      "purl": "pkg:pypi/llama-cpp-python@0.3.38"
+    },
+    {
+      "type": "library",
+      "name": "playwright",
+      "version": "1.62.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/playwright@1.62.0"
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/pillow@13.0.0"
+    },
+    {
+      "type": "library",
+      "name": "reportlab",
+      "version": "4.4.9",
+      "scope": "optional",
+      "purl": "pkg:pypi/reportlab@4.4.9"
+    },
+    {
+      "type": "library",
+      "name": "scikit-learn",
+      "version": "1.8.0",
+      "scope": "optional",
+      "purl": "pkg:pypi/scikit-learn@1.8.0"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.3.5",
+      "scope": "optional",
+      "purl": "pkg:pypi/numpy@2.3.5"
+    },
+    {
+      "type": "file",
+      "name": "dist/hybrid/token-model.json",
+      "version": "md-token-1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38f7ede18569fa52c61449df77c29b01884983c7dfc90c293566562255843a28"
         }
       ]
     }

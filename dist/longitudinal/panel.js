@@ -177,6 +177,24 @@ export function setupTimeline(getDocs,showOriginal){
     }
     kind='timeline';render();dialog.showModal();
   };
-  dialog.onclose=()=>content.replaceChildren();
+  const pair=dialog.querySelector('#pair-edit');
+  const summary=pair.querySelector('div');
+  pair.oninput=()=>summary.replaceChildren();
+  pair.querySelector('button').onclick=()=>{
+    try {
+      const dates=pair.querySelectorAll('input');
+      const exercise=buildGraph([...pair.querySelectorAll('textarea')].map((area,i)=>({
+        id:i?'B':'A',text:area.value,date:dates[i].value.trim()||null
+      })));
+      summary.replaceChildren(node('p','Fictional exercise · excluded from review'));
+      for(const event of exercise.events)summary.append(quote(event),node('p',range(event.time.order)));
+      for(const edge of exercise.links)summary.append(node('p',edge.type+' · '+edge.order+' · '+edge.reasons.join(', ')));
+      if(!exercise.links.length||exercise.issues.length)summary.append(node('p','Incomplete or unsupported evidence.'));
+    } catch {summary.textContent='Check calendar precision and source limits.';}
+  };
+  dialog.onclose=()=>{
+    content.replaceChildren();summary.replaceChildren();pair.open=false;
+    for(const el of pair.querySelectorAll('input,textarea'))el.value=el.defaultValue;
+  };
   return {saved,reset(){key=null;graph=null;decisions=[];reviewer.value='';}};
 }
