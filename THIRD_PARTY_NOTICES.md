@@ -17,3 +17,7 @@ Retain all bundled licenses, copyright, attribution and warranty text intact. [D
 Do not redistribute unresolved assets on the basis of this inventory. Obtain full upstream notices, corresponding sources and written clearance as applicable before release.
 
 [Model and tokenizer records](docs/phase3/MODELS.md) distinguish the first-party fictional transformer from the optional Qwen CPU experiment and excluded biomedical models. [Dataset provenance and trace limitations](docs/phase3/STUDY.md) apply to template sources, generated labels, model output excerpts, OCR fixtures and study artifacts. No separately transferable rights in earlier contributions, project names or future human annotations are asserted.
+
+## Phase 5 · optional local research service
+
+[Node.js v22.24.0 notices](https://github.com/nodejs/node/blob/v22.24.0/LICENSE) include upstream terms for embedded components. The measured runtime reports [SQLite](https://sqlite.org/copyright.html) 3.54.1. The optional Linux replay helper uses system [libseccomp](https://github.com/seccomp/libseccomp) under LGPL-2.1 terms. These are operator-supplied tools. No runtime binary is included. The optional CPU trial wheel declares multiple licenses, recorded from its metadata in the [inventory](research/phase5/inventory.json). Do not redistribute the trial environment. Existing vendor and research obligations remain in force. See the [updated component and advisory review](docs/phase5/SECURITY.md).

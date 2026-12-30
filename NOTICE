@@ -14,3 +14,7 @@ Laksh Nagori identifies himself as the sole human contributor to his knowledge
 and confirms his historical pseudonymous commits. AI assistance was used.
 No copyright transfer or Apache grant is asserted by this notice.
 See docs/phase4/RIGHTS.md for conditions and third-party copyright notices.
+
+Phase 5 is an engineering candidate only. Additional runtime references and
+the isolated training comparison are in docs/phase5/SECURITY.md. No third-party
+runtime or trial environment is bundled by the local SQLite implementation.

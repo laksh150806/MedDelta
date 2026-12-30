@@ -1,6 +1,6 @@
 import {DatabaseSync} from 'node:sqlite';
 import {createHash,randomBytes,randomUUID,createCipheriv,createDecipheriv,scryptSync} from 'node:crypto';
-import {mkdirSync,readFileSync,writeFileSync,statSync,existsSync,realpathSync} from 'node:fs';
+import {mkdirSync,lstatSync,readFileSync,writeFileSync,statSync,existsSync,realpathSync} from 'node:fs';
 import {join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -31,9 +31,10 @@ function derive(pass,salt){
 }
 
 export function storage(dir){
+  requireThat(typeof dir==='string'&&dir.length>0);
   mkdirSync(dir,{mode:0o700,recursive:true});
   const root=realpathSync(dir);
-  requireThat(!(statSync(root).mode&0o077)&&!root.startsWith(fileURLToPath(new URL('../',import.meta.url)))&&
+  requireThat(!(statSync(root).mode&0o077)&&!(root+sep).startsWith(fileURLToPath(new URL('../',import.meta.url)))&&
     !(root+sep).includes(sep+'dist'+sep));
   const dbFile=join(root,'workspaces.sqlite');
   const local=name=>{
@@ -42,12 +43,15 @@ export function storage(dir){
       requireThat(!existsSync(dbFile));
       writeFileSync(file,secret(),{flag:'wx',mode:0o600});
     }
-    requireThat(realpathSync(file)===file&&!(statSync(file).mode&0o077));
+    requireThat(realpathSync(file)===file&&statSync(file).nlink===1&&!(statSync(file).mode&0o077));
     const value=readFileSync(file,'utf8');
     requireThat(/^[a-f0-9]{64}$/.test(value));return value;
   };
   const key=Buffer.from(local('key'),'hex'), admin=digest(local('operator.token'));
-  requireThat(!existsSync(dbFile)||realpathSync(dbFile)===dbFile);
+  for(const suffix of ['','-shm','-wal','-journal']){
+    const stat=lstatSync(dbFile+suffix,{throwIfNoEntry:false});
+    requireThat(!stat||stat.isFile()&&stat.nlink===1);
+  }
   const db=new DatabaseSync(dbFile);
   db.exec('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON; PRAGMA busy_timeout=2000; PRAGMA trusted_schema=OFF;');
   function transaction(fn){

@@ -43,3 +43,28 @@ test('authenticated backup restores only to a new workspace on same installation
  assert.notEqual(a.id,restored.id);assert.deepEqual(db.read(restored.token).body,body);
  assert.throws(()=>db.restore(a.token,pass,backup));
 });
+test('key and database symlinks are refused and unknown versions do not migrate',async t=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const {symlinkSync,renameSync}=await import('node:fs');
+ const dir=mkdtempSync(join(tmpdir(),'links5-'));
+ t.after(()=>rmSync(dir,{recursive:true}));
+ storage(dir).close();
+ const db=join(dir,'workspaces.sqlite'),side=db+'-wal';
+ symlinkSync(db,side);assert.throws(()=>storage(dir));rmSync(side);
+ const sql=new DatabaseSync(db);
+ sql.exec('PRAGMA user_version=100');sql.close();
+ assert.throws(()=>storage(dir));
+ const key=join(dir,'key');
+ renameSync(key,key+'-real');symlinkSync(key+'-real',key);
+ assert.throws(()=>storage(dir));
+});
+test('incremental migration v1 to v2 preserves encrypted records',async t=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const f=fixture(t);
+ const a=f.db.create(f.admin,body);
+ f.db.close();
+ const sql=new DatabaseSync(join(f.dir,'workspaces.sqlite'));
+ sql.exec('DROP TABLE audit; PRAGMA user_version=1;');sql.close();
+ f.db=storage(f.dir);
+ assert.deepEqual(f.db.read(a.token).body,body);
+});

@@ -1,5 +1,9 @@
 # Privacy, security and clinical safety
 
+## v0.9 optional local service
+
+Use fictional material only. [Threat model, privacy, data handling, advisory ranges and reproduction](docs/phase5/SECURITY.md). The optional lab persists data in a private local directory. No internet exposure or shared accounts. Protect tokens, host keys, exports and backups. Simulated roles cannot establish independent review. The default browser-only app continues to use the controls below. Do not run the historical training or image generators directly.
+
 ## v0.8 security guidance
 
 Use only fictional documents. See the [threat model, data handling and private reporting procedure](docs/phase4/PRIVACY.md) and [dependency and advisory review](docs/phase4/RIGHTS.md). New graph decisions are excluded from legacy plaintext downloads. Use password protection for the active longitudinal review. A decrypted copy remains sensitive. Historical PyTorch and Pillow environments have reported advisories. Isolate them and do not load unknown checkpoints or use them for document ingestion.

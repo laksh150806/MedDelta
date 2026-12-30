@@ -50,6 +50,7 @@ export function service(db){
     if(op==='remove')return db.remove(token,revision);
     if(op==='backup')return db.backup(token,pass);
     const {role,body,rev,audit}=db.read(token);
+    check(body.schema==='workspace-1');
     const dev=role==='developer';
     const {graph,reviews,runs}=body;
     if(op==='view')return {role,revision:rev,...(dev?{docs:graph.documents,issues:graph.issues,
