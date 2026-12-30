@@ -190,3 +190,18 @@ test('agreement pairs by code, keeps disagreement and rejects missing or altered
   row.text='Altered';
   assert.throws(()=>agreement(forms,a,b));
 });
+
+import {evaluateExternal,hash} from '../research/nlp/external.mjs';
+test('external adapter rejects v1 overlap, checks bytes and withholds raw evidence in reports', () => {
+  const row = {id:'case1',family:'test-family',category:'test',text:'Pause Fictivora.',gold:[
+    {name:{start:6,end:15,value:'Fictivora'},action:{start:0,end:5,value:'hold'}},
+  ]};
+  const raw=JSON.stringify(row);
+  const manifest={id:'fixture-v2',schema:'meddelta-spans-v1',authorship:'Software test',referenceStatus:'Fixture only',sha256:hash(raw)};
+  const report=evaluateExternal(manifest,raw);
+  assert.equal(report.results.clauses.exact.correct,1);
+  assert(!JSON.stringify(report).includes(row.text));
+  assert.throws(()=>evaluateExternal(manifest,raw+' '),/hash/);
+  const known=JSON.stringify(load('development')[0]);
+  assert.throws(()=>evaluateExternal({...manifest,sha256:hash(known)},known),/overlapping/);
+});

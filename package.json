@@ -16,6 +16,7 @@
     "nlp": "node scripts/nlp.mjs",
     "nlp:check": "node research/nlp/build.mjs && node scripts/nlp.mjs --check",
     "nlp:profile": "node research/nlp/profile.mjs",
-    "nlp:stress": "node research/nlp/probe.mjs"
+    "nlp:stress": "node research/nlp/probe.mjs",
+    "browser:check": "bash scripts/browser-check.sh"
   }
 }
