@@ -1,3 +1,4 @@
+import {setupTimeline} from './longitudinal/panel.js';
 import {faintInk,reconstruct,sections} from './longitudinal/layout.js';
 import {setupProtection} from './protected-export.js';
 import {prepareScan,originalRegion,ambiguousNumber} from './scan.js';
@@ -61,7 +62,7 @@ function detail(key){
  if(!$('#detail-dialog').open)$('#detail-dialog').showModal();
 }
 function editor(id=null){editingId=id;const d=docs.find(d=>d.id===id);$('#editor-title').textContent=d?'Edit source record':'Add a source record';$('#record-title').value=d?.title||'';$('#record-date').value=d?.date||'';$('#record-text').value=d?.text||'';$('#record-file').value='';$('#form-error').textContent='';pendingSourceImport=d?.sourceImport||null;renderSourceImportInfo();$('#editor-dialog').showModal();}
-function resetReview(){notes={};edited=true;}
+function resetReview(){timeline.reset();notes={};edited=true;}
 function renderSourceImportInfo(){
  const source=pendingSourceImport;
  $('#source-import-info').textContent=source?`${source.type==='image'?'Image':'PDF'} source: ${source.fileName}. ${source.lines.length} selected lines. ${source.ocrUsed?'OCR text needs field confirmation after saving. ':''}${source.importedText!==$('#record-text').value?'Text has been edited; exact source links will be unavailable.':''}`:'';
@@ -206,7 +207,8 @@ $('#extraction-form').addEventListener('submit',e=>{
 function fullReport(){
  return {application:'MedDelta',version:VERSION,exportedAt:new Date().toISOString(),caseType:edited?'user-edited':'fictional-demo',limitations:'Experimental local action classifier plus field rules; expanded suggestions and OCR-derived records require human confirmation. OCR is for upright printed English; recognition can omit or misread text, and completeness is unverified. Rule-based comparison. No clinical validation, brand mapping, effective-date inference, or treatment recommendations. All unsupported text requires manual review. Reviewer notes do not certify safety.',records:docs,comparison:result,reviewNotes:notes};
 }
-setupProtection(fullReport);
+const timeline=setupTimeline(()=>docs,showOriginalPdf);
+setupProtection(()=>({...fullReport(),longitudinal:timeline.saved()}));
 function exportReport(aggregate=false){
  const report=aggregate?countsOnly(result):fullReport();
  const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=aggregate?'meddelta-counts.json':`meddelta-review-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast(aggregate?'Only summary counts exported.':'Review exported with source records and notes.');
@@ -229,7 +231,7 @@ $('#export-button').addEventListener('click',()=>exportReport());
 $('#counts-button').addEventListener('click',()=>exportReport(true));
 $('#how-button').addEventListener('click',()=>$('#help-dialog').showModal());$('#help-button').addEventListener('click',()=>$('#help-dialog').showModal());
 $('#confirm-yes').addEventListener('click',()=>{const action=pendingAction;pendingAction=null;$('#confirm-dialog').close();action?.();});
-$('#demo-select').addEventListener('change',e=>{const selected=e.target.value;e.target.value=demoKey;confirmAction('Load a different sample?','This replaces the current records and notes. Export your review first if you want to keep it.',()=>{demoKey=selected;docs=structuredClone(DEMOS[selected].records);releaseUnusedPdfs();notes={};edited=false;filter='all';$('#demo-select').value=selected;recalculate();setView('overview');toast('Sample case loaded.');});});
+$('#demo-select').addEventListener('change',e=>{const selected=e.target.value;e.target.value=demoKey;confirmAction('Load a different sample?','This replaces the current records and notes. Export your review first if you want to keep it.',()=>{timeline.reset();demoKey=selected;docs=structuredClone(DEMOS[selected].records);releaseUnusedPdfs();notes={};edited=false;filter='all';$('#demo-select').value=selected;recalculate();setView('overview');toast('Sample case loaded.');});});
 $('#record-form').addEventListener('submit',e=>{e.preventDefault();const title=$('#record-title').value.trim(),text=$('#record-text').value.trim(),when=$('#record-date').value;if(!title||!text||!validDate(when)){$('#form-error').textContent='Please add a title, valid date, and medication instructions.';return;}if(docs.length>=12&&!editingId){$('#form-error').textContent='This prototype supports up to 12 records per review.';return;}const save=()=>{const old=docs.find(d=>d.id===editingId);const d={id:editingId||crypto.randomUUID(),title,date:when,text,sourceImport:pendingSourceImport,extractionHistory:[...(old?.extractionHistory||[]),...(old?.extractionReview?[old.extractionReview]:[])]};docs=editingId?docs.map(old=>old.id===editingId?d:old):[...docs,d];resetReview();recalculate();$('#editor-dialog').close();if(needsOcrReview(d)){setView('records');openExtraction(d.id);toast('Review and confirm the OCR-derived fields to include them.');}else toast('Record saved. Comparison updated.');};if(Object.keys(notes).length){confirmAction('Update the source evidence?','Saving a record clears existing review notes so old reviews cannot be mistaken for reviews of new evidence. Export first if needed.',save);}else save();});
 $('#record-file').addEventListener('change',async e=>{
  const file=e.target.files[0];if(!file)return;
@@ -241,5 +243,5 @@ $('#record-file').addEventListener('change',async e=>{
 document.addEventListener('submit',e=>{if(e.target.id!=='note-form')return;e.preventDefault();const text=$('#review-note').value.trim();if(!text){$('#review-note').setCustomValidity('Enter a review note.');$('#review-note').reportValidity();return;}notes[activeKey]={text,reviewer:$('#reviewer').value.trim(),at:new Date().toISOString()};render();$('#detail-dialog').close();toast('Review note saved. Export to keep it.');});
 document.addEventListener('input',e=>{if(e.target.id==='review-note')e.target.setCustomValidity('');});
 document.querySelectorAll('[role="tab"]').forEach(tab=>tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const tabs=[...document.querySelectorAll('[role="tab"]')];let i=tabs.indexOf(tab);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;e.preventDefault();tabs[i].focus();setView(tabs[i].dataset.view);}));
-window.addEventListener('beforeunload',e=>{if(edited||Object.keys(notes).length){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(edited||Object.keys(notes).length||timeline.saved()?.decisions.length){e.preventDefault();e.returnValue='';}});
 recalculate();

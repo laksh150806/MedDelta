@@ -21,3 +21,28 @@
 #protected-form {line-height:1.5;overflow-wrap:anywhere}
 #protected-form input {display:block;width:100%;min-width:0;margin:6px 0 16px}
 #protected-form button {margin:5px 0;max-width:100%;white-space:normal}
+#history-lab {width:min(850px,calc(100vw - 22px));color:var(--ink);overflow-wrap:anywhere;line-height:1.55}
+#history-lab .dialog-body {max-height:72vh;overflow:auto}
+#history-lab :is(input,select) {margin:6px 0 12px;display:block;width:min(100%,320px);border:1px solid #84998e;border-radius:6px;padding:9px;background:white;color:#193e32}
+#history-lab :is(button,summary):focus-visible {outline:3px solid #367352;outline-offset:2px}
+#history-lab button {white-space:normal;height:auto;min-height:40px;margin:4px 5px 4px 0}
+#history-lab [role=status] {position:sticky;top:0;background:white;color:#174c39;font-weight:600}
+.history-nav {display:flex;flex-wrap:wrap;gap:4px;margin:16px 0}
+.history-nav button {flex:1 1 auto;border:1px solid var(--line);border-radius:7px;padding:8px 12px;background:var(--paper);color:var(--green);font-weight:600}
+.history-nav button[aria-pressed=true] {background:var(--green);color:white}
+.history-line {padding:0 0 0 10px;list-style:none;margin-top:20px}
+.history-line>li {position:relative;border-left:2px solid #a8c8b4;padding:0 0 18px 22px}
+.history-line>li:before {content:'';position:absolute;left:-7px;top:5px;border-radius:50%;width:12px;height:12px;background:var(--green);box-shadow:0 0 0 4px #e2eee7}
+.event-proof,.history-card {background:#f6f9f5;border:1px solid #d6e1d9;padding:13px 16px;border-radius:10px;margin:8px 0}
+.event-proof summary {cursor:pointer;color:#194f3b;font-weight:600}
+.event-proof ul {padding-left:18px}
+.history-body p {margin:6px 0}
+.history-body blockquote {white-space:pre-wrap;background:white;margin:10px 0;padding:12px;border-left:3px solid #47805c}
+.history-body mark {color:#153e29;background:#e0edbc}
+.history-card {background:white;border-left:4px solid var(--green);margin:15px 0}
+.history-card.conflict {border-color:#a34429}
+.history-card.unresolved {border-left-color:#99600c}
+.history-state {font-weight:600}
+.history-body .warning {color:#88381c}
+.history-body meter {width:100%;height:20px}
+@media(max-width:540px){#history-lab .dialog-body,#history-lab .dialog-head{padding:14px}.history-card,.event-proof{padding:9px}#history-lab h2{font-size:18px}}

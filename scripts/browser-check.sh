@@ -4,7 +4,7 @@ set -euo pipefail
 node server.js &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
-for suite in review pdf ocr validation spans hybrid; do
+for suite in review pdf ocr validation spans hybrid longitudinal; do
   kill -0 "$pid"
   python "scripts/smoke_${suite}.py"
 done
