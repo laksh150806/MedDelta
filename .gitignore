@@ -11,3 +11,4 @@ __pycache__/
 meddelta-review-*.json
 meddelta-validation-review*.json
 *.mdx
+/research/phase5/ocr-originals/

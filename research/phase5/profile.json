@@ -1,0 +1,32 @@
+{
+  "node": "v22.24.0",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "arch": "x64",
+  "platform": "linux",
+  "profiles": {
+    "inherited": {
+      "ms": 34.67279500000001,
+      "msPerHistory": 0.09029373697916669,
+      "cpuMs": 69.502,
+      "peakKiB": 63500
+    },
+    "history": {
+      "ms": 129.37925,
+      "msPerHistory": 0.33692513020833337,
+      "cpuMs": 237.463,
+      "peakKiB": 79608
+    },
+    "neural": {
+      "ms": 85.03000500000002,
+      "msPerHistory": 0.22143230468750005,
+      "cpuMs": 143.316,
+      "peakKiB": 79608
+    },
+    "hybrid": {
+      "ms": 194.25987699999996,
+      "msPerHistory": 0.5058850963541666,
+      "cpuMs": 296.236,
+      "peakKiB": 79608
+    }
+  }
+}

@@ -1,0 +1,3838 @@
+{
+  "browser": "156.0.8078.79",
+  "rows": [
+    {
+      "kind": "borderless",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 130,
+                "x1": 204,
+                "y1": 155
+              },
+              "confidence": 90
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo",
+          "originalText": "Meravo",
+          "method": "ocr",
+          "confidence": 90,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 130,
+            "x1": 204,
+            "y1": 155
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 254,
+                "x1": 166,
+                "y1": 280
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tervil",
+          "originalText": "Tervil",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 254,
+            "x1": 166,
+            "y1": 280
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 82,
+                "y0": 379,
+                "x1": 186,
+                "y1": 405
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Calrex",
+          "originalText": "Calrex",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 82,
+            "y0": 379,
+            "x1": 186,
+            "y1": 405
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 504,
+                "x1": 184,
+                "y1": 530
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Rinelo",
+          "originalText": "Rinelo",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 504,
+            "x1": 184,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 783,
+                "y0": 505,
+                "x1": 799,
+                "y1": 530
+              },
+              "confidence": 91
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 816,
+                "y0": 504,
+                "x1": 852,
+                "y1": 530
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "5 ml",
+          "originalText": "5 ml",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 783,
+            "y0": 504,
+            "x1": 852,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo",
+          "5 ml"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo 5 ml"
+        ],
+        "exact": 1,
+        "associated": 1,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "8b664c67f951c9cb87e71044c3d7ab69851049ab5deafcc9081deb0af198c3d8"
+    },
+    {
+      "kind": "staggered",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 130,
+                "x1": 204,
+                "y1": 155
+              },
+              "confidence": 90
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo",
+          "originalText": "Meravo",
+          "method": "ocr",
+          "confidence": 90,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 130,
+            "x1": 204,
+            "y1": 155
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 254,
+                "x1": 166,
+                "y1": 280
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tervil",
+          "originalText": "Tervil",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 254,
+            "x1": 166,
+            "y1": 280
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 82,
+                "y0": 379,
+                "x1": 186,
+                "y1": 405
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Calrex",
+          "originalText": "Calrex",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 82,
+            "y0": 379,
+            "x1": 186,
+            "y1": 405
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 504,
+                "x1": 184,
+                "y1": 530
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Rinelo",
+          "originalText": "Rinelo",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 504,
+            "x1": 184,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "e58b43ca9e8f98f4ee2b14a1a2e7d4af65500d3446eb7bde2534fff79832a1b8"
+    },
+    {
+      "kind": "merged",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Fictional",
+              "bbox": {
+                "x0": 383,
+                "y0": 38,
+                "x1": 518,
+                "y1": 64
+              },
+              "confidence": 96
+            },
+            {
+              "text": "medicines",
+              "bbox": {
+                "x0": 534,
+                "y0": 38,
+                "x1": 703,
+                "y1": 64
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Fictional medicines",
+          "originalText": "Fictional medicines",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 383,
+            "y0": 38,
+            "x1": 703,
+            "y1": 64
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 130,
+                "x1": 204,
+                "y1": 155
+              },
+              "confidence": 91
+            },
+            {
+              "text": "0.5",
+              "bbox": {
+                "x0": 782,
+                "y0": 130,
+                "x1": 831,
+                "y1": 155
+              },
+              "confidence": 94
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 848,
+                "y0": 136,
+                "x1": 897,
+                "y1": 162
+              },
+              "confidence": 94
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Meravo 0.5 mg",
+          "originalText": "Meravo 0.5 mg",
+          "method": "ocr",
+          "confidence": 93,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 130,
+            "x1": 897,
+            "y1": 162
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 250,
+                "x1": 166,
+                "y1": 291
+              },
+              "confidence": 90
+            },
+            {
+              "text": "25",
+              "bbox": {
+                "x0": 782,
+                "y0": 255,
+                "x1": 820,
+                "y1": 280
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mcg",
+              "bbox": {
+                "x0": 837,
+                "y0": 261,
+                "x1": 905,
+                "y1": 287
+              },
+              "confidence": 94
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Tervil 25 mcg",
+          "originalText": "Tervil 25 mcg",
+          "method": "ocr",
+          "confidence": 93,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 250,
+            "x1": 905,
+            "y1": 291
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 82,
+                "y0": 379,
+                "x1": 186,
+                "y1": 405
+              },
+              "confidence": 92
+            },
+            {
+              "text": "2",
+              "bbox": {
+                "x0": 782,
+                "y0": 380,
+                "x1": 798,
+                "y1": 405
+              },
+              "confidence": 87
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 815,
+                "y0": 386,
+                "x1": 864,
+                "y1": 412
+              },
+              "confidence": 87
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Calrex 2 mg",
+          "originalText": "Calrex 2 mg",
+          "method": "ocr",
+          "confidence": 89,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 82,
+            "y0": 379,
+            "x1": 864,
+            "y1": 412
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 504,
+                "x1": 184,
+                "y1": 530
+              },
+              "confidence": 92
+            },
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 783,
+                "y0": 505,
+                "x1": 799,
+                "y1": 530
+              },
+              "confidence": 91
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 815,
+                "y0": 504,
+                "x1": 852,
+                "y1": 530
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "Rinelo 5 ml",
+          "originalText": "Rinelo 5 ml",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 504,
+            "x1": 852,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Fictional medicines",
+          "Meravo 0.5 mg",
+          "Tervil 25 mcg",
+          "Calrex 2 mg",
+          "Rinelo 5 ml"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Fictional medicines",
+          "Meravo 0.5 mg",
+          "Tervil 25 mcg",
+          "Calrex 2 mg",
+          "Rinelo 5 ml"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "f226115aff6ad19c325044178e819cce8ae13abcee6f5054435183156e254ef4"
+    },
+    {
+      "kind": "repeat",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Meravo 10 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 130,
+                "x1": 204,
+                "y1": 155
+              },
+              "confidence": 91
+            },
+            {
+              "text": "0.5",
+              "bbox": {
+                "x0": 782,
+                "y0": 130,
+                "x1": 831,
+                "y1": 155
+              },
+              "confidence": 94
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 848,
+                "y0": 136,
+                "x1": 897,
+                "y1": 162
+              },
+              "confidence": 94
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo 0.5 mg",
+          "originalText": "Meravo 0.5 mg",
+          "method": "ocr",
+          "confidence": 93,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 130,
+            "x1": 897,
+            "y1": 162
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 250,
+                "x1": 166,
+                "y1": 290
+              },
+              "confidence": 92
+            },
+            {
+              "text": "25",
+              "bbox": {
+                "x0": 782,
+                "y0": 255,
+                "x1": 820,
+                "y1": 280
+              },
+              "confidence": 95
+            },
+            {
+              "text": "mcg",
+              "bbox": {
+                "x0": 837,
+                "y0": 261,
+                "x1": 905,
+                "y1": 287
+              },
+              "confidence": 93
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tervil 25 mcg",
+          "originalText": "Tervil 25 mcg",
+          "method": "ocr",
+          "confidence": 93,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 250,
+            "x1": 905,
+            "y1": 290
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 380,
+                "x1": 204,
+                "y1": 405
+              },
+              "confidence": 91
+            },
+            {
+              "text": "10",
+              "bbox": {
+                "x0": 784,
+                "y0": 380,
+                "x1": 821,
+                "y1": 405
+              },
+              "confidence": 95
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 837,
+                "y0": 386,
+                "x1": 886,
+                "y1": 412
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Meravo 10 mg",
+          "originalText": "Meravo 10 mg",
+          "method": "ocr",
+          "confidence": 94,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 380,
+            "x1": 886,
+            "y1": 412
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 504,
+                "x1": 184,
+                "y1": 530
+              },
+              "confidence": 92
+            },
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 783,
+                "y0": 505,
+                "x1": 799,
+                "y1": 530
+              },
+              "confidence": 91
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 816,
+                "y0": 504,
+                "x1": 852,
+                "y1": 530
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Rinelo 5 ml",
+          "originalText": "Rinelo 5 ml",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 504,
+            "x1": 852,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo 0.5 mg",
+          "Tervil 25 mcg",
+          "Meravo 10 mg",
+          "Rinelo 5 ml"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo 0.5 mg",
+          "Tervil 25 mcg",
+          "Meravo 10 mg",
+          "Rinelo 5 ml"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "c2fe170f9d91d0c2927c4700248e16531aff4ce6a827cff1a9b2fa6c165271ad"
+    },
+    {
+      "kind": "low",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 510,
+        "height": 217,
+        "degrees": 0,
+        "w": 510,
+        "h": 217,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 28,
+                "y0": 44,
+                "x1": 70,
+                "y1": 53
+              },
+              "confidence": 91
+            },
+            {
+              "text": "05mg",
+              "bbox": {
+                "x0": 266,
+                "y0": 44,
+                "x1": 305,
+                "y1": 56
+              },
+              "confidence": 23
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo 05mg",
+          "originalText": "Meravo 05mg",
+          "method": "ocr",
+          "confidence": 57,
+          "needsCloserLook": true,
+          "bbox": {
+            "x0": 28,
+            "y0": 44,
+            "x1": 305,
+            "y1": 56
+          },
+          "imageWidth": 510,
+          "imageHeight": 217
+        },
+        {
+          "words": [
+            {
+              "text": "Tenvil",
+              "bbox": {
+                "x0": 27,
+                "y0": 75,
+                "x1": 57,
+                "y1": 105
+              },
+              "confidence": 33
+            },
+            {
+              "text": "25",
+              "bbox": {
+                "x0": 266,
+                "y0": 86,
+                "x1": 279,
+                "y1": 95
+              },
+              "confidence": 63
+            },
+            {
+              "text": "meg",
+              "bbox": {
+                "x0": 284,
+                "y0": 88,
+                "x1": 308,
+                "y1": 98
+              },
+              "confidence": 63
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tenvil 25 meg",
+          "originalText": "Tenvil 25 meg",
+          "method": "ocr",
+          "confidence": 53,
+          "needsCloserLook": true,
+          "bbox": {
+            "x0": 27,
+            "y0": 75,
+            "x1": 308,
+            "y1": 105
+          },
+          "imageWidth": 510,
+          "imageHeight": 217
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 28,
+                "y0": 128,
+                "x1": 63,
+                "y1": 138
+              },
+              "confidence": 72
+            },
+            {
+              "text": "2mg",
+              "bbox": {
+                "x0": 266,
+                "y0": 129,
+                "x1": 294,
+                "y1": 141
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Calrex 2mg",
+          "originalText": "Calrex 2mg",
+          "method": "ocr",
+          "confidence": 81,
+          "needsCloserLook": true,
+          "bbox": {
+            "x0": 28,
+            "y0": 128,
+            "x1": 294,
+            "y1": 141
+          },
+          "imageWidth": 510,
+          "imageHeight": 217
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 28,
+                "y0": 161,
+                "x1": 63,
+                "y1": 189
+              },
+              "confidence": 83
+            },
+            {
+              "text": "smi",
+              "bbox": {
+                "x0": 266,
+                "y0": 170,
+                "x1": 290,
+                "y1": 180
+              },
+              "confidence": 54
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Rinelo smi",
+          "originalText": "Rinelo smi",
+          "method": "ocr",
+          "confidence": 69,
+          "needsCloserLook": true,
+          "bbox": {
+            "x0": 28,
+            "y0": 161,
+            "x1": 290,
+            "y1": 189
+          },
+          "imageWidth": 510,
+          "imageHeight": 217
+        }
+      ],
+      "auto": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo 05mg",
+          "Tenvil 25 meg",
+          "Calrex 2mg",
+          "Rinelo smi"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo 05mg",
+          "Tenvil 25 meg",
+          "Calrex 2mg",
+          "Rinelo smi"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "882f716ca31c44061be8dbf7783732bfae0bb4a57806acec9bd3a3e33a49efe9"
+    },
+    {
+      "kind": "gradient",
+      "error": "No printed text was recognized. Use a clearer, upright image. Handwriting is not supported.",
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "d8957af1c49c92addeebc9567ea123ba7ec87028fb8e2b16105a02498338c62c"
+    },
+    {
+      "kind": "faded",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 130,
+                "x1": 204,
+                "y1": 155
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo",
+          "originalText": "Meravo",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 130,
+            "x1": 204,
+            "y1": 155
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 254,
+                "x1": 166,
+                "y1": 280
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tervil",
+          "originalText": "Tervil",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 254,
+            "x1": 166,
+            "y1": 280
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 82,
+                "y0": 379,
+                "x1": 186,
+                "y1": 405
+              },
+              "confidence": 90
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Calrex",
+          "originalText": "Calrex",
+          "method": "ocr",
+          "confidence": 90,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 82,
+            "y0": 379,
+            "x1": 186,
+            "y1": 405
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 504,
+                "x1": 184,
+                "y1": 530
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Rinelo",
+          "originalText": "Rinelo",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 504,
+            "x1": 184,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 783,
+                "y0": 505,
+                "x1": 799,
+                "y1": 530
+              },
+              "confidence": 91
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 816,
+                "y0": 504,
+                "x1": 852,
+                "y1": 530
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "5 ml",
+          "originalText": "5 ml",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 783,
+            "y0": 504,
+            "x1": 852,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo",
+          "5 ml"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo 5 ml"
+        ],
+        "exact": 1,
+        "associated": 1,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "5aeb6ea61e87120f26f133dc27d7a8331d4a2b05bce2ddbcde569bf122dbf2f1"
+    },
+    {
+      "kind": "three",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml",
+        "Zelve 12 mg",
+        "Dorval 6 mg"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 75,
+                "y0": 95,
+                "x1": 196,
+                "y1": 120
+              },
+              "confidence": 92
+            },
+            {
+              "text": "0.5",
+              "bbox": {
+                "x0": 211,
+                "y0": 95,
+                "x1": 260,
+                "y1": 120
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 277,
+                "y0": 101,
+                "x1": 325,
+                "y1": 127
+              },
+              "confidence": 96
+            },
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 539,
+                "y0": 94,
+                "x1": 643,
+                "y1": 120
+              },
+              "confidence": 91
+            },
+            {
+              "text": "2",
+              "bbox": {
+                "x0": 658,
+                "y0": 95,
+                "x1": 674,
+                "y1": 120
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 691,
+                "y0": 101,
+                "x1": 740,
+                "y1": 127
+              },
+              "confidence": 95
+            },
+            {
+              "text": "Zelve",
+              "bbox": {
+                "x0": 1003,
+                "y0": 94,
+                "x1": 1095,
+                "y1": 120
+              },
+              "confidence": 91
+            },
+            {
+              "text": "12",
+              "bbox": {
+                "x0": 1111,
+                "y0": 95,
+                "x1": 1148,
+                "y1": 120
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 1165,
+                "y0": 101,
+                "x1": 1213,
+                "y1": 127
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo 0.5 mg Calrex 2 mg Zelve 12 mg",
+          "originalText": "Meravo 0.5 mg Calrex 2 mg Zelve 12 mg",
+          "method": "ocr",
+          "confidence": 94,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 75,
+            "y0": 94,
+            "x1": 1213,
+            "y1": 127
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 72,
+                "y0": 244,
+                "x1": 158,
+                "y1": 270
+              },
+              "confidence": 90
+            },
+            {
+              "text": "25",
+              "bbox": {
+                "x0": 174,
+                "y0": 245,
+                "x1": 212,
+                "y1": 270
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mcg",
+              "bbox": {
+                "x0": 229,
+                "y0": 251,
+                "x1": 296,
+                "y1": 277
+              },
+              "confidence": 94
+            },
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 540,
+                "y0": 244,
+                "x1": 641,
+                "y1": 270
+              },
+              "confidence": 90
+            },
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 656,
+                "y0": 245,
+                "x1": 672,
+                "y1": 270
+              },
+              "confidence": 95
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 689,
+                "y0": 244,
+                "x1": 726,
+                "y1": 270
+              },
+              "confidence": 86
+            },
+            {
+              "text": "Dorval",
+              "bbox": {
+                "x0": 1005,
+                "y0": 244,
+                "x1": 1110,
+                "y1": 270
+              },
+              "confidence": 96
+            },
+            {
+              "text": "6",
+              "bbox": {
+                "x0": 1127,
+                "y0": 245,
+                "x1": 1144,
+                "y1": 270
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 1160,
+                "y0": 251,
+                "x1": 1208,
+                "y1": 277
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tervil 25 mcg Rinelo 5 ml Dorval 6 mg",
+          "originalText": "Tervil 25 mcg Rinelo 5 ml Dorval 6 mg",
+          "method": "ocr",
+          "confidence": 93,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 72,
+            "y0": 244,
+            "x1": 1208,
+            "y1": 277
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "Meravo 0.5 mg Calrex 2 mg Zelve 12 mg",
+          "Tervil 25 mcg Rinelo 5 ml Dorval 6 mg"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 6,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "columns",
+        "applied": false,
+        "actual": [
+          "Meravo 0.5 mg Calrex 2 mg Zelve 12 mg",
+          "Tervil 25 mcg Rinelo 5 ml Dorval 6 mg"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 6,
+        "unexpected": []
+      },
+      "pngDigest": "66b1a160be19a5e4cbff6875ad0347d1f992928eb1f65fa326559b90dd0ee842"
+    },
+    {
+      "kind": "columns",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 75,
+                "y0": 95,
+                "x1": 196,
+                "y1": 120
+              },
+              "confidence": 91
+            },
+            {
+              "text": "0.5",
+              "bbox": {
+                "x0": 211,
+                "y0": 95,
+                "x1": 260,
+                "y1": 120
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 277,
+                "y0": 101,
+                "x1": 325,
+                "y1": 127
+              },
+              "confidence": 95
+            },
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 539,
+                "y0": 94,
+                "x1": 643,
+                "y1": 120
+              },
+              "confidence": 91
+            },
+            {
+              "text": "2",
+              "bbox": {
+                "x0": 658,
+                "y0": 95,
+                "x1": 674,
+                "y1": 120
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 691,
+                "y0": 101,
+                "x1": 740,
+                "y1": 127
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo 0.5 mg Calrex 2 mg",
+          "originalText": "Meravo 0.5 mg Calrex 2 mg",
+          "method": "ocr",
+          "confidence": 94,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 75,
+            "y0": 94,
+            "x1": 740,
+            "y1": 127
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 72,
+                "y0": 244,
+                "x1": 158,
+                "y1": 270
+              },
+              "confidence": 90
+            },
+            {
+              "text": "25",
+              "bbox": {
+                "x0": 174,
+                "y0": 245,
+                "x1": 212,
+                "y1": 270
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mcg",
+              "bbox": {
+                "x0": 229,
+                "y0": 251,
+                "x1": 296,
+                "y1": 277
+              },
+              "confidence": 94
+            },
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 540,
+                "y0": 244,
+                "x1": 641,
+                "y1": 270
+              },
+              "confidence": 90
+            },
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 656,
+                "y0": 245,
+                "x1": 672,
+                "y1": 270
+              },
+              "confidence": 95
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 689,
+                "y0": 244,
+                "x1": 726,
+                "y1": 270
+              },
+              "confidence": 86
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tervil 25 mcg Rinelo 5 ml",
+          "originalText": "Tervil 25 mcg Rinelo 5 ml",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 72,
+            "y0": 244,
+            "x1": 726,
+            "y1": 277
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "columns",
+        "applied": true,
+        "actual": [
+          "Meravo 0.5 mg",
+          "Tervil 25 mcg",
+          "Calrex 2 mg",
+          "Rinelo 5 ml"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "columns",
+        "applied": true,
+        "actual": [
+          "Meravo 0.5 mg",
+          "Tervil 25 mcg",
+          "Calrex 2 mg",
+          "Rinelo 5 ml"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "5a032f180bbd4f8d68e43ef188aa810f4ca7f9ce7a97cffe7905ac64e9bdb479"
+    },
+    {
+      "kind": "decimal",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 130,
+                "x1": 204,
+                "y1": 155
+              },
+              "confidence": 90
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Meravo",
+          "originalText": "Meravo",
+          "method": "ocr",
+          "confidence": 90,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 130,
+            "x1": 204,
+            "y1": 155
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 254,
+                "x1": 166,
+                "y1": 280
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Tervil",
+          "originalText": "Tervil",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 254,
+            "x1": 166,
+            "y1": 280
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 82,
+                "y0": 379,
+                "x1": 186,
+                "y1": 405
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Calrex",
+          "originalText": "Calrex",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 82,
+            "y0": 379,
+            "x1": 186,
+            "y1": 405
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 504,
+                "x1": 184,
+                "y1": 530
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Rinelo",
+          "originalText": "Rinelo",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 504,
+            "x1": 184,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 783,
+                "y0": 505,
+                "x1": 799,
+                "y1": 530
+              },
+              "confidence": 91
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 816,
+                "y0": 504,
+                "x1": 852,
+                "y1": 530
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "5 ml",
+          "originalText": "5 ml",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 783,
+            "y0": 504,
+            "x1": 852,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo",
+          "5 ml"
+        ],
+        "exact": 0,
+        "associated": 0,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo 5 ml"
+        ],
+        "exact": 1,
+        "associated": 1,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "d93a0e71baaf315988d57c4765e7da4ca5e27b1f44980a5b00d95100e62b4720"
+    },
+    {
+      "kind": "book1",
+      "error": null,
+      "expected": [
+        "Meravo 0.5 mg",
+        "Tervil 25 mcg",
+        "Calrex 2 mg",
+        "Rinelo 5 ml"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 0,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Medication",
+              "bbox": {
+                "x0": 83,
+                "y0": 40,
+                "x1": 263,
+                "y1": 66
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Medication",
+          "originalText": "Medication",
+          "method": "ocr",
+          "confidence": 95,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 40,
+            "x1": 263,
+            "y1": 66
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 130,
+                "x1": 204,
+                "y1": 155
+              },
+              "confidence": 90
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Meravo",
+          "originalText": "Meravo",
+          "method": "ocr",
+          "confidence": 90,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 130,
+            "x1": 204,
+            "y1": 155
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 254,
+                "x1": 166,
+                "y1": 280
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Tervil",
+          "originalText": "Tervil",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 254,
+            "x1": 166,
+            "y1": 280
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 82,
+                "y0": 379,
+                "x1": 186,
+                "y1": 405
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Calrex",
+          "originalText": "Calrex",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 82,
+            "y0": 379,
+            "x1": 186,
+            "y1": 405
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 504,
+                "x1": 184,
+                "y1": 530
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "Rinelo",
+          "originalText": "Rinelo",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 504,
+            "x1": 184,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Dose",
+              "bbox": {
+                "x0": 540,
+                "y0": 41,
+                "x1": 620,
+                "y1": 66
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 6,
+          "text": "Dose",
+          "originalText": "Dose",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 540,
+            "y0": 41,
+            "x1": 620,
+            "y1": 66
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 783,
+                "y0": 505,
+                "x1": 799,
+                "y1": 530
+              },
+              "confidence": 91
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 816,
+                "y0": 504,
+                "x1": 852,
+                "y1": 530
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 7,
+          "text": "5 ml",
+          "originalText": "5 ml",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 783,
+            "y0": 504,
+            "x1": 852,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Medication Dose",
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo 5 ml"
+        ],
+        "exact": 1,
+        "associated": 1,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Medication Dose",
+          "Meravo",
+          "Tervil",
+          "Calrex",
+          "Rinelo 5 ml"
+        ],
+        "exact": 1,
+        "associated": 1,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "2b1ac63c37e5fec42975874403c21bee102bb080896d53e8ce0cf2e53daedac5"
+    },
+    {
+      "kind": "book2",
+      "error": null,
+      "expected": [
+        "Rinelo 5 ml",
+        "Calrex 2 mg",
+        "Tervil 25 mcg",
+        "Meravo 0.5 mg"
+      ],
+      "transform": {
+        "width": 1500,
+        "height": 640,
+        "degrees": 180,
+        "w": 1500,
+        "h": 640,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "Medication",
+              "bbox": {
+                "x0": 83,
+                "y0": 40,
+                "x1": 263,
+                "y1": 66
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "Medication",
+          "originalText": "Medication",
+          "method": "ocr",
+          "confidence": 95,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 40,
+            "x1": 263,
+            "y1": 66
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Rinelo",
+              "bbox": {
+                "x0": 83,
+                "y0": 129,
+                "x1": 184,
+                "y1": 155
+              },
+              "confidence": 93
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "Rinelo",
+          "originalText": "Rinelo",
+          "method": "ocr",
+          "confidence": 93,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 129,
+            "x1": 184,
+            "y1": 155
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Calrex",
+              "bbox": {
+                "x0": 82,
+                "y0": 254,
+                "x1": 186,
+                "y1": 280
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Calrex",
+          "originalText": "Calrex",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 82,
+            "y0": 254,
+            "x1": 186,
+            "y1": 280
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Tervil",
+              "bbox": {
+                "x0": 80,
+                "y0": 379,
+                "x1": 166,
+                "y1": 405
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Tervil",
+          "originalText": "Tervil",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 80,
+            "y0": 379,
+            "x1": 166,
+            "y1": 405
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Meravo",
+              "bbox": {
+                "x0": 83,
+                "y0": 505,
+                "x1": 204,
+                "y1": 530
+              },
+              "confidence": 91
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "Meravo",
+          "originalText": "Meravo",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 83,
+            "y0": 505,
+            "x1": 204,
+            "y1": 530
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "Dose",
+              "bbox": {
+                "x0": 540,
+                "y0": 41,
+                "x1": 620,
+                "y1": 66
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 6,
+          "text": "Dose",
+          "originalText": "Dose",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 540,
+            "y0": 41,
+            "x1": 620,
+            "y1": 66
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 783,
+                "y0": 130,
+                "x1": 799,
+                "y1": 155
+              },
+              "confidence": 88
+            },
+            {
+              "text": "ml",
+              "bbox": {
+                "x0": 816,
+                "y0": 129,
+                "x1": 852,
+                "y1": 155
+              },
+              "confidence": 88
+            }
+          ],
+          "page": 1,
+          "line": 7,
+          "text": "5 ml",
+          "originalText": "5 ml",
+          "method": "ocr",
+          "confidence": 88,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 783,
+            "y0": 129,
+            "x1": 852,
+            "y1": 155
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "2",
+              "bbox": {
+                "x0": 782,
+                "y0": 255,
+                "x1": 798,
+                "y1": 280
+              },
+              "confidence": 95
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 816,
+                "y0": 261,
+                "x1": 864,
+                "y1": 287
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 8,
+          "text": "2 mg",
+          "originalText": "2 mg",
+          "method": "ocr",
+          "confidence": 94,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 782,
+            "y0": 255,
+            "x1": 864,
+            "y1": 287
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "25",
+              "bbox": {
+                "x0": 782,
+                "y0": 380,
+                "x1": 820,
+                "y1": 405
+              },
+              "confidence": 94
+            },
+            {
+              "text": "mcg",
+              "bbox": {
+                "x0": 841,
+                "y0": 386,
+                "x1": 905,
+                "y1": 412
+              },
+              "confidence": 94
+            }
+          ],
+          "page": 1,
+          "line": 9,
+          "text": "25 mcg",
+          "originalText": "25 mcg",
+          "method": "ocr",
+          "confidence": 94,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 782,
+            "y0": 380,
+            "x1": 905,
+            "y1": 412
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        },
+        {
+          "words": [
+            {
+              "text": "0.5",
+              "bbox": {
+                "x0": 782,
+                "y0": 505,
+                "x1": 831,
+                "y1": 530
+              },
+              "confidence": 92
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 854,
+                "y0": 511,
+                "x1": 897,
+                "y1": 537
+              },
+              "confidence": 92
+            }
+          ],
+          "page": 1,
+          "line": 10,
+          "text": "0.5 mg",
+          "originalText": "0.5 mg",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 782,
+            "y0": 505,
+            "x1": 897,
+            "y1": 537
+          },
+          "imageWidth": 1500,
+          "imageHeight": 640
+        }
+      ],
+      "auto": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Medication Dose",
+          "Rinelo 5 ml",
+          "Calrex 2 mg",
+          "Tervil 25 mcg",
+          "Meravo 0.5 mg"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "table",
+        "applied": true,
+        "actual": [
+          "Medication Dose",
+          "Rinelo 5 ml",
+          "Calrex 2 mg",
+          "Tervil 25 mcg",
+          "Meravo 0.5 mg"
+        ],
+        "exact": 4,
+        "associated": 4,
+        "targets": 4,
+        "unexpected": []
+      },
+      "pngDigest": "f7aba3ec582a003fba70cc0ef7f5022d33805fc5b76d565350b1318c4b4cf822"
+    },
+    {
+      "kind": "scan",
+      "error": null,
+      "expected": [
+        "Change Metformin 500 mg orally twice daily.",
+        "Continue Amlodipine 5 mg orally once daily.",
+        "Stop Cetirizine."
+      ],
+      "transform": {
+        "width": 2400,
+        "height": 1553,
+        "degrees": 0,
+        "w": 2400,
+        "h": 1553,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "MedDelta",
+              "bbox": {
+                "x0": 140,
+                "y0": 133,
+                "x1": 496,
+                "y1": 185
+              },
+              "confidence": 87
+            },
+            {
+              "text": "/",
+              "bbox": {
+                "x0": 524,
+                "y0": 134,
+                "x1": 548,
+                "y1": 189
+              },
+              "confidence": 90
+            },
+            {
+              "text": "Printed",
+              "bbox": {
+                "x0": 577,
+                "y0": 133,
+                "x1": 847,
+                "y1": 185
+              },
+              "confidence": 96
+            },
+            {
+              "text": "record",
+              "bbox": {
+                "x0": 882,
+                "y0": 133,
+                "x1": 1118,
+                "y1": 185
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "MedDelta / Printed record",
+          "originalText": "MedDelta / Printed record",
+          "method": "ocr",
+          "confidence": 92,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 140,
+            "y0": 133,
+            "x1": 1118,
+            "y1": 189
+          },
+          "imageWidth": 2400,
+          "imageHeight": 1553
+        },
+        {
+          "words": [
+            {
+              "text": "FICTIONAL",
+              "bbox": {
+                "x0": 138,
+                "y0": 312,
+                "x1": 359,
+                "y1": 340
+              },
+              "confidence": 96
+            },
+            {
+              "text": "SOFTWARE",
+              "bbox": {
+                "x0": 377,
+                "y0": 312,
+                "x1": 607,
+                "y1": 340
+              },
+              "confidence": 96
+            },
+            {
+              "text": "SAMPLE",
+              "bbox": {
+                "x0": 627,
+                "y0": 312,
+                "x1": 793,
+                "y1": 340
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "FICTIONAL SOFTWARE SAMPLE",
+          "originalText": "FICTIONAL SOFTWARE SAMPLE",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 138,
+            "y0": 312,
+            "x1": 793,
+            "y1": 340
+          },
+          "imageWidth": 2400,
+          "imageHeight": 1553
+        },
+        {
+          "words": [
+            {
+              "text": "Document",
+              "bbox": {
+                "x0": 138,
+                "y0": 397,
+                "x1": 353,
+                "y1": 428
+              },
+              "confidence": 95
+            },
+            {
+              "text": "date:",
+              "bbox": {
+                "x0": 370,
+                "y0": 395,
+                "x1": 473,
+                "y1": 428
+              },
+              "confidence": 95
+            },
+            {
+              "text": "18",
+              "bbox": {
+                "x0": 494,
+                "y0": 397,
+                "x1": 541,
+                "y1": 428
+              },
+              "confidence": 95
+            },
+            {
+              "text": "September",
+              "bbox": {
+                "x0": 560,
+                "y0": 395,
+                "x1": 791,
+                "y1": 436
+              },
+              "confidence": 96
+            },
+            {
+              "text": "2026",
+              "bbox": {
+                "x0": 808,
+                "y0": 397,
+                "x1": 911,
+                "y1": 428
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Document date: 18 September 2026",
+          "originalText": "Document date: 18 September 2026",
+          "method": "ocr",
+          "confidence": 95,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 138,
+            "y0": 395,
+            "x1": 911,
+            "y1": 436
+          },
+          "imageWidth": 2400,
+          "imageHeight": 1553
+        },
+        {
+          "words": [
+            {
+              "text": "Change",
+              "bbox": {
+                "x0": 137,
+                "y0": 589,
+                "x1": 342,
+                "y1": 642
+              },
+              "confidence": 96
+            },
+            {
+              "text": "Metformin",
+              "bbox": {
+                "x0": 368,
+                "y0": 589,
+                "x1": 640,
+                "y1": 631
+              },
+              "confidence": 96
+            },
+            {
+              "text": "500",
+              "bbox": {
+                "x0": 666,
+                "y0": 590,
+                "x1": 762,
+                "y1": 631
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 788,
+                "y0": 600,
+                "x1": 867,
+                "y1": 642
+              },
+              "confidence": 84
+            },
+            {
+              "text": "orally",
+              "bbox": {
+                "x0": 892,
+                "y0": 589,
+                "x1": 1042,
+                "y1": 642
+              },
+              "confidence": 95
+            },
+            {
+              "text": "twice",
+              "bbox": {
+                "x0": 1062,
+                "y0": 589,
+                "x1": 1204,
+                "y1": 631
+              },
+              "confidence": 96
+            },
+            {
+              "text": "daily.",
+              "bbox": {
+                "x0": 1227,
+                "y0": 589,
+                "x1": 1360,
+                "y1": 642
+              },
+              "confidence": 95
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Change Metformin 500 mg orally twice daily.",
+          "originalText": "Change Metformin 500 mg orally twice daily.",
+          "method": "ocr",
+          "confidence": 94,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 137,
+            "y0": 589,
+            "x1": 1360,
+            "y1": 642
+          },
+          "imageWidth": 2400,
+          "imageHeight": 1553
+        },
+        {
+          "words": [
+            {
+              "text": "Continue",
+              "bbox": {
+                "x0": 137,
+                "y0": 758,
+                "x1": 378,
+                "y1": 801
+              },
+              "confidence": 95
+            },
+            {
+              "text": "Amlodipine",
+              "bbox": {
+                "x0": 400,
+                "y0": 758,
+                "x1": 706,
+                "y1": 812
+              },
+              "confidence": 95
+            },
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 730,
+                "y0": 761,
+                "x1": 755,
+                "y1": 801
+              },
+              "confidence": 95
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 784,
+                "y0": 769,
+                "x1": 863,
+                "y1": 812
+              },
+              "confidence": 92
+            },
+            {
+              "text": "orally",
+              "bbox": {
+                "x0": 888,
+                "y0": 758,
+                "x1": 1036,
+                "y1": 812
+              },
+              "confidence": 95
+            },
+            {
+              "text": "once",
+              "bbox": {
+                "x0": 1059,
+                "y0": 769,
+                "x1": 1186,
+                "y1": 801
+              },
+              "confidence": 96
+            },
+            {
+              "text": "daily.",
+              "bbox": {
+                "x0": 1208,
+                "y0": 758,
+                "x1": 1341,
+                "y1": 812
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "Continue Amlodipine 5 mg orally once daily.",
+          "originalText": "Continue Amlodipine 5 mg orally once daily.",
+          "method": "ocr",
+          "confidence": 95,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 137,
+            "y0": 758,
+            "x1": 1341,
+            "y1": 812
+          },
+          "imageWidth": 2400,
+          "imageHeight": 1553
+        },
+        {
+          "words": [
+            {
+              "text": "Stop",
+              "bbox": {
+                "x0": 138,
+                "y0": 929,
+                "x1": 257,
+                "y1": 981
+              },
+              "confidence": 93
+            },
+            {
+              "text": "Cetirizine.",
+              "bbox": {
+                "x0": 280,
+                "y0": 928,
+                "x1": 548,
+                "y1": 970
+              },
+              "confidence": 89
+            }
+          ],
+          "page": 1,
+          "line": 6,
+          "text": "Stop Cetirizine.",
+          "originalText": "Stop Cetirizine.",
+          "method": "ocr",
+          "confidence": 91,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 138,
+            "y0": 928,
+            "x1": 548,
+            "y1": 981
+          },
+          "imageWidth": 2400,
+          "imageHeight": 1553
+        },
+        {
+          "words": [
+            {
+              "text": "Not",
+              "bbox": {
+                "x0": 138,
+                "y0": 1314,
+                "x1": 198,
+                "y1": 1341
+              },
+              "confidence": 96
+            },
+            {
+              "text": "a",
+              "bbox": {
+                "x0": 213,
+                "y0": 1321,
+                "x1": 230,
+                "y1": 1341
+              },
+              "confidence": 96
+            },
+            {
+              "text": "prescription.",
+              "bbox": {
+                "x0": 247,
+                "y0": 1313,
+                "x1": 470,
+                "y1": 1348
+              },
+              "confidence": 95
+            },
+            {
+              "text": "No",
+              "bbox": {
+                "x0": 490,
+                "y0": 1314,
+                "x1": 534,
+                "y1": 1341
+              },
+              "confidence": 95
+            },
+            {
+              "text": "patient",
+              "bbox": {
+                "x0": 551,
+                "y0": 1313,
+                "x1": 678,
+                "y1": 1348
+              },
+              "confidence": 96
+            },
+            {
+              "text": "data.",
+              "bbox": {
+                "x0": 692,
+                "y0": 1313,
+                "x1": 779,
+                "y1": 1341
+              },
+              "confidence": 95
+            },
+            {
+              "text": "For",
+              "bbox": {
+                "x0": 800,
+                "y0": 1314,
+                "x1": 854,
+                "y1": 1341
+              },
+              "confidence": 95
+            },
+            {
+              "text": "software",
+              "bbox": {
+                "x0": 867,
+                "y0": 1313,
+                "x1": 1021,
+                "y1": 1341
+              },
+              "confidence": 96
+            },
+            {
+              "text": "testing.",
+              "bbox": {
+                "x0": 1036,
+                "y0": 1313,
+                "x1": 1169,
+                "y1": 1348
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 7,
+          "text": "Not a prescription. No patient data. For software testing.",
+          "originalText": "Not a prescription. No patient data. For software testing.",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 138,
+            "y0": 1313,
+            "x1": 1169,
+            "y1": 1348
+          },
+          "imageWidth": 2400,
+          "imageHeight": 1553
+        }
+      ],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "MedDelta / Printed record",
+          "FICTIONAL SOFTWARE SAMPLE",
+          "Document date: 18 September 2026",
+          "Change Metformin 500 mg orally twice daily.",
+          "Continue Amlodipine 5 mg orally once daily.",
+          "Stop Cetirizine.",
+          "Not a prescription. No patient data. For software testing."
+        ],
+        "exact": 3,
+        "associated": 2,
+        "targets": 2,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "MedDelta / Printed record",
+          "FICTIONAL SOFTWARE SAMPLE",
+          "Document date: 18 September 2026",
+          "Change Metformin 500 mg orally twice daily.",
+          "Continue Amlodipine 5 mg orally once daily.",
+          "Stop Cetirizine.",
+          "Not a prescription. No patient data. For software testing."
+        ],
+        "exact": 3,
+        "associated": 2,
+        "targets": 2,
+        "unexpected": []
+      },
+      "pngDigest": "92dee9c4f980afe34aefc2208ee7fec70535e1b964a12a45b146cdf82b451d0a"
+    },
+    {
+      "kind": "digital",
+      "error": null,
+      "expected": [
+        "Please increase Metformin to 500 mg by mouth twice a day.",
+        "Please keep taking Amlodipine 5 mg by mouth every day."
+      ],
+      "transform": {
+        "width": 1836,
+        "height": 2376,
+        "degrees": 0,
+        "w": 1836,
+        "h": 2376,
+        "enhance": false
+      },
+      "lines": [
+        {
+          "words": [
+            {
+              "text": "MedDelta",
+              "bbox": {
+                "x0": 130,
+                "y0": 72,
+                "x1": 411,
+                "y1": 115
+              },
+              "confidence": 88
+            },
+            {
+              "text": "/",
+              "bbox": {
+                "x0": 394,
+                "y0": 68,
+                "x1": 416,
+                "y1": 130
+              },
+              "confidence": 68
+            },
+            {
+              "text": "Follow-up",
+              "bbox": {
+                "x0": 431,
+                "y0": 72,
+                "x1": 694,
+                "y1": 126
+              },
+              "confidence": 96
+            },
+            {
+              "text": "instructions",
+              "bbox": {
+                "x0": 716,
+                "y0": 72,
+                "x1": 1036,
+                "y1": 115
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 1,
+          "text": "MedDelta / Follow-up instructions",
+          "originalText": "MedDelta / Follow-up instructions",
+          "method": "ocr",
+          "confidence": 87,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 130,
+            "y0": 72,
+            "x1": 1036,
+            "y1": 126
+          },
+          "imageWidth": 1836,
+          "imageHeight": 2376
+        },
+        {
+          "words": [
+            {
+              "text": "FICTIONAL",
+              "bbox": {
+                "x0": 128,
+                "y0": 241,
+                "x1": 282,
+                "y1": 261
+              },
+              "confidence": 96
+            },
+            {
+              "text": "SOFTWARE",
+              "bbox": {
+                "x0": 293,
+                "y0": 241,
+                "x1": 460,
+                "y1": 261
+              },
+              "confidence": 96
+            },
+            {
+              "text": "DEMO",
+              "bbox": {
+                "x0": 472,
+                "y0": 241,
+                "x1": 558,
+                "y1": 261
+              },
+              "confidence": 93
+            },
+            {
+              "text": "-",
+              "bbox": {
+                "x0": 569,
+                "y0": 252,
+                "x1": 576,
+                "y1": 254
+              },
+              "confidence": 92
+            },
+            {
+              "text": "not",
+              "bbox": {
+                "x0": 588,
+                "y0": 242,
+                "x1": 628,
+                "y1": 261
+              },
+              "confidence": 96
+            },
+            {
+              "text": "treatment",
+              "bbox": {
+                "x0": 636,
+                "y0": 242,
+                "x1": 763,
+                "y1": 261
+              },
+              "confidence": 96
+            },
+            {
+              "text": "guidance",
+              "bbox": {
+                "x0": 773,
+                "y0": 239,
+                "x1": 892,
+                "y1": 267
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 2,
+          "text": "FICTIONAL SOFTWARE DEMO - not treatment guidance",
+          "originalText": "FICTIONAL SOFTWARE DEMO - not treatment guidance",
+          "method": "ocr",
+          "confidence": 95,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 128,
+            "y0": 239,
+            "x1": 892,
+            "y1": 267
+          },
+          "imageWidth": 1836,
+          "imageHeight": 2376
+        },
+        {
+          "words": [
+            {
+              "text": "Document",
+              "bbox": {
+                "x0": 128,
+                "y0": 316,
+                "x1": 262,
+                "y1": 336
+              },
+              "confidence": 96
+            },
+            {
+              "text": "date:",
+              "bbox": {
+                "x0": 272,
+                "y0": 314,
+                "x1": 335,
+                "y1": 336
+              },
+              "confidence": 96
+            },
+            {
+              "text": "18",
+              "bbox": {
+                "x0": 348,
+                "y0": 316,
+                "x1": 378,
+                "y1": 336
+              },
+              "confidence": 96
+            },
+            {
+              "text": "September",
+              "bbox": {
+                "x0": 389,
+                "y0": 314,
+                "x1": 534,
+                "y1": 342
+              },
+              "confidence": 96
+            },
+            {
+              "text": "2026",
+              "bbox": {
+                "x0": 545,
+                "y0": 316,
+                "x1": 608,
+                "y1": 336
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 3,
+          "text": "Document date: 18 September 2026",
+          "originalText": "Document date: 18 September 2026",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 128,
+            "y0": 314,
+            "x1": 608,
+            "y1": 342
+          },
+          "imageWidth": 1836,
+          "imageHeight": 2376
+        },
+        {
+          "words": [
+            {
+              "text": "Please",
+              "bbox": {
+                "x0": 129,
+                "y0": 474,
+                "x1": 234,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "increase",
+              "bbox": {
+                "x0": 248,
+                "y0": 474,
+                "x1": 380,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "Metformin",
+              "bbox": {
+                "x0": 395,
+                "y0": 474,
+                "x1": 550,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "to",
+              "bbox": {
+                "x0": 563,
+                "y0": 477,
+                "x1": 591,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "500",
+              "bbox": {
+                "x0": 604,
+                "y0": 475,
+                "x1": 661,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 675,
+                "y0": 481,
+                "x1": 720,
+                "y1": 509
+              },
+              "confidence": 96
+            },
+            {
+              "text": "by",
+              "bbox": {
+                "x0": 735,
+                "y0": 474,
+                "x1": 770,
+                "y1": 509
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mouth",
+              "bbox": {
+                "x0": 783,
+                "y0": 474,
+                "x1": 878,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "twice",
+              "bbox": {
+                "x0": 891,
+                "y0": 474,
+                "x1": 971,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "a",
+              "bbox": {
+                "x0": 984,
+                "y0": 481,
+                "x1": 1002,
+                "y1": 501
+              },
+              "confidence": 96
+            },
+            {
+              "text": "day.",
+              "bbox": {
+                "x0": 1014,
+                "y0": 474,
+                "x1": 1077,
+                "y1": 509
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 4,
+          "text": "Please increase Metformin to 500 mg by mouth twice a day.",
+          "originalText": "Please increase Metformin to 500 mg by mouth twice a day.",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 129,
+            "y0": 474,
+            "x1": 1077,
+            "y1": 509
+          },
+          "imageWidth": 1836,
+          "imageHeight": 2376
+        },
+        {
+          "words": [
+            {
+              "text": "Please",
+              "bbox": {
+                "x0": 129,
+                "y0": 594,
+                "x1": 234,
+                "y1": 621
+              },
+              "confidence": 96
+            },
+            {
+              "text": "keep",
+              "bbox": {
+                "x0": 248,
+                "y0": 594,
+                "x1": 322,
+                "y1": 629
+              },
+              "confidence": 96
+            },
+            {
+              "text": "taking",
+              "bbox": {
+                "x0": 335,
+                "y0": 594,
+                "x1": 428,
+                "y1": 629
+              },
+              "confidence": 96
+            },
+            {
+              "text": "Amlodipine",
+              "bbox": {
+                "x0": 441,
+                "y0": 594,
+                "x1": 617,
+                "y1": 629
+              },
+              "confidence": 96
+            },
+            {
+              "text": "5",
+              "bbox": {
+                "x0": 630,
+                "y0": 595,
+                "x1": 647,
+                "y1": 621
+              },
+              "confidence": 95
+            },
+            {
+              "text": "mg",
+              "bbox": {
+                "x0": 661,
+                "y0": 601,
+                "x1": 706,
+                "y1": 629
+              },
+              "confidence": 95
+            },
+            {
+              "text": "by",
+              "bbox": {
+                "x0": 721,
+                "y0": 594,
+                "x1": 756,
+                "y1": 629
+              },
+              "confidence": 96
+            },
+            {
+              "text": "mouth",
+              "bbox": {
+                "x0": 769,
+                "y0": 594,
+                "x1": 864,
+                "y1": 621
+              },
+              "confidence": 96
+            },
+            {
+              "text": "every",
+              "bbox": {
+                "x0": 878,
+                "y0": 601,
+                "x1": 964,
+                "y1": 629
+              },
+              "confidence": 96
+            },
+            {
+              "text": "day.",
+              "bbox": {
+                "x0": 976,
+                "y0": 594,
+                "x1": 1039,
+                "y1": 629
+              },
+              "confidence": 94
+            }
+          ],
+          "page": 1,
+          "line": 5,
+          "text": "Please keep taking Amlodipine 5 mg by mouth every day.",
+          "originalText": "Please keep taking Amlodipine 5 mg by mouth every day.",
+          "method": "ocr",
+          "confidence": 96,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 129,
+            "y0": 594,
+            "x1": 1039,
+            "y1": 629
+          },
+          "imageWidth": 1836,
+          "imageHeight": 2376
+        },
+        {
+          "words": [
+            {
+              "text": "Fictional",
+              "bbox": {
+                "x0": 128,
+                "y0": 2221,
+                "x1": 225,
+                "y1": 2241
+              },
+              "confidence": 96
+            },
+            {
+              "text": "follow-up",
+              "bbox": {
+                "x0": 234,
+                "y0": 2221,
+                "x1": 341,
+                "y1": 2247
+              },
+              "confidence": 96
+            },
+            {
+              "text": "record",
+              "bbox": {
+                "x0": 351,
+                "y0": 2221,
+                "x1": 424,
+                "y1": 2241
+              },
+              "confidence": 92
+            },
+            {
+              "text": "/",
+              "bbox": {
+                "x0": 434,
+                "y0": 2221,
+                "x1": 441,
+                "y1": 2241
+              },
+              "confidence": 92
+            },
+            {
+              "text": "Page",
+              "bbox": {
+                "x0": 451,
+                "y0": 2222,
+                "x1": 511,
+                "y1": 2247
+              },
+              "confidence": 96
+            },
+            {
+              "text": "1",
+              "bbox": {
+                "x0": 521,
+                "y0": 2222,
+                "x1": 533,
+                "y1": 2241
+              },
+              "confidence": 96
+            }
+          ],
+          "page": 1,
+          "line": 6,
+          "text": "Fictional follow-up record / Page 1",
+          "originalText": "Fictional follow-up record / Page 1",
+          "method": "ocr",
+          "confidence": 95,
+          "needsCloserLook": false,
+          "bbox": {
+            "x0": 128,
+            "y0": 2221,
+            "x1": 533,
+            "y1": 2247
+          },
+          "imageWidth": 1836,
+          "imageHeight": 2376
+        }
+      ],
+      "auto": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "MedDelta / Follow-up instructions",
+          "FICTIONAL SOFTWARE DEMO - not treatment guidance",
+          "Document date: 18 September 2026",
+          "Please increase Metformin to 500 mg by mouth twice a day.",
+          "Please keep taking Amlodipine 5 mg by mouth every day.",
+          "Fictional follow-up record / Page 1"
+        ],
+        "exact": 2,
+        "associated": 2,
+        "targets": 2,
+        "unexpected": []
+      },
+      "manual": {
+        "mode": "original",
+        "applied": false,
+        "actual": [
+          "MedDelta / Follow-up instructions",
+          "FICTIONAL SOFTWARE DEMO - not treatment guidance",
+          "Document date: 18 September 2026",
+          "Please increase Metformin to 500 mg by mouth twice a day.",
+          "Please keep taking Amlodipine 5 mg by mouth every day.",
+          "Fictional follow-up record / Page 1"
+        ],
+        "exact": 2,
+        "associated": 2,
+        "targets": 2,
+        "unexpected": []
+      },
+      "pngDigest": "c5ddfa683fa56b4d89ab976643e17c76ddcda9ee26129233890400a47318f0fc"
+    }
+  ]
+}
