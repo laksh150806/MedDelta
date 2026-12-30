@@ -1,0 +1,10 @@
+MedDelta — research prototype
+Original portions remain subject to the rights of their respective authors or
+rightsholders. Git attribution includes ln4771, MedDelta Project and Jeet Nagori.
+This inventory is not an assignment of copyright or an Apache grant.
+The owner approved Apache-2.0 conditional on rights clearance. See
+docs/phase3/CLEARANCE.md for outstanding conditions. AI assistance was used.
+
+Third-party components retain their own copyright notices, terms and disclaimers.
+See THIRD_PARTY_NOTICES.md, dist/vendor and sbom.cdx.json. This notice must
+not be interpreted as a license for model weights, data, fonts or dependencies.

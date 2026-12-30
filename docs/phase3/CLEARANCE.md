@@ -1,0 +1,17 @@
+# Phase 3A acceptance and rights register
+
+Compared the 47 changed paths between ee4a35b and a10ab3e, including the unchanged legacy boundary, markup generator, adapters, scorer, runner, review panel, blinded forms, CLI and CI. Re-ran 97 tests and all five browser suites, checked source and artifact hashes, reconstructed both splits and independently reconciled named entities, non-name fields, error lists, coverage and confusion totals. No critical acceptance failure. The phase 2 metric counts aligned canonical actions by boundaries and label domain, which cannot verify semantics. The complete challenge was developer-visible. Unknown names and broad single-token grammar remain risks.
+
+Verified fast-forwards moved main from 057cee5 to ee4a35b then a10ab3e. Each remote revision was checked and the post-merge suite passed. Annotated tags v0.5.0, v0.5.1 and v0.6.0 preserve those commits. No Phase 3 code is approved for main.
+
+## Rights decision
+
+The supplied Apache-2.0 preference is conditional. No blanket grant is made. No top-level LICENSE is installed while ownership remains unconfirmed. Git through v0.6.0 contains a one-line README commit by ln4771, five project commits under MedDelta Project and eight commits attributed to Jeet Nagori. The Phase 1 and 2 changes used AI assistance under the configured Git identity. Git names and repository control cannot prove copyright or institutional clearance. No signed assignment or contribution terms were located. Obtain a rights declaration covering the source, branding, generated materials, datasets and applicable institutional restrictions before adding a scoped license and verified copyright holder. No clinical or academic authorship is inferred.
+
+## Separation and remaining checks
+
+- First-party logic, fictional templates and generated reference labels remain in their own directories. Treat academic disclosure, template provenance, generated weights and permission to publish as separate decisions. Never import private reviews into the software grant.
+- Third-party browser assets stay under dist/vendor with their original licenses. The [existing audit](../OWNERSHIP_AND_LICENSES.md) and [notices](../../THIRD_PARTY_NOTICES.md) govern the inventory. Run node scripts/sbom.mjs --check for four versioned components and 215 file hashes. Scope is bundled browser assets only. Build tools and optional experimental environments are separate.
+- Liberation Sans reports font version 70123 in fontconfig. Verify the corresponding source and redistribution package. The document exception alone is insufficient. QuickJS [upstream license](https://github.com/bellard/quickjs/blob/master/LICENSE) is MIT, but exact compiled source, wrapper copyrights and any additional components of the two quickjs-eval files remain unverified. Do not publish a new binary distribution until resolved.
+- The bundled LICENSE-tessdata hash matched the [upstream license](https://github.com/tesseract-ocr/tessdata_best/blob/main/LICENSE) during review. This does not establish trained-data lineage or supply missing wrapper attribution. Confirm the packaging notice and source model. Preserve embedded JS transitives and license comments.
+- External weights and tokenizers are excluded from Git and browser distribution. Inspect model-specific terms, provenance and exact hashes separately. No RxNorm or SNOMED tables were copied. Keep individually licensed assets out of a future first-party grant.

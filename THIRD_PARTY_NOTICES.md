@@ -1,0 +1,13 @@
+# Third-party notices and boundaries
+
+Retain all bundled licenses, copyright, attribution and warranty text intact. [Dependency register](docs/OWNERSHIP_AND_LICENSES.md) and [browser inventory](sbom.cdx.json) accompany this file. This summary is not a substitute for those terms.
+
+| Location | Attribution and retained terms |
+| --- | --- |
+| dist/vendor/pdfjs | Mozilla PDF.js contributors, pdfjs-dist 6.4.299, Apache-2.0 in LICENSE. CMaps © Adobe Systems, redistribution terms in cmaps/LICENSE. ICC profile CC0 in iccs/LICENSE. |
+| standard_fonts under PDF.js | PDFium authors, LICENSE_FOXIT. Liberation Sans © Red Hat and other contributors, LICENSE_LIBERATION, GPL v2 with exceptions. Treat source and binary redistribution separately. |
+| wasm under PDF.js | PDFium JBIG2 and Mozilla wrappers, OpenJPEG contributors and Mozilla qcms. Keep all six LICENSE_* files. QuickJS attribution and version tracing remain open. |
+| dist/vendor/tesseract | Tesseract.js 6.0.1 and core 6.1.2, Apache-2.0, LICENSE-tesseract.md and LICENSE-core. Preserve both bundled JS license files including MIT and BSD notices. English 1.0.0 wrapper declares MIT, upstream tessdata_best Apache-2.0 in LICENSE-tessdata. |
+| Research-only tools | Python, NumPy, scikit-learn, PyTorch, llama.cpp, llama-cpp-python, Playwright, browser and fixture tools retain upstream terms. No third-party model weights, executable runtimes or terminology databases are bundled by Phase 3. |
+
+Do not redistribute unresolved assets on the basis of this inventory. Obtain full upstream notices, corresponding sources and written clearance as applicable before release.
