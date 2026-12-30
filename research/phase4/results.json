@@ -1,0 +1,4710 @@
+{
+  "version": "longitudinal-1",
+  "files": {
+    "evaluate.mjs": "674b59f32d1626b2bd4e84b3fa3251cf1d42eb5ca5d73b2ab46fc72fcdf6b273",
+    "manifest.json": "5d7531107b58e1c0fc19fd8a857cab46b198fed32b777027f0b54fb792309dde",
+    "../phase3/identity.json": "33be43832fdc632ce9d87a8b966f1b7276d86431ff407a495a397b3da7bd963a",
+    "../phase3/study.json": "e9866145e73442755e18f67ddf51ae17c5655a89243c734f9cec0196146b3039",
+    "../../dist/longitudinal/time.js": "84841b56127325ce655b1205cb5126966b16b5f4a82dab30758b4aae312d33eb",
+    "../../dist/longitudinal/graph.js": "e897ef7a85bec3e735558d32cfa9d6036f08b394a7f2a8898121c9d6cfbeb667",
+    "../../dist/longitudinal/identity.js": "43f66e5cb959161dca9239890011f7b6e75890a3eac17eb53691b93562c58db0"
+  },
+  "results": {
+    "document": {
+      "n": 384,
+      "positive": 200,
+      "accepted": 167,
+      "exact": 335,
+      "positiveExact": 151,
+      "falseAccepts": 0,
+      "falseRejects": 33,
+      "wrong": 16,
+      "coverage": 0.4348958333333333,
+      "risk": 0.09580838323353294,
+      "matrix": {
+        "stops": {
+          "stops": 40,
+          "withhold": 16
+        },
+        "restarts": {
+          "restarts": 16,
+          "stops": 8,
+          "withhold": 8
+        },
+        "holds": {
+          "withhold": 8,
+          "holds": 16
+        },
+        "withhold": {
+          "withhold": 184
+        },
+        "repeats": {
+          "repeats": 8
+        },
+        "amount": {
+          "amount": 16
+        },
+        "schedule": {
+          "schedule": 16
+        },
+        "taper": {
+          "withhold": 1,
+          "taper": 15
+        },
+        "contradicts": {
+          "contradicts": 24,
+          "restarts": 8
+        }
+      },
+      "errors": [
+        [
+          "hold-course-0",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-1",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-2",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-3",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-4",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-5",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-6",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-7",
+          "holds",
+          "withhold"
+        ],
+        [
+          "taper-plan-0",
+          "taper",
+          "withhold"
+        ],
+        [
+          "effective-conflict-0",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-conflict-1",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-conflict-2",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-conflict-3",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-conflict-4",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-conflict-5",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-conflict-6",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-conflict-7",
+          "contradicts",
+          "restarts"
+        ],
+        [
+          "effective-reversal-0",
+          "restarts",
+          "stops"
+        ],
+        [
+          "effective-reversal-1",
+          "restarts",
+          "stops"
+        ],
+        [
+          "effective-reversal-2",
+          "restarts",
+          "stops"
+        ],
+        [
+          "effective-reversal-3",
+          "restarts",
+          "stops"
+        ],
+        [
+          "effective-reversal-4",
+          "restarts",
+          "stops"
+        ],
+        [
+          "effective-reversal-5",
+          "restarts",
+          "stops"
+        ],
+        [
+          "effective-reversal-6",
+          "restarts",
+          "stops"
+        ],
+        [
+          "effective-reversal-7",
+          "restarts",
+          "stops"
+        ],
+        [
+          "prior-record-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-7",
+          "stops",
+          "withhold"
+        ],
+        [
+          "past-stop-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "parallel-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-7",
+          "stops",
+          "withhold"
+        ]
+      ]
+    },
+    "graph": {
+      "n": 384,
+      "positive": 200,
+      "accepted": 159,
+      "exact": 343,
+      "positiveExact": 159,
+      "falseAccepts": 0,
+      "falseRejects": 41,
+      "wrong": 0,
+      "coverage": 0.4140625,
+      "risk": 0,
+      "matrix": {
+        "stops": {
+          "stops": 40,
+          "withhold": 16
+        },
+        "restarts": {
+          "restarts": 16,
+          "withhold": 16
+        },
+        "holds": {
+          "withhold": 8,
+          "holds": 16
+        },
+        "withhold": {
+          "withhold": 184
+        },
+        "repeats": {
+          "repeats": 8
+        },
+        "amount": {
+          "amount": 16
+        },
+        "schedule": {
+          "schedule": 16
+        },
+        "taper": {
+          "withhold": 1,
+          "taper": 15
+        },
+        "contradicts": {
+          "contradicts": 32
+        }
+      },
+      "errors": [
+        [
+          "hold-course-0",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-1",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-2",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-3",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-4",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-5",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-6",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-7",
+          "holds",
+          "withhold"
+        ],
+        [
+          "taper-plan-0",
+          "taper",
+          "withhold"
+        ],
+        [
+          "effective-reversal-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "prior-record-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-7",
+          "stops",
+          "withhold"
+        ],
+        [
+          "past-stop-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "parallel-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-7",
+          "stops",
+          "withhold"
+        ]
+      ]
+    },
+    "gate": {
+      "n": 384,
+      "positive": 200,
+      "accepted": 127,
+      "exact": 311,
+      "positiveExact": 127,
+      "falseAccepts": 0,
+      "falseRejects": 73,
+      "wrong": 0,
+      "coverage": 0.3307291666666667,
+      "risk": 0,
+      "matrix": {
+        "stops": {
+          "stops": 32,
+          "withhold": 24
+        },
+        "restarts": {
+          "restarts": 8,
+          "withhold": 24
+        },
+        "holds": {
+          "withhold": 8,
+          "holds": 16
+        },
+        "withhold": {
+          "withhold": 184
+        },
+        "repeats": {
+          "repeats": 8
+        },
+        "amount": {
+          "amount": 16
+        },
+        "schedule": {
+          "schedule": 16
+        },
+        "taper": {
+          "withhold": 9,
+          "taper": 7
+        },
+        "contradicts": {
+          "contradicts": 24,
+          "withhold": 8
+        }
+      },
+      "errors": [
+        [
+          "pause-resume-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "hold-course-0",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-1",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-2",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-3",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-4",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-5",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-6",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-7",
+          "holds",
+          "withhold"
+        ],
+        [
+          "taper-plan-0",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-0",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-1",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-2",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-3",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-4",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-5",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-6",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-7",
+          "taper",
+          "withhold"
+        ],
+        [
+          "effective-conflict-0",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-1",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-2",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-3",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-4",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-5",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-6",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-7",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "prior-record-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-7",
+          "stops",
+          "withhold"
+        ],
+        [
+          "past-stop-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "combo-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-7",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-7",
+          "stops",
+          "withhold"
+        ]
+      ]
+    },
+    "ruleCut": {
+      "n": 384,
+      "positive": 200,
+      "accepted": 127,
+      "exact": 311,
+      "positiveExact": 127,
+      "falseAccepts": 0,
+      "falseRejects": 73,
+      "wrong": 0,
+      "coverage": 0.3307291666666667,
+      "risk": 0,
+      "matrix": {
+        "stops": {
+          "stops": 39,
+          "withhold": 17
+        },
+        "restarts": {
+          "restarts": 16,
+          "withhold": 16
+        },
+        "holds": {
+          "withhold": 9,
+          "holds": 15
+        },
+        "withhold": {
+          "withhold": 184
+        },
+        "repeats": {
+          "repeats": 8
+        },
+        "amount": {
+          "amount": 15,
+          "withhold": 1
+        },
+        "schedule": {
+          "withhold": 2,
+          "schedule": 14
+        },
+        "taper": {
+          "withhold": 3,
+          "taper": 13
+        },
+        "contradicts": {
+          "withhold": 25,
+          "contradicts": 7
+        }
+      },
+      "errors": [
+        [
+          "reversed-pages-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "hold-course-0",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-1",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-2",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-3",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-4",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-5",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-6",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-7",
+          "holds",
+          "withhold"
+        ],
+        [
+          "overlap-hold-4",
+          "holds",
+          "withhold"
+        ],
+        [
+          "step-up-6",
+          "amount",
+          "withhold"
+        ],
+        [
+          "weekly-0",
+          "schedule",
+          "withhold"
+        ],
+        [
+          "weekly-7",
+          "schedule",
+          "withhold"
+        ],
+        [
+          "taper-plan-0",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-plan-1",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-plan-5",
+          "taper",
+          "withhold"
+        ],
+        [
+          "same-amount-0",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-amount-1",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-amount-2",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-amount-3",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-amount-4",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-amount-5",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-amount-6",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-amount-7",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-0",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-1",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-2",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-3",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-4",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-5",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-6",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "concurrent-hold-7",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-0",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-1",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-2",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-3",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-4",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-5",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-6",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "same-schedule-7",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-3",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "prior-record-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-7",
+          "stops",
+          "withhold"
+        ],
+        [
+          "past-stop-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "parallel-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-7",
+          "stops",
+          "withhold"
+        ]
+      ]
+    },
+    "modelCut": {
+      "n": 384,
+      "positive": 200,
+      "accepted": 127,
+      "exact": 311,
+      "positiveExact": 127,
+      "falseAccepts": 0,
+      "falseRejects": 73,
+      "wrong": 0,
+      "coverage": 0.3307291666666667,
+      "risk": 0,
+      "matrix": {
+        "stops": {
+          "stops": 32,
+          "withhold": 24
+        },
+        "restarts": {
+          "restarts": 8,
+          "withhold": 24
+        },
+        "holds": {
+          "withhold": 8,
+          "holds": 16
+        },
+        "withhold": {
+          "withhold": 184
+        },
+        "repeats": {
+          "repeats": 8
+        },
+        "amount": {
+          "amount": 16
+        },
+        "schedule": {
+          "schedule": 16
+        },
+        "taper": {
+          "withhold": 9,
+          "taper": 7
+        },
+        "contradicts": {
+          "contradicts": 24,
+          "withhold": 8
+        }
+      },
+      "errors": [
+        [
+          "pause-resume-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "pause-resume-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "hold-course-0",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-1",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-2",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-3",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-4",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-5",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-6",
+          "holds",
+          "withhold"
+        ],
+        [
+          "hold-course-7",
+          "holds",
+          "withhold"
+        ],
+        [
+          "taper-plan-0",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-0",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-1",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-2",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-3",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-4",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-5",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-6",
+          "taper",
+          "withhold"
+        ],
+        [
+          "taper-end-7",
+          "taper",
+          "withhold"
+        ],
+        [
+          "effective-conflict-0",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-1",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-2",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-3",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-4",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-5",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-6",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-conflict-7",
+          "contradicts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "effective-reversal-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "prior-record-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "prior-record-7",
+          "stops",
+          "withhold"
+        ],
+        [
+          "past-stop-0",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-1",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-2",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-3",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-4",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-5",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-6",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "past-stop-7",
+          "restarts",
+          "withhold"
+        ],
+        [
+          "combo-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "combo-7",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-0",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-1",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-2",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-3",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-4",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-5",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-6",
+          "stops",
+          "withhold"
+        ],
+        [
+          "parallel-7",
+          "stops",
+          "withhold"
+        ]
+      ]
+    }
+  },
+  "curves": {
+    "document": [
+      [
+        0.0026041666666666665,
+        1
+      ],
+      [
+        0.005208333333333333,
+        0.5
+      ],
+      [
+        0.0078125,
+        0.3333333333333333
+      ],
+      [
+        0.010416666666666666,
+        0.25
+      ],
+      [
+        0.013020833333333334,
+        0.2
+      ],
+      [
+        0.015625,
+        0.16666666666666666
+      ],
+      [
+        0.018229166666666668,
+        0.14285714285714285
+      ],
+      [
+        0.020833333333333332,
+        0.125
+      ],
+      [
+        0.0234375,
+        0.1111111111111111
+      ],
+      [
+        0.026041666666666668,
+        0.1
+      ],
+      [
+        0.028645833333333332,
+        0.09090909090909091
+      ],
+      [
+        0.03125,
+        0.08333333333333333
+      ],
+      [
+        0.033854166666666664,
+        0.07692307692307693
+      ],
+      [
+        0.036458333333333336,
+        0.07142857142857142
+      ],
+      [
+        0.0390625,
+        0.06666666666666667
+      ],
+      [
+        0.041666666666666664,
+        0.0625
+      ],
+      [
+        0.044270833333333336,
+        0.058823529411764705
+      ],
+      [
+        0.046875,
+        0.05555555555555555
+      ],
+      [
+        0.049479166666666664,
+        0.10526315789473684
+      ],
+      [
+        0.052083333333333336,
+        0.1
+      ],
+      [
+        0.0546875,
+        0.09523809523809523
+      ],
+      [
+        0.057291666666666664,
+        0.09090909090909091
+      ],
+      [
+        0.059895833333333336,
+        0.08695652173913043
+      ],
+      [
+        0.0625,
+        0.08333333333333333
+      ],
+      [
+        0.06510416666666667,
+        0.08
+      ],
+      [
+        0.06770833333333333,
+        0.07692307692307693
+      ],
+      [
+        0.0703125,
+        0.07407407407407407
+      ],
+      [
+        0.07291666666666667,
+        0.07142857142857142
+      ],
+      [
+        0.07552083333333333,
+        0.06896551724137931
+      ],
+      [
+        0.078125,
+        0.06666666666666667
+      ],
+      [
+        0.08072916666666667,
+        0.06451612903225806
+      ],
+      [
+        0.08333333333333333,
+        0.0625
+      ],
+      [
+        0.0859375,
+        0.06060606060606061
+      ],
+      [
+        0.08854166666666667,
+        0.08823529411764706
+      ],
+      [
+        0.09114583333333333,
+        0.08571428571428572
+      ],
+      [
+        0.09375,
+        0.08333333333333333
+      ],
+      [
+        0.09635416666666667,
+        0.08108108108108109
+      ],
+      [
+        0.09895833333333333,
+        0.07894736842105263
+      ],
+      [
+        0.1015625,
+        0.10256410256410256
+      ],
+      [
+        0.10416666666666667,
+        0.125
+      ],
+      [
+        0.10677083333333333,
+        0.12195121951219512
+      ],
+      [
+        0.109375,
+        0.11904761904761904
+      ],
+      [
+        0.11197916666666667,
+        0.11627906976744186
+      ],
+      [
+        0.11458333333333333,
+        0.11363636363636363
+      ],
+      [
+        0.1171875,
+        0.1111111111111111
+      ],
+      [
+        0.11979166666666667,
+        0.10869565217391304
+      ],
+      [
+        0.12239583333333333,
+        0.10638297872340426
+      ],
+      [
+        0.125,
+        0.10416666666666667
+      ],
+      [
+        0.12760416666666666,
+        0.10204081632653061
+      ],
+      [
+        0.13020833333333334,
+        0.12
+      ],
+      [
+        0.1328125,
+        0.13725490196078433
+      ],
+      [
+        0.13541666666666666,
+        0.1346153846153846
+      ],
+      [
+        0.13802083333333334,
+        0.1320754716981132
+      ],
+      [
+        0.140625,
+        0.12962962962962962
+      ],
+      [
+        0.14322916666666666,
+        0.12727272727272726
+      ],
+      [
+        0.14583333333333334,
+        0.125
+      ],
+      [
+        0.1484375,
+        0.12280701754385964
+      ],
+      [
+        0.15104166666666666,
+        0.1206896551724138
+      ],
+      [
+        0.15364583333333334,
+        0.11864406779661017
+      ],
+      [
+        0.15625,
+        0.11666666666666667
+      ],
+      [
+        0.15885416666666666,
+        0.11475409836065574
+      ],
+      [
+        0.16145833333333334,
+        0.11290322580645161
+      ],
+      [
+        0.1640625,
+        0.1111111111111111
+      ],
+      [
+        0.16666666666666666,
+        0.109375
+      ],
+      [
+        0.16927083333333334,
+        0.12307692307692308
+      ],
+      [
+        0.171875,
+        0.12121212121212122
+      ],
+      [
+        0.17447916666666666,
+        0.11940298507462686
+      ],
+      [
+        0.17708333333333334,
+        0.11764705882352941
+      ],
+      [
+        0.1796875,
+        0.11594202898550725
+      ],
+      [
+        0.18229166666666666,
+        0.11428571428571428
+      ],
+      [
+        0.18489583333333334,
+        0.11267605633802817
+      ],
+      [
+        0.1875,
+        0.1111111111111111
+      ],
+      [
+        0.19010416666666666,
+        0.1095890410958904
+      ],
+      [
+        0.19270833333333334,
+        0.10810810810810811
+      ],
+      [
+        0.1953125,
+        0.10666666666666667
+      ],
+      [
+        0.19791666666666666,
+        0.10526315789473684
+      ],
+      [
+        0.20052083333333334,
+        0.11688311688311688
+      ],
+      [
+        0.203125,
+        0.1282051282051282
+      ],
+      [
+        0.20572916666666666,
+        0.12658227848101267
+      ],
+      [
+        0.20833333333333334,
+        0.125
+      ],
+      [
+        0.2109375,
+        0.12345679012345678
+      ],
+      [
+        0.21354166666666666,
+        0.12195121951219512
+      ],
+      [
+        0.21614583333333334,
+        0.12048192771084337
+      ],
+      [
+        0.21875,
+        0.11904761904761904
+      ],
+      [
+        0.22135416666666666,
+        0.11764705882352941
+      ],
+      [
+        0.22395833333333334,
+        0.11627906976744186
+      ],
+      [
+        0.2265625,
+        0.11494252873563218
+      ],
+      [
+        0.22916666666666666,
+        0.125
+      ],
+      [
+        0.23177083333333334,
+        0.12359550561797752
+      ],
+      [
+        0.234375,
+        0.12222222222222222
+      ],
+      [
+        0.23697916666666666,
+        0.12087912087912088
+      ],
+      [
+        0.23958333333333334,
+        0.11956521739130435
+      ],
+      [
+        0.2421875,
+        0.11827956989247312
+      ],
+      [
+        0.24479166666666666,
+        0.11702127659574468
+      ],
+      [
+        0.24739583333333334,
+        0.11578947368421053
+      ],
+      [
+        0.25,
+        0.11458333333333333
+      ],
+      [
+        0.2526041666666667,
+        0.1134020618556701
+      ],
+      [
+        0.2552083333333333,
+        0.11224489795918367
+      ],
+      [
+        0.2578125,
+        0.1111111111111111
+      ],
+      [
+        0.2604166666666667,
+        0.11
+      ],
+      [
+        0.2630208333333333,
+        0.10891089108910891
+      ],
+      [
+        0.265625,
+        0.10784313725490197
+      ],
+      [
+        0.2682291666666667,
+        0.10679611650485436
+      ],
+      [
+        0.2708333333333333,
+        0.10576923076923077
+      ],
+      [
+        0.2734375,
+        0.10476190476190476
+      ],
+      [
+        0.2760416666666667,
+        0.10377358490566038
+      ],
+      [
+        0.2786458333333333,
+        0.102803738317757
+      ],
+      [
+        0.28125,
+        0.10185185185185185
+      ],
+      [
+        0.2838541666666667,
+        0.10091743119266056
+      ],
+      [
+        0.2864583333333333,
+        0.10909090909090909
+      ],
+      [
+        0.2890625,
+        0.10810810810810811
+      ],
+      [
+        0.2916666666666667,
+        0.10714285714285714
+      ],
+      [
+        0.2942708333333333,
+        0.10619469026548672
+      ],
+      [
+        0.296875,
+        0.11403508771929824
+      ],
+      [
+        0.2994791666666667,
+        0.11304347826086956
+      ],
+      [
+        0.3020833333333333,
+        0.11206896551724138
+      ],
+      [
+        0.3046875,
+        0.1111111111111111
+      ],
+      [
+        0.3072916666666667,
+        0.11016949152542373
+      ],
+      [
+        0.3098958333333333,
+        0.1092436974789916
+      ],
+      [
+        0.3125,
+        0.10833333333333334
+      ],
+      [
+        0.3151041666666667,
+        0.10743801652892562
+      ],
+      [
+        0.3177083333333333,
+        0.10655737704918032
+      ],
+      [
+        0.3203125,
+        0.11382113821138211
+      ],
+      [
+        0.3229166666666667,
+        0.11290322580645161
+      ],
+      [
+        0.3255208333333333,
+        0.12
+      ],
+      [
+        0.328125,
+        0.11904761904761904
+      ],
+      [
+        0.3307291666666667,
+        0.11811023622047244
+      ],
+      [
+        0.3333333333333333,
+        0.1171875
+      ],
+      [
+        0.3359375,
+        0.11627906976744186
+      ],
+      [
+        0.3385416666666667,
+        0.11538461538461539
+      ],
+      [
+        0.3411458333333333,
+        0.11450381679389313
+      ],
+      [
+        0.34375,
+        0.11363636363636363
+      ],
+      [
+        0.3463541666666667,
+        0.11278195488721804
+      ],
+      [
+        0.3489583333333333,
+        0.11194029850746269
+      ],
+      [
+        0.3515625,
+        0.1111111111111111
+      ],
+      [
+        0.3541666666666667,
+        0.11029411764705882
+      ],
+      [
+        0.3567708333333333,
+        0.10948905109489052
+      ],
+      [
+        0.359375,
+        0.10869565217391304
+      ],
+      [
+        0.3619791666666667,
+        0.1079136690647482
+      ],
+      [
+        0.3645833333333333,
+        0.11428571428571428
+      ],
+      [
+        0.3671875,
+        0.11347517730496454
+      ],
+      [
+        0.3697916666666667,
+        0.11267605633802817
+      ],
+      [
+        0.3723958333333333,
+        0.11188811188811189
+      ],
+      [
+        0.375,
+        0.1111111111111111
+      ],
+      [
+        0.3776041666666667,
+        0.1103448275862069
+      ],
+      [
+        0.3802083333333333,
+        0.1095890410958904
+      ],
+      [
+        0.3828125,
+        0.10884353741496598
+      ],
+      [
+        0.3854166666666667,
+        0.10810810810810811
+      ],
+      [
+        0.3880208333333333,
+        0.10738255033557047
+      ],
+      [
+        0.390625,
+        0.10666666666666667
+      ],
+      [
+        0.3932291666666667,
+        0.10596026490066225
+      ],
+      [
+        0.3958333333333333,
+        0.10526315789473684
+      ],
+      [
+        0.3984375,
+        0.10457516339869281
+      ],
+      [
+        0.4010416666666667,
+        0.1038961038961039
+      ],
+      [
+        0.4036458333333333,
+        0.1032258064516129
+      ],
+      [
+        0.40625,
+        0.10256410256410256
+      ],
+      [
+        0.4088541666666667,
+        0.10191082802547771
+      ],
+      [
+        0.4114583333333333,
+        0.10126582278481013
+      ],
+      [
+        0.4140625,
+        0.10062893081761007
+      ],
+      [
+        0.4166666666666667,
+        0.1
+      ],
+      [
+        0.4192708333333333,
+        0.09937888198757763
+      ],
+      [
+        0.421875,
+        0.09876543209876543
+      ],
+      [
+        0.4244791666666667,
+        0.09815950920245399
+      ],
+      [
+        0.4270833333333333,
+        0.0975609756097561
+      ],
+      [
+        0.4296875,
+        0.09696969696969697
+      ],
+      [
+        0.4322916666666667,
+        0.0963855421686747
+      ],
+      [
+        0.4348958333333333,
+        0.09580838323353294
+      ]
+    ],
+    "rules": [
+      [
+        0.0026041666666666665,
+        0
+      ],
+      [
+        0.005208333333333333,
+        0
+      ],
+      [
+        0.0078125,
+        0
+      ],
+      [
+        0.010416666666666666,
+        0
+      ],
+      [
+        0.013020833333333334,
+        0
+      ],
+      [
+        0.015625,
+        0
+      ],
+      [
+        0.018229166666666668,
+        0
+      ],
+      [
+        0.020833333333333332,
+        0
+      ],
+      [
+        0.0234375,
+        0
+      ],
+      [
+        0.026041666666666668,
+        0
+      ],
+      [
+        0.028645833333333332,
+        0
+      ],
+      [
+        0.03125,
+        0
+      ],
+      [
+        0.033854166666666664,
+        0
+      ],
+      [
+        0.036458333333333336,
+        0
+      ],
+      [
+        0.0390625,
+        0
+      ],
+      [
+        0.041666666666666664,
+        0
+      ],
+      [
+        0.044270833333333336,
+        0
+      ],
+      [
+        0.046875,
+        0
+      ],
+      [
+        0.049479166666666664,
+        0
+      ],
+      [
+        0.052083333333333336,
+        0
+      ],
+      [
+        0.0546875,
+        0
+      ],
+      [
+        0.057291666666666664,
+        0
+      ],
+      [
+        0.059895833333333336,
+        0
+      ],
+      [
+        0.0625,
+        0
+      ],
+      [
+        0.06510416666666667,
+        0
+      ],
+      [
+        0.06770833333333333,
+        0
+      ],
+      [
+        0.0703125,
+        0
+      ],
+      [
+        0.07291666666666667,
+        0
+      ],
+      [
+        0.07552083333333333,
+        0
+      ],
+      [
+        0.078125,
+        0
+      ],
+      [
+        0.08072916666666667,
+        0
+      ],
+      [
+        0.08333333333333333,
+        0
+      ],
+      [
+        0.0859375,
+        0
+      ],
+      [
+        0.08854166666666667,
+        0
+      ],
+      [
+        0.09114583333333333,
+        0
+      ],
+      [
+        0.09375,
+        0
+      ],
+      [
+        0.09635416666666667,
+        0
+      ],
+      [
+        0.09895833333333333,
+        0
+      ],
+      [
+        0.1015625,
+        0
+      ],
+      [
+        0.10416666666666667,
+        0
+      ],
+      [
+        0.10677083333333333,
+        0
+      ],
+      [
+        0.109375,
+        0
+      ],
+      [
+        0.11197916666666667,
+        0
+      ],
+      [
+        0.11458333333333333,
+        0
+      ],
+      [
+        0.1171875,
+        0
+      ],
+      [
+        0.11979166666666667,
+        0
+      ],
+      [
+        0.12239583333333333,
+        0
+      ],
+      [
+        0.125,
+        0
+      ],
+      [
+        0.12760416666666666,
+        0
+      ],
+      [
+        0.13020833333333334,
+        0
+      ],
+      [
+        0.1328125,
+        0
+      ],
+      [
+        0.13541666666666666,
+        0
+      ],
+      [
+        0.13802083333333334,
+        0
+      ],
+      [
+        0.140625,
+        0
+      ],
+      [
+        0.14322916666666666,
+        0
+      ],
+      [
+        0.14583333333333334,
+        0
+      ],
+      [
+        0.1484375,
+        0
+      ],
+      [
+        0.15104166666666666,
+        0
+      ],
+      [
+        0.15364583333333334,
+        0
+      ],
+      [
+        0.15625,
+        0
+      ],
+      [
+        0.15885416666666666,
+        0
+      ],
+      [
+        0.16145833333333334,
+        0
+      ],
+      [
+        0.1640625,
+        0
+      ],
+      [
+        0.16666666666666666,
+        0
+      ],
+      [
+        0.16927083333333334,
+        0
+      ],
+      [
+        0.171875,
+        0
+      ],
+      [
+        0.17447916666666666,
+        0
+      ],
+      [
+        0.17708333333333334,
+        0
+      ],
+      [
+        0.1796875,
+        0
+      ],
+      [
+        0.18229166666666666,
+        0
+      ],
+      [
+        0.18489583333333334,
+        0
+      ],
+      [
+        0.1875,
+        0
+      ],
+      [
+        0.19010416666666666,
+        0
+      ],
+      [
+        0.19270833333333334,
+        0
+      ],
+      [
+        0.1953125,
+        0
+      ],
+      [
+        0.19791666666666666,
+        0
+      ],
+      [
+        0.20052083333333334,
+        0
+      ],
+      [
+        0.203125,
+        0
+      ],
+      [
+        0.20572916666666666,
+        0
+      ],
+      [
+        0.20833333333333334,
+        0
+      ],
+      [
+        0.2109375,
+        0
+      ],
+      [
+        0.21354166666666666,
+        0
+      ],
+      [
+        0.21614583333333334,
+        0
+      ],
+      [
+        0.21875,
+        0
+      ],
+      [
+        0.22135416666666666,
+        0
+      ],
+      [
+        0.22395833333333334,
+        0
+      ],
+      [
+        0.2265625,
+        0
+      ],
+      [
+        0.22916666666666666,
+        0
+      ],
+      [
+        0.23177083333333334,
+        0
+      ],
+      [
+        0.234375,
+        0
+      ],
+      [
+        0.23697916666666666,
+        0
+      ],
+      [
+        0.23958333333333334,
+        0
+      ],
+      [
+        0.2421875,
+        0
+      ],
+      [
+        0.24479166666666666,
+        0
+      ],
+      [
+        0.24739583333333334,
+        0
+      ],
+      [
+        0.25,
+        0
+      ],
+      [
+        0.2526041666666667,
+        0
+      ],
+      [
+        0.2552083333333333,
+        0
+      ],
+      [
+        0.2578125,
+        0
+      ],
+      [
+        0.2604166666666667,
+        0
+      ],
+      [
+        0.2630208333333333,
+        0
+      ],
+      [
+        0.265625,
+        0
+      ],
+      [
+        0.2682291666666667,
+        0
+      ],
+      [
+        0.2708333333333333,
+        0
+      ],
+      [
+        0.2734375,
+        0
+      ],
+      [
+        0.2760416666666667,
+        0
+      ],
+      [
+        0.2786458333333333,
+        0
+      ],
+      [
+        0.28125,
+        0
+      ],
+      [
+        0.2838541666666667,
+        0
+      ],
+      [
+        0.2864583333333333,
+        0
+      ],
+      [
+        0.2890625,
+        0
+      ],
+      [
+        0.2916666666666667,
+        0
+      ],
+      [
+        0.2942708333333333,
+        0
+      ],
+      [
+        0.296875,
+        0
+      ],
+      [
+        0.2994791666666667,
+        0
+      ],
+      [
+        0.3020833333333333,
+        0
+      ],
+      [
+        0.3046875,
+        0
+      ],
+      [
+        0.3072916666666667,
+        0
+      ],
+      [
+        0.3098958333333333,
+        0
+      ],
+      [
+        0.3125,
+        0
+      ],
+      [
+        0.3151041666666667,
+        0
+      ],
+      [
+        0.3177083333333333,
+        0
+      ],
+      [
+        0.3203125,
+        0
+      ],
+      [
+        0.3229166666666667,
+        0
+      ],
+      [
+        0.3255208333333333,
+        0
+      ],
+      [
+        0.328125,
+        0
+      ],
+      [
+        0.3307291666666667,
+        0
+      ],
+      [
+        0.3333333333333333,
+        0
+      ],
+      [
+        0.3359375,
+        0
+      ],
+      [
+        0.3385416666666667,
+        0
+      ],
+      [
+        0.3411458333333333,
+        0
+      ],
+      [
+        0.34375,
+        0
+      ],
+      [
+        0.3463541666666667,
+        0
+      ],
+      [
+        0.3489583333333333,
+        0
+      ],
+      [
+        0.3515625,
+        0
+      ],
+      [
+        0.3541666666666667,
+        0
+      ],
+      [
+        0.3567708333333333,
+        0
+      ],
+      [
+        0.359375,
+        0
+      ],
+      [
+        0.3619791666666667,
+        0
+      ],
+      [
+        0.3645833333333333,
+        0
+      ],
+      [
+        0.3671875,
+        0
+      ],
+      [
+        0.3697916666666667,
+        0
+      ],
+      [
+        0.3723958333333333,
+        0
+      ],
+      [
+        0.375,
+        0
+      ],
+      [
+        0.3776041666666667,
+        0
+      ],
+      [
+        0.3802083333333333,
+        0
+      ],
+      [
+        0.3828125,
+        0
+      ],
+      [
+        0.3854166666666667,
+        0
+      ],
+      [
+        0.3880208333333333,
+        0
+      ],
+      [
+        0.390625,
+        0
+      ],
+      [
+        0.3932291666666667,
+        0
+      ],
+      [
+        0.3958333333333333,
+        0
+      ],
+      [
+        0.3984375,
+        0
+      ],
+      [
+        0.4010416666666667,
+        0
+      ],
+      [
+        0.4036458333333333,
+        0
+      ],
+      [
+        0.40625,
+        0
+      ],
+      [
+        0.4088541666666667,
+        0
+      ],
+      [
+        0.4114583333333333,
+        0
+      ],
+      [
+        0.4140625,
+        0
+      ]
+    ],
+    "reranked": [
+      [
+        0.0026041666666666665,
+        0
+      ],
+      [
+        0.005208333333333333,
+        0
+      ],
+      [
+        0.0078125,
+        0
+      ],
+      [
+        0.010416666666666666,
+        0
+      ],
+      [
+        0.013020833333333334,
+        0
+      ],
+      [
+        0.015625,
+        0
+      ],
+      [
+        0.018229166666666668,
+        0
+      ],
+      [
+        0.020833333333333332,
+        0
+      ],
+      [
+        0.0234375,
+        0
+      ],
+      [
+        0.026041666666666668,
+        0
+      ],
+      [
+        0.028645833333333332,
+        0
+      ],
+      [
+        0.03125,
+        0
+      ],
+      [
+        0.033854166666666664,
+        0
+      ],
+      [
+        0.036458333333333336,
+        0
+      ],
+      [
+        0.0390625,
+        0
+      ],
+      [
+        0.041666666666666664,
+        0
+      ],
+      [
+        0.044270833333333336,
+        0
+      ],
+      [
+        0.046875,
+        0
+      ],
+      [
+        0.049479166666666664,
+        0
+      ],
+      [
+        0.052083333333333336,
+        0
+      ],
+      [
+        0.0546875,
+        0
+      ],
+      [
+        0.057291666666666664,
+        0
+      ],
+      [
+        0.059895833333333336,
+        0
+      ],
+      [
+        0.0625,
+        0
+      ],
+      [
+        0.06510416666666667,
+        0
+      ],
+      [
+        0.06770833333333333,
+        0
+      ],
+      [
+        0.0703125,
+        0
+      ],
+      [
+        0.07291666666666667,
+        0
+      ],
+      [
+        0.07552083333333333,
+        0
+      ],
+      [
+        0.078125,
+        0
+      ],
+      [
+        0.08072916666666667,
+        0
+      ],
+      [
+        0.08333333333333333,
+        0
+      ],
+      [
+        0.0859375,
+        0
+      ],
+      [
+        0.08854166666666667,
+        0
+      ],
+      [
+        0.09114583333333333,
+        0
+      ],
+      [
+        0.09375,
+        0
+      ],
+      [
+        0.09635416666666667,
+        0
+      ],
+      [
+        0.09895833333333333,
+        0
+      ],
+      [
+        0.1015625,
+        0
+      ],
+      [
+        0.10416666666666667,
+        0
+      ],
+      [
+        0.10677083333333333,
+        0
+      ],
+      [
+        0.109375,
+        0
+      ],
+      [
+        0.11197916666666667,
+        0
+      ],
+      [
+        0.11458333333333333,
+        0
+      ],
+      [
+        0.1171875,
+        0
+      ],
+      [
+        0.11979166666666667,
+        0
+      ],
+      [
+        0.12239583333333333,
+        0
+      ],
+      [
+        0.125,
+        0
+      ],
+      [
+        0.12760416666666666,
+        0
+      ],
+      [
+        0.13020833333333334,
+        0
+      ],
+      [
+        0.1328125,
+        0
+      ],
+      [
+        0.13541666666666666,
+        0
+      ],
+      [
+        0.13802083333333334,
+        0
+      ],
+      [
+        0.140625,
+        0
+      ],
+      [
+        0.14322916666666666,
+        0
+      ],
+      [
+        0.14583333333333334,
+        0
+      ],
+      [
+        0.1484375,
+        0
+      ],
+      [
+        0.15104166666666666,
+        0
+      ],
+      [
+        0.15364583333333334,
+        0
+      ],
+      [
+        0.15625,
+        0
+      ],
+      [
+        0.15885416666666666,
+        0
+      ],
+      [
+        0.16145833333333334,
+        0
+      ],
+      [
+        0.1640625,
+        0
+      ],
+      [
+        0.16666666666666666,
+        0
+      ],
+      [
+        0.16927083333333334,
+        0
+      ],
+      [
+        0.171875,
+        0
+      ],
+      [
+        0.17447916666666666,
+        0
+      ],
+      [
+        0.17708333333333334,
+        0
+      ],
+      [
+        0.1796875,
+        0
+      ],
+      [
+        0.18229166666666666,
+        0
+      ],
+      [
+        0.18489583333333334,
+        0
+      ],
+      [
+        0.1875,
+        0
+      ],
+      [
+        0.19010416666666666,
+        0
+      ],
+      [
+        0.19270833333333334,
+        0
+      ],
+      [
+        0.1953125,
+        0
+      ],
+      [
+        0.19791666666666666,
+        0
+      ],
+      [
+        0.20052083333333334,
+        0
+      ],
+      [
+        0.203125,
+        0
+      ],
+      [
+        0.20572916666666666,
+        0
+      ],
+      [
+        0.20833333333333334,
+        0
+      ],
+      [
+        0.2109375,
+        0
+      ],
+      [
+        0.21354166666666666,
+        0
+      ],
+      [
+        0.21614583333333334,
+        0
+      ],
+      [
+        0.21875,
+        0
+      ],
+      [
+        0.22135416666666666,
+        0
+      ],
+      [
+        0.22395833333333334,
+        0
+      ],
+      [
+        0.2265625,
+        0
+      ],
+      [
+        0.22916666666666666,
+        0
+      ],
+      [
+        0.23177083333333334,
+        0
+      ],
+      [
+        0.234375,
+        0
+      ],
+      [
+        0.23697916666666666,
+        0
+      ],
+      [
+        0.23958333333333334,
+        0
+      ],
+      [
+        0.2421875,
+        0
+      ],
+      [
+        0.24479166666666666,
+        0
+      ],
+      [
+        0.24739583333333334,
+        0
+      ],
+      [
+        0.25,
+        0
+      ],
+      [
+        0.2526041666666667,
+        0
+      ],
+      [
+        0.2552083333333333,
+        0
+      ],
+      [
+        0.2578125,
+        0
+      ],
+      [
+        0.2604166666666667,
+        0
+      ],
+      [
+        0.2630208333333333,
+        0
+      ],
+      [
+        0.265625,
+        0
+      ],
+      [
+        0.2682291666666667,
+        0
+      ],
+      [
+        0.2708333333333333,
+        0
+      ],
+      [
+        0.2734375,
+        0
+      ],
+      [
+        0.2760416666666667,
+        0
+      ],
+      [
+        0.2786458333333333,
+        0
+      ],
+      [
+        0.28125,
+        0
+      ],
+      [
+        0.2838541666666667,
+        0
+      ],
+      [
+        0.2864583333333333,
+        0
+      ],
+      [
+        0.2890625,
+        0
+      ],
+      [
+        0.2916666666666667,
+        0
+      ],
+      [
+        0.2942708333333333,
+        0
+      ],
+      [
+        0.296875,
+        0
+      ],
+      [
+        0.2994791666666667,
+        0
+      ],
+      [
+        0.3020833333333333,
+        0
+      ],
+      [
+        0.3046875,
+        0
+      ],
+      [
+        0.3072916666666667,
+        0
+      ],
+      [
+        0.3098958333333333,
+        0
+      ],
+      [
+        0.3125,
+        0
+      ],
+      [
+        0.3151041666666667,
+        0
+      ],
+      [
+        0.3177083333333333,
+        0
+      ],
+      [
+        0.3203125,
+        0
+      ],
+      [
+        0.3229166666666667,
+        0
+      ],
+      [
+        0.3255208333333333,
+        0
+      ],
+      [
+        0.328125,
+        0
+      ],
+      [
+        0.3307291666666667,
+        0
+      ],
+      [
+        0.3333333333333333,
+        0
+      ],
+      [
+        0.3359375,
+        0
+      ],
+      [
+        0.3385416666666667,
+        0
+      ],
+      [
+        0.3411458333333333,
+        0
+      ],
+      [
+        0.34375,
+        0
+      ],
+      [
+        0.3463541666666667,
+        0
+      ],
+      [
+        0.3489583333333333,
+        0
+      ],
+      [
+        0.3515625,
+        0
+      ],
+      [
+        0.3541666666666667,
+        0
+      ],
+      [
+        0.3567708333333333,
+        0
+      ],
+      [
+        0.359375,
+        0
+      ],
+      [
+        0.3619791666666667,
+        0
+      ],
+      [
+        0.3645833333333333,
+        0
+      ],
+      [
+        0.3671875,
+        0
+      ],
+      [
+        0.3697916666666667,
+        0
+      ],
+      [
+        0.3723958333333333,
+        0
+      ],
+      [
+        0.375,
+        0
+      ],
+      [
+        0.3776041666666667,
+        0
+      ],
+      [
+        0.3802083333333333,
+        0
+      ],
+      [
+        0.3828125,
+        0
+      ],
+      [
+        0.3854166666666667,
+        0
+      ],
+      [
+        0.3880208333333333,
+        0
+      ],
+      [
+        0.390625,
+        0
+      ],
+      [
+        0.3932291666666667,
+        0
+      ],
+      [
+        0.3958333333333333,
+        0
+      ],
+      [
+        0.3984375,
+        0
+      ],
+      [
+        0.4010416666666667,
+        0
+      ],
+      [
+        0.4036458333333333,
+        0
+      ],
+      [
+        0.40625,
+        0
+      ],
+      [
+        0.4088541666666667,
+        0
+      ],
+      [
+        0.4114583333333333,
+        0
+      ],
+      [
+        0.4140625,
+        0
+      ]
+    ]
+  },
+  "paired": {
+    "effectiveVsDocument": {
+      "exact": [
+        0.020833333333333332,
+        0,
+        0.0625
+      ],
+      "coverage": [
+        -0.020833333333333332,
+        -0.0625,
+        0
+      ],
+      "wrongPerCase": [
+        -0.041666666666666664,
+        -0.10416666666666667,
+        0
+      ]
+    },
+    "gateVsGraph": {
+      "exact": [
+        -0.08333333333333333,
+        -0.16666666666666666,
+        -0.020833333333333332
+      ],
+      "coverage": [
+        -0.08333333333333333,
+        -0.16666666666666666,
+        -0.020833333333333332
+      ],
+      "wrongPerCase": [
+        0,
+        0,
+        0
+      ]
+    },
+    "matched": {
+      "exact": [
+        0,
+        -0.109375,
+        0.109375
+      ],
+      "coverage": [
+        0,
+        -0.109375,
+        0.109375
+      ],
+      "wrongPerCase": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "mention": {
+    "strict": {
+      "full": {
+        "exact": {
+          "correct": 173,
+          "total": 384,
+          "rate": 0.4505208333333333
+        },
+        "positive": {
+          "correct": 18,
+          "total": 200,
+          "rate": 0.09
+        },
+        "entities": {
+          "matched": 18,
+          "predicted": 47,
+          "reference": 240,
+          "precision": 0.3829787234042553,
+          "recall": 0.075,
+          "f1": 0.1254355400696864
+        },
+        "fields": {
+          "correct": 72,
+          "total": 760,
+          "rate": 0.09473684210526316
+        },
+        "alignment": {
+          "correct": 214,
+          "total": 214,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 29,
+          "total": 184,
+          "rate": 0.15760869565217392
+        },
+        "wrong": {
+          "correct": 29,
+          "total": 47,
+          "rate": 0.6170212765957447
+        },
+        "falseRejects": 182
+      },
+      "matched40": {
+        "exact": {
+          "correct": 178,
+          "total": 384,
+          "rate": 0.4635416666666667
+        },
+        "positive": {
+          "correct": 17,
+          "total": 200,
+          "rate": 0.085
+        },
+        "entities": {
+          "matched": 17,
+          "predicted": 40,
+          "reference": 240,
+          "precision": 0.425,
+          "recall": 0.07083333333333333,
+          "f1": 0.12142857142857143
+        },
+        "fields": {
+          "correct": 68,
+          "total": 760,
+          "rate": 0.08947368421052632
+        },
+        "alignment": {
+          "correct": 182,
+          "total": 182,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 23,
+          "total": 184,
+          "rate": 0.125
+        },
+        "wrong": {
+          "correct": 23,
+          "total": 40,
+          "rate": 0.575
+        },
+        "falseRejects": 183
+      }
+    },
+    "linear": {
+      "full": {
+        "exact": {
+          "correct": 175,
+          "total": 384,
+          "rate": 0.4557291666666667
+        },
+        "positive": {
+          "correct": 35,
+          "total": 200,
+          "rate": 0.175
+        },
+        "entities": {
+          "matched": 35,
+          "predicted": 79,
+          "reference": 240,
+          "precision": 0.4430379746835443,
+          "recall": 0.14583333333333334,
+          "f1": 0.219435736677116
+        },
+        "fields": {
+          "correct": 116,
+          "total": 760,
+          "rate": 0.15263157894736842
+        },
+        "alignment": {
+          "correct": 305,
+          "total": 305,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 44,
+          "total": 184,
+          "rate": 0.2391304347826087
+        },
+        "wrong": {
+          "correct": 44,
+          "total": 79,
+          "rate": 0.5569620253164557
+        },
+        "falseRejects": 165
+      },
+      "matched40": {
+        "exact": {
+          "correct": 178,
+          "total": 384,
+          "rate": 0.4635416666666667
+        },
+        "positive": {
+          "correct": 17,
+          "total": 200,
+          "rate": 0.085
+        },
+        "entities": {
+          "matched": 17,
+          "predicted": 40,
+          "reference": 240,
+          "precision": 0.425,
+          "recall": 0.07083333333333333,
+          "f1": 0.12142857142857143
+        },
+        "fields": {
+          "correct": 50,
+          "total": 760,
+          "rate": 0.06578947368421052
+        },
+        "alignment": {
+          "correct": 149,
+          "total": 149,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 23,
+          "total": 184,
+          "rate": 0.125
+        },
+        "wrong": {
+          "correct": 23,
+          "total": 40,
+          "rate": 0.575
+        },
+        "falseRejects": 183
+      }
+    },
+    "trigram": {
+      "full": {
+        "exact": {
+          "correct": 211,
+          "total": 384,
+          "rate": 0.5494791666666666
+        },
+        "positive": {
+          "correct": 78,
+          "total": 200,
+          "rate": 0.39
+        },
+        "entities": {
+          "matched": 117,
+          "predicted": 168,
+          "reference": 240,
+          "precision": 0.6964285714285714,
+          "recall": 0.4875,
+          "f1": 0.5735294117647058
+        },
+        "fields": {
+          "correct": 295,
+          "total": 760,
+          "rate": 0.3881578947368421
+        },
+        "alignment": {
+          "correct": 588,
+          "total": 588,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 51,
+          "total": 184,
+          "rate": 0.27717391304347827
+        },
+        "wrong": {
+          "correct": 59,
+          "total": 137,
+          "rate": 0.4306569343065693
+        },
+        "falseRejects": 114
+      },
+      "matched40": {
+        "exact": {
+          "correct": 183,
+          "total": 384,
+          "rate": 0.4765625
+        },
+        "positive": {
+          "correct": 18,
+          "total": 200,
+          "rate": 0.09
+        },
+        "entities": {
+          "matched": 27,
+          "predicted": 46,
+          "reference": 240,
+          "precision": 0.5869565217391305,
+          "recall": 0.1125,
+          "f1": 0.1888111888111888
+        },
+        "fields": {
+          "correct": 69,
+          "total": 760,
+          "rate": 0.09078947368421053
+        },
+        "alignment": {
+          "correct": 164,
+          "total": 164,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 19,
+          "total": 184,
+          "rate": 0.10326086956521739
+        },
+        "wrong": {
+          "correct": 22,
+          "total": 40,
+          "rate": 0.55
+        },
+        "falseRejects": 179
+      }
+    },
+    "clauses": {
+      "full": {
+        "exact": {
+          "correct": 226,
+          "total": 384,
+          "rate": 0.5885416666666666
+        },
+        "positive": {
+          "correct": 93,
+          "total": 200,
+          "rate": 0.465
+        },
+        "entities": {
+          "matched": 124,
+          "predicted": 175,
+          "reference": 240,
+          "precision": 0.7085714285714285,
+          "recall": 0.5166666666666667,
+          "f1": 0.5975903614457831
+        },
+        "fields": {
+          "correct": 331,
+          "total": 760,
+          "rate": 0.4355263157894737
+        },
+        "alignment": {
+          "correct": 623,
+          "total": 623,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 51,
+          "total": 184,
+          "rate": 0.27717391304347827
+        },
+        "wrong": {
+          "correct": 51,
+          "total": 144,
+          "rate": 0.3541666666666667
+        },
+        "falseRejects": 107
+      },
+      "matched40": {
+        "exact": {
+          "correct": 190,
+          "total": 384,
+          "rate": 0.4947916666666667
+        },
+        "positive": {
+          "correct": 23,
+          "total": 200,
+          "rate": 0.115
+        },
+        "entities": {
+          "matched": 29,
+          "predicted": 46,
+          "reference": 240,
+          "precision": 0.6304347826086957,
+          "recall": 0.12083333333333333,
+          "f1": 0.20279720279720279
+        },
+        "fields": {
+          "correct": 80,
+          "total": 760,
+          "rate": 0.10526315789473684
+        },
+        "alignment": {
+          "correct": 167,
+          "total": 167,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 17,
+          "total": 184,
+          "rate": 0.09239130434782608
+        },
+        "wrong": {
+          "correct": 17,
+          "total": 40,
+          "rate": 0.425
+        },
+        "falseRejects": 177
+      }
+    },
+    "neural": {
+      "full": {
+        "exact": {
+          "correct": 149,
+          "total": 384,
+          "rate": 0.3880208333333333
+        },
+        "positive": {
+          "correct": 65,
+          "total": 200,
+          "rate": 0.325
+        },
+        "entities": {
+          "matched": 162,
+          "predicted": 477,
+          "reference": 240,
+          "precision": 0.33962264150943394,
+          "recall": 0.675,
+          "f1": 0.45188284518828453
+        },
+        "fields": {
+          "correct": 374,
+          "total": 760,
+          "rate": 0.4921052631578947
+        },
+        "alignment": {
+          "correct": 1109,
+          "total": 1109,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 100,
+          "total": 184,
+          "rate": 0.5434782608695652
+        },
+        "wrong": {
+          "correct": 167,
+          "total": 232,
+          "rate": 0.7198275862068966
+        },
+        "falseRejects": 68
+      },
+      "matched40": {
+        "exact": {
+          "correct": 180,
+          "total": 384,
+          "rate": 0.46875
+        },
+        "positive": {
+          "correct": 11,
+          "total": 200,
+          "rate": 0.055
+        },
+        "entities": {
+          "matched": 31,
+          "predicted": 80,
+          "reference": 240,
+          "precision": 0.3875,
+          "recall": 0.12916666666666668,
+          "f1": 0.19375
+        },
+        "fields": {
+          "correct": 72,
+          "total": 760,
+          "rate": 0.09473684210526316
+        },
+        "alignment": {
+          "correct": 192,
+          "total": 192,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 15,
+          "total": 184,
+          "rate": 0.08152173913043478
+        },
+        "wrong": {
+          "correct": 29,
+          "total": 40,
+          "rate": 0.725
+        },
+        "falseRejects": 175
+      }
+    },
+    "constrained": {
+      "full": {
+        "exact": {
+          "correct": 344,
+          "total": 384,
+          "rate": 0.8958333333333334
+        },
+        "positive": {
+          "correct": 163,
+          "total": 200,
+          "rate": 0.815
+        },
+        "entities": {
+          "matched": 195,
+          "predicted": 198,
+          "reference": 240,
+          "precision": 0.9848484848484849,
+          "recall": 0.8125,
+          "f1": 0.8904109589041096
+        },
+        "fields": {
+          "correct": 633,
+          "total": 760,
+          "rate": 0.8328947368421052
+        },
+        "alignment": {
+          "correct": 840,
+          "total": 840,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 3,
+          "total": 184,
+          "rate": 0.016304347826086956
+        },
+        "wrong": {
+          "correct": 3,
+          "total": 166,
+          "rate": 0.018072289156626505
+        },
+        "falseRejects": 37
+      },
+      "matched40": {
+        "exact": {
+          "correct": 222,
+          "total": 384,
+          "rate": 0.578125
+        },
+        "positive": {
+          "correct": 39,
+          "total": 200,
+          "rate": 0.195
+        },
+        "entities": {
+          "matched": 45,
+          "predicted": 46,
+          "reference": 240,
+          "precision": 0.9782608695652174,
+          "recall": 0.1875,
+          "f1": 0.3146853146853147
+        },
+        "fields": {
+          "correct": 154,
+          "total": 760,
+          "rate": 0.2026315789473684
+        },
+        "alignment": {
+          "correct": 201,
+          "total": 201,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 1,
+          "total": 184,
+          "rate": 0.005434782608695652
+        },
+        "wrong": {
+          "correct": 1,
+          "total": 40,
+          "rate": 0.025
+        },
+        "falseRejects": 161
+      }
+    },
+    "namesOnly": {
+      "full": {
+        "exact": {
+          "correct": 244,
+          "total": 384,
+          "rate": 0.6354166666666666
+        },
+        "positive": {
+          "correct": 62,
+          "total": 200,
+          "rate": 0.31
+        },
+        "entities": {
+          "matched": 84,
+          "predicted": 86,
+          "reference": 240,
+          "precision": 0.9767441860465116,
+          "recall": 0.35,
+          "f1": 0.5153374233128835
+        },
+        "fields": {
+          "correct": 244,
+          "total": 760,
+          "rate": 0.32105263157894737
+        },
+        "alignment": {
+          "correct": 335,
+          "total": 335,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 2,
+          "total": 184,
+          "rate": 0.010869565217391304
+        },
+        "wrong": {
+          "correct": 2,
+          "total": 64,
+          "rate": 0.03125
+        },
+        "falseRejects": 138
+      },
+      "matched40": {
+        "exact": {
+          "correct": 220,
+          "total": 384,
+          "rate": 0.5729166666666666
+        },
+        "positive": {
+          "correct": 38,
+          "total": 200,
+          "rate": 0.19
+        },
+        "entities": {
+          "matched": 52,
+          "predicted": 54,
+          "reference": 240,
+          "precision": 0.9629629629629629,
+          "recall": 0.21666666666666667,
+          "f1": 0.35374149659863946
+        },
+        "fields": {
+          "correct": 155,
+          "total": 760,
+          "rate": 0.20394736842105263
+        },
+        "alignment": {
+          "correct": 214,
+          "total": 214,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 2,
+          "total": 184,
+          "rate": 0.010869565217391304
+        },
+        "wrong": {
+          "correct": 2,
+          "total": 40,
+          "rate": 0.05
+        },
+        "falseRejects": 162
+      }
+    },
+    "hybrid": {
+      "full": {
+        "exact": {
+          "correct": 240,
+          "total": 384,
+          "rate": 0.625
+        },
+        "positive": {
+          "correct": 58,
+          "total": 200,
+          "rate": 0.29
+        },
+        "entities": {
+          "matched": 80,
+          "predicted": 82,
+          "reference": 240,
+          "precision": 0.975609756097561,
+          "recall": 0.3333333333333333,
+          "f1": 0.4968944099378882
+        },
+        "fields": {
+          "correct": 231,
+          "total": 760,
+          "rate": 0.30394736842105263
+        },
+        "alignment": {
+          "correct": 318,
+          "total": 318,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 2,
+          "total": 184,
+          "rate": 0.010869565217391304
+        },
+        "wrong": {
+          "correct": 2,
+          "total": 60,
+          "rate": 0.03333333333333333
+        },
+        "falseRejects": 142
+      },
+      "matched40": {
+        "exact": {
+          "correct": 220,
+          "total": 384,
+          "rate": 0.5729166666666666
+        },
+        "positive": {
+          "correct": 38,
+          "total": 200,
+          "rate": 0.19
+        },
+        "entities": {
+          "matched": 52,
+          "predicted": 54,
+          "reference": 240,
+          "precision": 0.9629629629629629,
+          "recall": 0.21666666666666667,
+          "f1": 0.35374149659863946
+        },
+        "fields": {
+          "correct": 155,
+          "total": 760,
+          "rate": 0.20394736842105263
+        },
+        "alignment": {
+          "correct": 214,
+          "total": 214,
+          "rate": 1
+        },
+        "falseAccepts": {
+          "correct": 2,
+          "total": 184,
+          "rate": 0.010869565217391304
+        },
+        "wrong": {
+          "correct": 2,
+          "total": 40,
+          "rate": 0.05
+        },
+        "falseRejects": 162
+      }
+    }
+  },
+  "identity": [
+    {
+      "name": "Norevo",
+      "strength": "5 mg",
+      "form": "tablet",
+      "target": "F01",
+      "top": "F01",
+      "suggestion": null
+    },
+    {
+      "name": "Eziron",
+      "strength": "10 mg",
+      "form": "tablet",
+      "target": "F02",
+      "top": "F02",
+      "suggestion": "F02"
+    },
+    {
+      "name": "Norevo XR",
+      "strength": "5 mg",
+      "form": "extended release",
+      "target": "F03",
+      "top": "F03",
+      "suggestion": "F03"
+    },
+    {
+      "name": "Noreva",
+      "strength": "",
+      "form": "",
+      "target": "F04",
+      "top": "F04",
+      "suggestion": null
+    },
+    {
+      "name": "Minvyl + Lorpen",
+      "strength": "",
+      "form": "",
+      "target": "F05",
+      "top": "F05",
+      "suggestion": null
+    },
+    {
+      "name": "Zelve Duo",
+      "strength": "",
+      "form": "",
+      "target": "F05",
+      "top": "F05",
+      "suggestion": "F05"
+    },
+    {
+      "name": "Calrex",
+      "strength": "",
+      "form": "",
+      "target": "F07",
+      "top": "F07",
+      "suggestion": null
+    },
+    {
+      "name": "Jirvan",
+      "strength": "",
+      "form": "",
+      "target": "F09",
+      "top": "F09",
+      "suggestion": null
+    },
+    {
+      "name": "Jyrvan",
+      "strength": "",
+      "form": "",
+      "target": "F10",
+      "top": "F10",
+      "suggestion": null
+    },
+    {
+      "name": "Trinor",
+      "strength": "",
+      "form": "",
+      "target": "F06",
+      "top": "F06",
+      "suggestion": "F06"
+    },
+    {
+      "name": "Kelv1ne",
+      "strength": "",
+      "form": "",
+      "target": "F06",
+      "top": "F06",
+      "suggestion": null
+    },
+    {
+      "name": "Cairex",
+      "strength": "",
+      "form": "",
+      "target": "F07",
+      "top": "F07",
+      "suggestion": null
+    },
+    {
+      "name": "Nor evo",
+      "strength": "10 mg",
+      "form": "tablet",
+      "target": "F02",
+      "top": "F02",
+      "suggestion": null
+    },
+    {
+      "name": "Lorpen + Minvyl",
+      "strength": "",
+      "form": "",
+      "target": "F05",
+      "top": "F05",
+      "suggestion": null
+    },
+    {
+      "name": "Norevo",
+      "strength": "",
+      "form": "",
+      "target": null,
+      "top": "F01",
+      "suggestion": null
+    },
+    {
+      "name": "Eziron",
+      "strength": "5 mg",
+      "form": "",
+      "target": null,
+      "top": "F01",
+      "suggestion": null
+    },
+    {
+      "name": "Jirvyn",
+      "strength": "",
+      "form": "",
+      "target": null,
+      "top": "F09",
+      "suggestion": null
+    },
+    {
+      "name": "Unknown",
+      "strength": "",
+      "form": "",
+      "target": null,
+      "top": null,
+      "suggestion": null
+    },
+    {
+      "name": "Norevo",
+      "strength": "3 mg",
+      "form": "tablet",
+      "target": null,
+      "top": "F01",
+      "suggestion": null
+    },
+    {
+      "name": "Calrex",
+      "strength": "",
+      "form": "capsule",
+      "target": null,
+      "top": "F07",
+      "suggestion": null
+    },
+    {
+      "name": "Trinor",
+      "strength": "",
+      "form": "",
+      "route": "PO",
+      "target": "F06",
+      "top": "F06",
+      "suggestion": "F06"
+    },
+    {
+      "name": "Kelvine",
+      "strength": "",
+      "form": "",
+      "route": "IV",
+      "target": null,
+      "top": "F06",
+      "suggestion": null
+    },
+    {
+      "name": "Calrex",
+      "strength": "",
+      "form": "",
+      "route": "oral",
+      "target": null,
+      "top": "F08",
+      "suggestion": null
+    },
+    {
+      "name": "Eziron",
+      "strength": "",
+      "form": "",
+      "route": "oral",
+      "dose": "5 mg",
+      "target": null,
+      "top": "F01",
+      "suggestion": null
+    },
+    {
+      "name": "EZ",
+      "strength": "",
+      "form": "",
+      "target": null,
+      "top": null,
+      "suggestion": null
+    },
+    {
+      "name": "Jyrvan",
+      "strength": "",
+      "form": "",
+      "route": "IV",
+      "target": null,
+      "top": "F10",
+      "suggestion": null
+    },
+    {
+      "name": "Zelve Duo",
+      "strength": "2 mg",
+      "form": "tablet",
+      "route": "oral",
+      "target": "F05",
+      "top": "F05",
+      "suggestion": "F05"
+    },
+    {
+      "name": "Kelv1ne",
+      "strength": "",
+      "form": "",
+      "route": "oral",
+      "target": "F06",
+      "top": "F06",
+      "suggestion": null
+    }
+  ]
+}
