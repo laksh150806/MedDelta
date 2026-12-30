@@ -1,0 +1,10 @@
+{
+  "id": "meddelta-challenge-v2",
+  "schema": "meddelta-spans-v1",
+  "authorship": "Developer-authored, AI-assisted fictional patterns. No independent labels.",
+  "files": {
+    "templates.txt": "0ccf6ab28385f873d407165aed7983272851fc3a919044a16b99e98f76b35028",
+    "development.jsonl": "fe9296ea315ad19729b950aad1ea796e2763c6fadc9324359fd7d9ee1db7d4da",
+    "challenge.jsonl": "879b8fe36534f79dc81bad04a21459a523aa2e04001d780c3ab5a7eb7dc1e057"
+  }
+}

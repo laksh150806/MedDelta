@@ -1,0 +1,7 @@
+# Developer challenge v2, pre-training plan
+
+Freeze the 512 new fictional records in this directory before fitting the Phase 3 model. Use v1 development and v2 development only for training. Reserve all 48 challenge families for reporting. Names, semantic motifs and substitution values can recur. This set targets known failures and the developer has seen it. It is not an independent evaluation. An ingredient list or taper tail is one literal field. Withhold means output an empty list.
+
+Test whether requiring evidence and a compatible neural name proposal reduces unsupported covered decisions while retaining useful coverage versus the frozen clause pipeline and a standalone token transformer. Report both numerator and denominator, raw positive matches, abstentions, incorrect covered, unsupported over all and covered, and family-paired changes with descriptive 95% bootstrap intervals. Compare expanded deterministic rules with and without model verification. Keep historical linear and strict comparators unchanged. No threshold optimization on challenge results. No clinical endpoints.
+
+If available, separately evaluate constrained generation on the first member of each challenge family (48 examples). A local CPU model is a feasibility check. Test span indices, action and abstention with deterministic decoding, no generated prose. Use the same subset for comparison. Do not promote any experimental event into the timeline. Identity and OCR are separate controlled tests. Reviewer effort requires consenting reviewers.
