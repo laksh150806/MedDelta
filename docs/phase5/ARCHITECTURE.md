@@ -1,0 +1,7 @@
+# Decision 5B · opt-in local service
+
+Retain the existing dependency-free browser workspace and its loopback static server. IndexedDB alone would complicate isolation, migrations, independent client use and centralized audit. A hosted service would introduce remote data custody and an unnecessary account. A Python API would duplicate the JavaScript extractors or require a second runtime at inference. Use Node 22.24 with node:sqlite, a local HTTP adapter and the same ES modules used by the browser. SQLite is experimental in this Node version. No third-party server package or ORM.
+
+Use a single-machine research store, a private installation key and opaque role capabilities. Keep an encrypted, revisioned workspace aggregate containing documents, derived nodes, citations, reviews and completed experiments. This favors small bounded histories, atomic commits and a simple portable source schema over indexed free-text queries. SQLite tables isolate grants, state and audit. There is one local operator per installation. Reader links are scoped by opaque bearer tokens. They are suitable for simulations. A person controlling the host OS can access its keys. Real human use would require institutional access controls and independent custody.
+
+Source-only imports recompute all interpretations. Installation backups should preserve locked judgments, without accepting foreign sessions, claims or caller-selected file paths. Keep browser-only operation available without initializing a database.
