@@ -1,5 +1,11 @@
 # MedDelta project status
 
+## Phase 4 · v0.8.0 review candidate
+
+Main and v0.7.0 point to 0cbeab7 following explicit owner approval and a fresh acceptance run. Development continues separately on `phase-4-temporal-evidence`. The new [graph](docs/phase4/ENGINE.md) matched 343/384 developer cases, including 159/200 positive pairs. Matched coverage yielded no observed neural gain. The new 512 fictional pairs, traceable layout controls, protected review and blinded protocol are documented in [acceptance](docs/phase4/ACCEPTANCE.md) and the [paper](docs/phase4/PAPER.md).
+
+No clinical validation, human outcomes, release license or academic appointment is established. Six prior enquiries were checked privately. Terms and conditions for ownership and distribution remain under [review](docs/phase4/RIGHTS.md). The following entries are historical milestone snapshots.
+
 ## Phase 3 · v0.7.0 development candidate
 
 Owner-approved fast-forwards preserved v0.5.0, v0.5.1 and v0.6.0 on main. [Technical review and rights register](docs/phase3/CLEARANCE.md). The Phase 2 gate passed 97 tests and five browser suites. Phase 3 passes 112 tests and six Chromium suites, including a real local transformer, isolated decisions and protected export. No changes to historical datasets or reports. No Phase 3 merge or Phase 4 authorization.

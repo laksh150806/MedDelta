@@ -4,11 +4,15 @@ A working medication-record comparison prototype. Open dated source records, ins
 
 ![MedDelta medication review workspace with fictional sample records](docs/preview.png)
 
-**v0.7.0 development candidate** on `phase-3-local-ai`. Main remains at v0.6.0. Use fictional or appropriately authorized de-identified records only. Clinical effectiveness and independent performance are unknown.
+**v0.8.0 engineering candidate** on `phase-4-temporal-evidence`. Main is at v0.7.0. Use fictional records only. Clinical effectiveness and independent performance are unknown.
 
 [Study and data card](docs/phase3/STUDY.md) · [Model cards and CPU measurements](docs/phase3/MODELS.md) · [Validation and ethics](docs/phase3/VALIDATION.md) · [Literature](docs/phase3/ACADEMIC.md) · [Rights status](docs/phase3/CLEARANCE.md)
 
-**Try the local experiment.** Save a fictional record such as “Do not stop Zelve; hold Norevo.” Open **Source records → Review extraction → Hybrid evidence check**. Run the local transformer and inspect literal offsets. A saved decision stays outside the comparison. On the developer challenge the expanded rules recovered 163/200 positive lines and full agreement recovered 58/200. The hybrid remains experimental.
+**Explore evidence timeline** opens a local view of the current records. Expand a source to inspect highlighted text, dates and offsets. Filter relationships by conflict or uncertainty. Check both transcriptions before recording a documentary link. Try incomplete dates in the separate fictional exercise. The protected export can include this review. Legacy JSON omits the longitudinal decisions.
+
+[Engineering acceptance](docs/phase4/ACCEPTANCE.md) · [Preliminary paper](docs/phase4/PAPER.md) · [Temporal engine](docs/phase4/ENGINE.md) · [Review protocol](docs/phase4/PROTOCOL.md) · [Privacy](docs/phase4/PRIVACY.md) · [Rights](docs/phase4/RIGHTS.md)
+
+**Phase 3 local experiment.** Save a fictional record such as “Do not stop Zelve; hold Norevo.” Open **Source records → Review extraction → Hybrid evidence check**. Run the local transformer and inspect literal offsets. A saved decision stays outside the comparison. On the developer challenge the expanded rules recovered 163/200 positive lines and full agreement recovered 58/200. The hybrid remains experimental.
 
 Use **Password-protected copy** to encrypt a review or save a decrypted JSON copy locally. **Export review** and lab exports are plaintext. The optional OCR enhancement can erase faint text. Compare every selected line against its original.
 
@@ -21,12 +25,12 @@ Use **Password-protected copy** to encrypt a review or save a decrypted JSON cop
 Install Node.js 22 or later, then run:
 
 ```sh
-git clone --branch phase-3-local-ai https://github.com/laksh150806/MedDelta.git
+git clone --branch phase-4-temporal-evidence https://github.com/laksh150806/MedDelta.git
 cd MedDelta
 npm start
 ```
 
-Open http://localhost:3000. No package installation, API key, database, or paid service is needed. The hosted copy uses private Sites access. The local server binds to 127.0.0.1 and uses local assets and system fonts.
+Open http://localhost:3000. No package installation, API key, database, or paid service is needed. The local server binds to 127.0.0.1 and uses local assets and system fonts.
 
 ## Test
 
@@ -34,7 +38,7 @@ Open http://localhost:3000. No package installation, API key, database, or paid 
 npm run verify
 ```
 
-Verification uses Node 22 and Python 3.12. With Python Playwright, system Chromium and port 3000 free, run `npm run browser:check` for all six browser suites. Stop any previous server first. The runner starts and stops its own server. Standard verification needs no PyTorch or external weights.
+Verification uses Node 22 and Python 3.12. With Python Playwright, system Chromium and port 3000 free, run `npm run browser:check` for all seven browser suites. Stop any previous server first. The runner starts and stops its own server. Standard verification needs no PyTorch or external weights.
 
 ## Evidence review
 
@@ -100,7 +104,7 @@ Use only fictional or appropriately de-identified records. Exported files contai
 
 ## Next research milestone
 
-After owner review, use the [span review kit](docs/phase2/REVIEW_KIT.md) and [temporal review protocol](docs/PHARMACIST_REVIEW.md) to collect independent judgments and plan a fresh, separately authored holdout. A constrained CPU generation experiment is available for frozen fictional inputs only. Handwriting, multilingual extraction, and broader medication matching remain future work.
+After institutional determination, permission and participant consent, use the [span review kit](docs/phase2/REVIEW_KIT.md) and [temporal review protocol](docs/PHARMACIST_REVIEW.md) to collect independent judgments and plan a fresh, separately authored holdout. A constrained CPU generation experiment is available for frozen fictional inputs only. Handwriting, multilingual extraction, and broader medication matching remain future work.
 
 See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for scope, evaluation design, prior work, and the semester plan.
 

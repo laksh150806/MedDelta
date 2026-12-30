@@ -1,5 +1,9 @@
 # MedDelta architecture and repository audit
 
+## v0.8 longitudinal evidence
+
+The [graph contract and layout workflow](docs/phase4/ENGINE.md) live in `dist/longitudinal/`. The review explorer exposes interval uncertainty, conflicts and pending documentary judgments. The legacy engine remains isolated. The server checks loopback host headers and the local transformer has a bounded stream reader. See [data boundaries](docs/phase4/PRIVACY.md).
+
 ## v0.7 hybrid architecture
 
 1. Local document sessions retain original line text, corrections and available page references. Optional quarter turns and grayscale contrast use a downsampled horizontal ink projection to estimate ±6° skew at half-degree steps. Inverse-transform the four corners of the OCR box to a bounding region in the original rendered OCR raster. `originalRegion` is approximate and can be null. `scanTransform` records dimensions and applied angle. Native PDF coordinates and original image pixels can differ. Mixed pages still need manual inspection.

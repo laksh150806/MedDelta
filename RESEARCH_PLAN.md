@@ -1,5 +1,11 @@
 # Research plan and reproducibility
 
+## Phase 4 · longitudinal evidence
+
+[Prior design](research/phase4/PLAN.md) · [Frozen manifest](research/phase4/manifest.json) · [Paper and uncertainty intervals](docs/phase4/PAPER.md) · [Protocol](docs/phase4/PROTOCOL.md) · [Blinded worksheet](docs/phase4/HANDBOOK.md)
+
+The unit is a pair of fictional sources. Preserve the exploratory findings, error IDs, matched-coverage policy and all historical data. Independent evidence requires separately governed sources and approvals. No reviewer assignments have commenced.
+
 ## Phase 3 study and future validation
 
 The [pre-training plan](research/phase3/challenge/PLAN.md), [dataset card and experiment registry](docs/phase3/STUDY.md), [model records](docs/phase3/MODELS.md) and [literature and paper outline](docs/phase3/ACADEMIC.md) document the hypothesis, paired results and limitations. Keep the v2 challenge closed to tuning. Agreement reduced unsupported counts but lost coverage. Improved rules had lower conditional error than agreement. No evidence supports a claim of clinical benefit or novelty.

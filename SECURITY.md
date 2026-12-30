@@ -1,5 +1,9 @@
 # Privacy, security and clinical safety
 
+## v0.8 security guidance
+
+Use only fictional documents. See the [threat model, data handling and private reporting procedure](docs/phase4/PRIVACY.md) and [dependency and advisory review](docs/phase4/RIGHTS.md). New graph decisions are excluded from legacy plaintext downloads. Use password protection for the active longitudinal review. A decrypted copy remains sensitive. Historical PyTorch and Pillow environments have reported advisories. Isolate them and do not load unknown checkpoints or use them for document ingestion.
+
 ## v0.7 controls and residual risk
 
 **Password-protected copy** encrypts full medication JSON locally with Web Crypto. MDX1 stores a four-byte version, random 16-byte salt, random 12-byte nonce and AES-256-GCM ciphertext including a 128-bit tag. The version is authenticated. PBKDF2-SHA256 uses 600,000 iterations. Use a unique high-entropy passphrase and keep it separately. Files are capped at 32 MiB. Decryption saves plaintext locally without importing the report. Default full review, validation lab and reviewer forms remain plaintext. Keep sensitive downloads off shared and synced folders. Password protection cannot secure an active tab, malicious extensions, weak passphrases or a compromised device. No secure erasure guarantee.

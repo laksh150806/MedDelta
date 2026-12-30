@@ -8,3 +8,9 @@ docs/phase3/CLEARANCE.md for outstanding conditions. AI assistance was used.
 Third-party components retain their own copyright notices, terms and disclaimers.
 See THIRD_PARTY_NOTICES.md, dist/vendor and sbom.cdx.json. This notice must
 not be interpreted as a license for model weights, data, fonts or dependencies.
+
+Phase 4 ownership declaration
+Laksh Nagori identifies himself as the sole human contributor to his knowledge
+and confirms his historical pseudonymous commits. AI assistance was used.
+No copyright transfer or Apache grant is asserted by this notice.
+See docs/phase4/RIGHTS.md for conditions and third-party copyright notices.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 · Phase 4 engineering candidate
+
+- Accepted the verified Phase 3 tip on main and tagged v0.7.0.
+- Froze 512 AI-assisted fictional pairs. Added interval ordering, documentary links, condition and conflict propagation, protected decisions and a responsive evidence explorer.
+- Added explicit layout selection, confidence and region traces, faint-text guard and a controlled seven-condition OCR experiment.
+- Compared neural and deterministic ranking, retained negative results and added paired review tools, ethical safeguards and academic documentation.
+- Hardened local serving and model reads. Updated CycloneDX inventory, third-party evidence and supply-chain limitations. No release clearance.
+
 ## 0.7.0 · Phase 3 development candidate
 
 - Fast-forwarded approved Phase 1 and 2 revisions in order and preserved milestone tags.

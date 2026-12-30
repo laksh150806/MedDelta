@@ -1,5 +1,9 @@
 # Third-party notices and boundaries
 
+## Phase 4 attribution update
+
+The [current rights register](docs/phase4/RIGHTS.md) records Liberation 1.07.4, exact QuickJS engine provenance, the wrapper revision and English language data checks. Preserve [QuickJS](docs/phase4/notices/QuickJS.txt), [Mozilla wrapper](docs/phase4/notices/MozillaQuickJS.txt) and [Naptha](docs/phase4/notices/Naptha.txt) terms with all original licenses. The previous register below is retained for historical context. Redistribution review remains open.
+
 Retain all bundled licenses, copyright, attribution and warranty text intact. [Dependency register](docs/OWNERSHIP_AND_LICENSES.md) and [browser inventory](sbom.cdx.json) accompany this file. This summary is not a substitute for those terms.
 
 | Location | Attribution and retained terms |
