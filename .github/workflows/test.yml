@@ -19,7 +19,7 @@ jobs:
           node-version: '22'
       - name: Check browser, server and research JavaScript syntax
         run: |
-          for file in server.js dist/*.js dist/validation/*.js scripts/*.mjs research/*.mjs; do
+          for file in server.js dist/*.js dist/nlp/*.js dist/validation/*.js scripts/*.mjs research/*.mjs research/nlp/*.mjs; do
             node --check "$file"
           done
       - name: Check historical and vendor integrity, behavior and current reports

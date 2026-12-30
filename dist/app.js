@@ -1,5 +1,7 @@
-import {compareRecords,parseRecord,regimen,DEMOS,VERSION,validDate} from './engine.js';
-import {extractionDraft} from './extraction.js';
+import {regimen,DEMOS,validDate} from './engine.js';
+import {compareRecords,parseRecord,VERSION,extractionDraft,countsOnly} from './nlp/workspace.js';
+import {showSpans} from './nlp/review-panel.js';
+let readSpans;
 import {ACTIONS,UNITS,ROUTES,SCHEDULES,validFields} from './review.js';
 import {openDocument} from './documents.js';
 import {selectedPdfText} from './pdf-layout.js';
@@ -146,6 +148,7 @@ $('#record-text').addEventListener('input',renderSourceImportInfo);
 for(const [id,name,type] of [['sample-pdf','fictional-followup.pdf','application/pdf'],['sample-scan','fictional-printed-scan.png','image/png']])$('#'+id).addEventListener('click',async()=>{const button=$('#'+id);button.disabled=true;try{const response=await fetch('./samples/'+name);if(!response.ok)throw new Error('The sample could not be loaded.');const file=new File([await response.blob()],name,{type});if($('#editor-dialog').open)await startPdfImport(file);}catch(error){$('#form-error').textContent=error.message;}finally{button.disabled=false;}});
 function openExtraction(id){
  const doc=docs.find(d=>d.id===id);if(!doc)return;
+ readSpans=showSpans($('#span-review'),doc);
  extractionDocId=id;extractionRows=extractionDraft(doc);$('#extraction-error').textContent='';$('#extraction-reviewer').value=doc.extractionReview?.reviewer||'';
  const select=(name,values,current)=>`<select data-field="${name}">${name==='action'?'<option value="">Select after checking the source</option>':''}${values.map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${v==='listed'?'Listed (no explicit action)':v==='unspecified'?'Not stated':esc(v)}</option>`).join('')}</select>`;
  $('#extraction-lines').innerHTML=extractionRows.map((row,index)=>{
@@ -172,15 +175,15 @@ $('#extraction-form').addEventListener('submit',e=>{
  });
  if(error){$('#extraction-error').textContent=error;return;}
  const save=()=>{
-  const review={documentText:doc.text,documentDate:doc.date,documentTitle:doc.title,reviewer,at:new Date().toISOString(),lines};
+  const review={documentText:doc.text,documentDate:doc.date,documentTitle:doc.title,reviewer,at:new Date().toISOString(),lines,spanReview:readSpans()};
   docs=docs.map(d=>d.id===doc.id?{...d,extractionReview:review,extractionHistory:[...(d.extractionHistory||[]),...(d.extractionReview?[d.extractionReview]:[])]}:d);
   resetReview();recalculate();$('#extraction-dialog').close();toast(`${lines.filter(r=>r.confirmed).length} instructions confirmed. Comparison updated.`);
  };
  if(Object.keys(notes).length)confirmAction('Recalculate with reviewed fields?','Existing medication review notes will be cleared because the extracted evidence may change. Export first if you want to keep them.',save);else save();
 });
-function exportReport(){
- const report={application:'MedDelta',version:VERSION,exportedAt:new Date().toISOString(),caseType:edited?'user-edited':'fictional-demo',limitations:'Experimental local action classifier plus field rules; expanded suggestions and OCR-derived records require human confirmation. OCR is for upright printed English; recognition can omit or misread text, and completeness is unverified. Rule-based comparison. No clinical validation, brand mapping, effective-date inference, or treatment recommendations. All unsupported text requires manual review. Reviewer notes do not certify safety.',records:docs,comparison:result,reviewNotes:notes};
- const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`meddelta-review-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Review exported with source records and notes.');
+function exportReport(aggregate=false){
+ const report=aggregate?countsOnly(result):{application:'MedDelta',version:VERSION,exportedAt:new Date().toISOString(),caseType:edited?'user-edited':'fictional-demo',limitations:'Experimental local action classifier plus field rules; expanded suggestions and OCR-derived records require human confirmation. OCR is for upright printed English; recognition can omit or misread text, and completeness is unverified. Rule-based comparison. No clinical validation, brand mapping, effective-date inference, or treatment recommendations. All unsupported text requires manual review. Reviewer notes do not certify safety.',records:docs,comparison:result,reviewNotes:notes};
+ const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=aggregate?'meddelta-counts.json':`meddelta-review-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast(aggregate?'Only summary counts exported.':'Review exported with source records and notes.');
 }
 document.addEventListener('click',e=>{
  const target=e.target.closest('button');if(!target)return;
@@ -196,7 +199,8 @@ document.addEventListener('click',e=>{
  if(target.id==='delete-note'){delete notes[activeKey];render();detail(activeKey);toast('Review note removed.');}
 });
 $('#add-record').addEventListener('click',()=>editor());
-$('#export-button').addEventListener('click',exportReport);
+$('#export-button').addEventListener('click',()=>exportReport());
+$('#counts-button').addEventListener('click',()=>exportReport(true));
 $('#how-button').addEventListener('click',()=>$('#help-dialog').showModal());$('#help-button').addEventListener('click',()=>$('#help-dialog').showModal());
 $('#confirm-yes').addEventListener('click',()=>{const action=pendingAction;pendingAction=null;$('#confirm-dialog').close();action?.();});
 $('#demo-select').addEventListener('change',e=>{const selected=e.target.value;e.target.value=demoKey;confirmAction('Load a different sample?','This replaces the current records and notes. Export your review first if you want to keep it.',()=>{demoKey=selected;docs=structuredClone(DEMOS[selected].records);releaseUnusedPdfs();notes={};edited=false;filter='all';$('#demo-select').value=selected;recalculate();setView('overview');toast('Sample case loaded.');});});

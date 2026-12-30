@@ -1,0 +1,50 @@
+{
+  "node": "v22.24.0",
+  "arch": "x64",
+  "platform": "linux",
+  "protocol": "20 warm-up passes then 100 measured passes of 120 evaluation lines per fresh process. Wall microseconds per instruction. Process RSS includes runtime, dataset, all method definitions and cue fit.",
+  "observations": [
+    {
+      "method": "strict",
+      "n": 12000,
+      "medianUs": 1.803,
+      "p95Us": 2.204,
+      "peakRssKiB": 60700
+    },
+    {
+      "method": "linear",
+      "n": 12000,
+      "medianUs": 2.153,
+      "p95Us": 4.917,
+      "peakRssKiB": 60908
+    },
+    {
+      "method": "clauses",
+      "n": 12000,
+      "medianUs": 4.016,
+      "p95Us": 7.431,
+      "peakRssKiB": 65076
+    },
+    {
+      "method": "trigram",
+      "n": 12000,
+      "medianUs": 6.23,
+      "p95Us": 12.429,
+      "peakRssKiB": 65256
+    },
+    {
+      "method": "noScope",
+      "n": 12000,
+      "medianUs": 4.106,
+      "p95Us": 7.752,
+      "peakRssKiB": 64772
+    },
+    {
+      "method": "noSplit",
+      "n": 12000,
+      "medianUs": 4.386,
+      "p95Us": 9.464,
+      "peakRssKiB": 65068
+    }
+  ]
+}

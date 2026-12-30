@@ -1,6 +1,6 @@
 {
   "name": "meddelta",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,10 @@
     "benchmark": "node scripts/benchmark.mjs",
     "benchmark:check": "node scripts/benchmark.mjs --check",
     "integrity:check": "node scripts/integrity.mjs",
-    "verify": "npm run integrity:check && npm test && npm run evaluate:check && npm run benchmark:check"
+    "verify": "npm run integrity:check && npm test && npm run evaluate:check && npm run benchmark:check && npm run nlp:check",
+    "nlp": "node scripts/nlp.mjs",
+    "nlp:check": "node research/nlp/build.mjs && node scripts/nlp.mjs --check",
+    "nlp:profile": "node research/nlp/profile.mjs",
+    "nlp:stress": "node research/nlp/probe.mjs"
   }
 }

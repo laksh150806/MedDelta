@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url));
 const historical = JSON.parse(read('research/v0.5.json'));
-function check(files, prefix = '') {
+function check(files, prefix = '', description = 'historical v0.5') {
   for (const [file, hash] of Object.entries(files)) {
     assert.equal(createHash('sha256').update(read(prefix + file)).digest('hex'), hash, prefix + file);
   }
-  console.log(Object.keys(files).length, prefix || 'historical v0.5', 'files verified');
+  console.log(Object.keys(files).length, prefix || description, 'files verified');
 }
 check(historical.sha256);
+check(JSON.parse(read('research/frozen.json')), '', 'Phase 1 reports and Phase 2 research inputs');
 for (const vendor of ['pdfjs', 'tesseract']) {
   const dir = 'dist/vendor/' + vendor + '/';
   const manifest = JSON.parse(read(dir + 'VENDOR.json'));
