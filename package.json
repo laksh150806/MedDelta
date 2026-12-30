@@ -21,6 +21,6 @@
     "phase3:check": "node scripts/sbom.mjs --check && python3 research/phase3/challenge/build.py && node research/phase3/study.mjs --check",
     "phase4:check": "python3 research/phase4/build.py && node research/phase4/evaluate.mjs",
     "platform": "node platform/main.mjs",
-    "phase5:check": "python3 research/phase5/build.py && node research/phase5/evaluate.mjs"
+    "phase5:check": "python3 research/phase5/build.py && node research/phase5/evaluate.mjs && node research/phase5/diagnostics.mjs"
   }
 }

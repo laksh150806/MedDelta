@@ -1,10 +1,10 @@
 # MedDelta
 
-A working medication-record comparison prototype. Open dated source records, inspect evidence-backed differences, add reviewer notes, and export a JSON report. All record processing happens in the browser; records and notes are held in memory and reset on reload.
+A working medication-record comparison prototype. Open dated source records, inspect evidence-backed differences, add reviewer notes, and export a JSON report. The default workspace processes records in browser memory. A separate optional research lab saves fictional work to an encrypted local SQLite store.
 
 ![MedDelta medication review workspace with fictional sample records](docs/preview.png)
 
-**v0.8.0 engineering candidate** on `phase-4-temporal-evidence`. Main is at v0.7.0. Use fictional records only. Clinical effectiveness and independent performance are unknown.
+**v0.9.0 engineering candidate** on `phase-5-local-platform`. Main is at v0.8.0. Use fictional records only. Clinical effectiveness and independent performance are unknown.
 
 [Study and data card](docs/phase3/STUDY.md) · [Model cards and CPU measurements](docs/phase3/MODELS.md) · [Validation and ethics](docs/phase3/VALIDATION.md) · [Literature](docs/phase3/ACADEMIC.md) · [Rights status](docs/phase3/CLEARANCE.md)
 
@@ -14,15 +14,23 @@ A working medication-record comparison prototype. Open dated source records, ins
 
 **Phase 3 local experiment.** Save a fictional record such as “Do not stop Zelve; hold Norevo.” Open **Source records → Review extraction → Hybrid evidence check**. Run the local transformer and inspect literal offsets. A saved decision stays outside the comparison. On the developer challenge the expanded rules recovered 163/200 positive lines and full agreement recovered 58/200. The hybrid remains experimental.
 
-Use **Password-protected copy** to encrypt a review or save a decrypted JSON copy locally. **Export review** and lab exports are plaintext. The optional OCR enhancement can erase faint text. Compare every selected line against its original.
+Use **Password-protected copy** to encrypt a review or save a decrypted JSON copy locally. **Export review**, validation exports and source arrays are plaintext. The local lab offers installation-bound encrypted backups. The optional OCR enhancement can erase faint text. Compare every selected line against its original.
 
 [Status and results](PROJECT_STATUS.md) · [Architecture](ARCHITECTURE.md) · [Research plan](RESEARCH_PLAN.md) · [Roadmap](MASTER_ROADMAP.md) · [Security](SECURITY.md) · [Ownership audit](docs/OWNERSHIP_AND_LICENSES.md) · [Changelog](CHANGELOG.md)
 
 **Hosted demo:** https://meddelta-review.lakshnagori1508.chatgpt.site (private to the project owner). The hosted version may differ from this branch.
 
+## Local research lab
+
+On a private Linux workstation, run `npm run platform` with Node 22.24.0. Visit `http://127.0.0.1:3217/lab/index.html`. Copy the contents of `~/.meddelta5/operator.token` into the local token field and choose **Create workspace**. Save the issued developer token privately before dismissing it. Try the fictional three-document sample, search the derived links and run a comparison. No cloud account or npm dependencies required. The separate port 3000 workspace does not write to this database.
+
+[Acceptance report](docs/phase5/ACCEPTANCE.md) · [API and simulations](docs/phase5/API.md) · [Architecture](docs/phase5/ARCHITECTURE.md) · [Methods and results](docs/phase5/PAPER.md) · [Security and rights](docs/phase5/SECURITY.md)
+
+The multi-document rules matched 368/384 complete fictional edge sets. At equal coverage the hybrid had no observed error advantage. The calibration study produced a single pooled bin per method. OCR associations remain unreliable. Simulation only. No license grant or public release.
+
 ## Run locally
 
-Install Node.js 22 or later, then run:
+Use Node.js 22.24.0 for the verified configuration. Start browser-only mode with
 
 ```sh
 git clone --branch phase-4-temporal-evidence https://github.com/laksh150806/MedDelta.git
@@ -38,7 +46,7 @@ Open http://localhost:3000. No package installation, API key, database, or paid 
 npm run verify
 ```
 
-Verification uses Node 22 and Python 3.12. With Python Playwright, system Chromium and port 3000 free, run `npm run browser:check` for all seven browser suites. Stop any previous server first. The runner starts and stops its own server. Standard verification needs no PyTorch or external weights.
+Verification uses Node 22 and Python 3.12. With Python Playwright, system Chromium and ports 3000 and 3217 free, run `npm run browser:check` for all eight browser suites. Stop any previous server first. The runner starts and stops its own server. Standard verification needs no PyTorch or external weights.
 
 ## Evidence review
 
@@ -80,7 +88,7 @@ Stop Cetirizine.
 
 Matching uses the exact normalized medicine name, not brand-to-ingredient resolution. Comparison recognizes exact g/mg/mcg mass equivalence and retains the written amount and unit. Positive decimals can have up to nine integer and six fractional digits. Written amounts are not automatically classified as strength or administered dose. Expanded wording such as `Please increase Metformin to 500 mg by mouth twice a day.` can be reviewed using **Source records → Review extraction**. Expanded suggestions and all instructions in OCR-derived records do not enter the comparison until the reviewer confirms them. OCR can omit or misread content; a completeness warning remains after field confirmation. Unsupported qualifiers can lead to rejection or misinterpretation. Inspect every source line. Missing route information remains unspecified. Document dates order evidence; clinical effective dates are not inferred. A later instruction does not automatically resolve an earlier conflict. Reviewer notes do not modify the original findings or certify safety.
 
-Use only fictional or appropriately de-identified records. Exported files contain source text and notes. There is no server-side patient database or analytics. The site host still receives ordinary page requests.
+Use only fictional records. Exported files contain source text and notes. There is no server-side patient database or analytics. The site host still receives ordinary page requests.
 
 ## Architecture
 

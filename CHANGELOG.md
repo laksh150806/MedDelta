@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.1 · Phase 5 engineering review
+
+- Accepted v0.8.0 and clarified the Phase 4 positive denominator without changing reference labels.
+- Added optional SQLite service, local API, session controls, multi-document evidence queries, immutable experiments and simulated role assignments.
+- Froze chains-1, evaluated four methods, measured layout association failures and recorded a failed dependency upgrade. Added a Linux isolation helper, refreshed the SBOM and extended Chromium coverage.
+- No distributable release. See [acceptance](docs/phase5/ACCEPTANCE.md).
+
 ## 0.8.0 · Phase 4 engineering candidate
 
 - Accepted the verified Phase 3 tip on main and tagged v0.7.0.

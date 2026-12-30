@@ -14,6 +14,7 @@ check(historical.sha256);
 check(JSON.parse(read('research/frozen.json')), '', 'Phase 1 reports and Phase 2 research inputs');
 check(JSON.parse(read('research/phase3/pins.json')), '', 'Phase 2 reports and Phase 3 experiments');
 check(JSON.parse(read('research/phase4/pins.json')), '', 'Phase 4 inputs, results and upstream notices');
+check(JSON.parse(read('research/phase5/pins.json')), '', 'Phase 5 protocols, experiments and runtime evidence');
 for (const vendor of ['pdfjs', 'tesseract']) {
   const dir = 'dist/vendor/' + vendor + '/';
   const manifest = JSON.parse(read(dir + 'VENDOR.json'));

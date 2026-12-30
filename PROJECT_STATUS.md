@@ -1,5 +1,9 @@
 # MedDelta project status
 
+## Phase 5 · v0.9.0 engineering review
+
+Approved Phase 4 integrated on main at 10a20a8, tagged v0.8.0. The separate `phase-5-local-platform` branch adds optional local persistence, multi-document evidence queries, experiments and simulation roles. [Acceptance and open gates](docs/phase5/ACCEPTANCE.md) · [Benchmark findings](docs/phase5/PAPER.md) · [Operational limits](docs/phase5/SECURITY.md). No Phase 5 merge, public release, independent validation or Phase 6 work. Entries below are historical snapshots.
+
 ## Phase 4 · v0.8.0 review candidate
 
 Main and v0.7.0 point to 0cbeab7 following explicit owner approval and a fresh acceptance run. Development continues separately on `phase-4-temporal-evidence`. The new [graph](docs/phase4/ENGINE.md) matched 343/384 developer cases, including 159/200 positive pairs. Matched coverage yielded no observed neural gain. The new 512 fictional pairs, traceable layout controls, protected review and blinded protocol are documented in [acceptance](docs/phase4/ACCEPTANCE.md) and the [paper](docs/phase4/PAPER.md).

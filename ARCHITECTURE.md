@@ -1,5 +1,9 @@
 # MedDelta architecture and repository audit
 
+## v0.9 local research platform
+
+The [architecture decision](docs/phase5/ARCHITECTURE.md) and [versioned API](docs/phase5/API.md) describe optional loopback processing, encrypted SQLite aggregates and revisions, append-only evidence sources, immutable run records and role projections. The original browser mode and older research artifacts remain separate.
+
 ## v0.8 longitudinal evidence
 
 The [graph contract and layout workflow](docs/phase4/ENGINE.md) live in `dist/longitudinal/`. The review explorer exposes interval uncertainty, conflicts and pending documentary judgments. The legacy engine remains isolated. The server checks loopback host headers and the local transformer has a bounded stream reader. See [data boundaries](docs/phase4/PRIVACY.md).

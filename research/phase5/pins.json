@@ -1,0 +1,12 @@
+{
+  "platform/history.mjs": "0834bf09513638cc7c4fb0ad649df9d18ad0ad044ea097cf2d597962eb5d1ac6",
+  "research/phase5/diagnostics.json": "2daf662c8c518c3889159ed28bb9180835ce5598e367376259bffb3f3a266ff1",
+  "research/phase5/diagnostics.mjs": "9d2461512d71e02f92ada18db6331b350f5288214d58b32cbb3f1cb70a355b17",
+  "research/phase5/evaluate.mjs": "2e2cea0c98fbcfc0d7f4ea65b20fabc76610f3a12c382ef5e46538c7dc8e6e9d",
+  "research/phase5/inventory.json": "23ffb2acc666b92e4c989a338a3a097da3d8d75cb14fa44a179346bc73267e65",
+  "research/phase5/manifest.json": "f4dd896590ad52a46222e403766b3489d7a1420507f85ee285e685638d15e62d",
+  "research/phase5/ocr.json": "d813dfe896076c823180e5a90d7e550733e2d09e1aee121b04a7980b28378028",
+  "research/phase5/profile.json": "934c8eda16c267f56e2d40ab7abd2faa05dfed3fcb356142966e92fa723ee2fd",
+  "research/phase5/results.json": "77b5d7ce0178212cf760319ce6d932d1d3fc233addcb41ed382edc2d40c339ab",
+  "scripts/ocr5.py": "fd5762b205b0f91b0885bd9348a480151220c60cae525eb3d9b707db0ff90b83"
+}

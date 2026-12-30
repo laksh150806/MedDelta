@@ -1,0 +1,171 @@
+{
+  "thresholds": {
+    "inherited": [
+      {
+        "min": 7,
+        "accepted": 8,
+        "errors": 0
+      },
+      {
+        "min": 6,
+        "accepted": 16,
+        "errors": 0
+      },
+      {
+        "min": 5,
+        "accepted": 160,
+        "errors": 8
+      },
+      {
+        "min": 3,
+        "accepted": 176,
+        "errors": 8
+      }
+    ],
+    "history": [
+      {
+        "min": 7,
+        "accepted": 8,
+        "errors": 0
+      },
+      {
+        "min": 6,
+        "accepted": 16,
+        "errors": 0
+      },
+      {
+        "min": 5,
+        "accepted": 152,
+        "errors": 0
+      },
+      {
+        "min": 3,
+        "accepted": 168,
+        "errors": 0
+      }
+    ],
+    "neural": [
+      {
+        "min": 6,
+        "accepted": 8,
+        "errors": 8
+      },
+      {
+        "min": 5,
+        "accepted": 111,
+        "errors": 53
+      },
+      {
+        "min": 3,
+        "accepted": 131,
+        "errors": 59
+      }
+    ],
+    "hybrid": [
+      {
+        "min": 5,
+        "accepted": 128,
+        "errors": 0
+      },
+      {
+        "min": 3,
+        "accepted": 142,
+        "errors": 0
+      }
+    ]
+  },
+  "ordering": {
+    "inherited": {
+      "before": {
+        "before": 1328,
+        "missing": 16
+      },
+      "unknown": {
+        "unknown": 104
+      },
+      "overlap": {
+        "overlap": 72
+      },
+      "same-day": {
+        "same-day": 56
+      },
+      "after": {
+        "after": 80
+      }
+    },
+    "history": {
+      "before": {
+        "before": 1328,
+        "missing": 16
+      },
+      "unknown": {
+        "unknown": 104
+      },
+      "overlap": {
+        "overlap": 72
+      },
+      "same-day": {
+        "same-day": 56
+      },
+      "after": {
+        "after": 80
+      }
+    }
+  },
+  "failures": {
+    "inherited": {
+      "conflict-late": {
+        "count": 8,
+        "actual": [
+          "23:contradicts"
+        ],
+        "expected": [
+          "12:holds",
+          "23:contradicts"
+        ]
+      },
+      "relative": {
+        "count": 8,
+        "actual": [],
+        "expected": [
+          "12:holds"
+        ]
+      },
+      "same-day-duplicate": {
+        "count": 8,
+        "actual": [
+          "13:stops",
+          "23:stops"
+        ],
+        "expected": []
+      },
+      "reversal": {
+        "count": 8,
+        "actual": [
+          "23:restarts"
+        ],
+        "expected": []
+      }
+    },
+    "history": {
+      "conflict-late": {
+        "count": 8,
+        "actual": [
+          "23:contradicts"
+        ],
+        "expected": [
+          "12:holds",
+          "23:contradicts"
+        ]
+      },
+      "relative": {
+        "count": 8,
+        "actual": [],
+        "expected": [
+          "12:holds"
+        ]
+      }
+    }
+  },
+  "incremental": 384
+}

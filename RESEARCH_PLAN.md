@@ -1,5 +1,9 @@
 # Research plan and reproducibility
 
+## Phase 5 · multi-document chains
+
+[Pre-inference design](research/phase5/PLAN.md) · [Manifest](research/phase5/manifest.json) · [Analysis and threats to validity](docs/phase5/PAPER.md) · [Reviewer simulation](docs/phase5/API.md). Run `npm run phase5:check`. Keep developer evaluation separate from independent authors and blinded adjudication. Preserve negative comparisons, one-bin calibration and the CPU training mismatch. Only synthetic simulation is authorized. Any new evaluation requires a new dataset version.
+
 ## Phase 4 · longitudinal evidence
 
 [Prior design](research/phase4/PLAN.md) · [Frozen manifest](research/phase4/manifest.json) · [Paper and uncertainty intervals](docs/phase4/PAPER.md) · [Protocol](docs/phase4/PROTOCOL.md) · [Blinded worksheet](docs/phase4/HANDBOOK.md)
