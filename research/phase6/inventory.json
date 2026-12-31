@@ -1,0 +1,79 @@
+[
+  {
+    "type": "library",
+    "name": "Liberation Sans",
+    "version": "2.1.5",
+    "licenses": [
+      {
+        "license": {
+          "name": "OFL-1.1"
+        }
+      }
+    ],
+    "scope": "required"
+  },
+  {
+    "type": "library",
+    "name": "tessdata_best eng converted by combine_tessdata 5.5.0",
+    "version": "4.1.0",
+    "licenses": [
+      {
+        "license": {
+          "name": "Apache-2.0"
+        }
+      }
+    ],
+    "scope": "required",
+    "hashes": [
+      {
+        "alg": "SHA-256",
+        "content": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747"
+      }
+    ]
+  },
+  {
+    "type": "library",
+    "name": "tesseract native",
+    "version": "5.5.0",
+    "licenses": [
+      {
+        "license": {
+          "name": "Apache-2.0"
+        }
+      }
+    ],
+    "scope": "optional"
+  },
+  {
+    "type": "library",
+    "name": "leptonica native",
+    "version": "1.84.1",
+    "licenses": [
+      {
+        "license": {
+          "name": "BSD-2-Clause"
+        }
+      }
+    ],
+    "scope": "optional"
+  },
+  {
+    "type": "library",
+    "name": "tessdata_fast eng",
+    "version": "4.1.0",
+    "licenses": [
+      {
+        "license": {
+          "name": "Apache-2.0"
+        }
+      }
+    ],
+    "scope": "optional",
+    "hashes": [
+      {
+        "alg": "SHA-256",
+        "content": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      }
+    ]
+  }
+]

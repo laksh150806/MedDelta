@@ -1,4 +1,4 @@
-export const OCR_VERSION='tesseract.js 6.0.1 / core 6.1.2 / English best_int';
+export const OCR_VERSION='tesseract.js 6.0.1 / core 6.1.2 / English tessdata_best 4.1.0 integer';
 export const OCR_LIMITS={bytes:10*1024*1024,pixels:24000000,characters:100000,lines:500,timeoutMs:120000};
 export function validateImageFile(file){
  if(!file||! /\.(png|jpe?g|webp)$/i.test(file.name||''))throw new Error('Choose a PNG, JPEG, or WebP image. HEIC and handwriting are not supported.');

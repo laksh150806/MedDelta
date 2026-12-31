@@ -18,3 +18,11 @@ See docs/phase4/RIGHTS.md for conditions and third-party copyright notices.
 Phase 5 is an engineering candidate only. Additional runtime references and
 the isolated training comparison are in docs/phase5/SECURITY.md. No third-party
 runtime or trial environment is bundled by the local SQLite implementation.
+
+Phase 6 replaces the standard Liberation Sans fonts with unmodified 2.1.5
+under SIL OFL 1.1. Digitized data copyright 2010 Google Corporation.
+Copyright 2012 Red Hat, Inc. Keep LICENSE_LIBERATION and reserved names.
+QuickJS removed. English tessdata_best 4.1.0 weights converted to integers
+and compressed locally. Preserve Apache-2.0 and all native component terms.
+This software is based in part on the work of the Independent JPEG Group.
+See docs/phase6/RIGHTS.md and the native notices. No project license grant.

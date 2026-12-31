@@ -6,7 +6,7 @@
     "component": {
       "name": "meddelta-assets-and-research-tools",
       "type": "application",
-      "version": "0.9.0-rc.1"
+      "version": "0.10.0-rc.1"
     }
   },
   "components": [
@@ -48,19 +48,6 @@
         }
       ],
       "purl": "pkg:npm/tesseract.js-core@6.1.2"
-    },
-    {
-      "type": "library",
-      "name": "@tesseract.js-data/eng",
-      "version": "1.0.0",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40tesseract.js-data/eng@1.0.0"
     },
     {
       "type": "file",
@@ -1918,7 +1905,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc"
+          "content": "a0c060f758d33ee59a674cd7b45914a560d0a5935968af5e87b0c6981fd89ddc"
         }
       ]
     },
@@ -1928,7 +1915,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc"
+          "content": "1b5f2da6f4cadce4c05b9ecebe3a6fcd374eb95ae443605e799f4c3287978939"
         }
       ]
     },
@@ -1938,7 +1925,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d"
+          "content": "352e9dc2be89f210dbd3c0fd5dfaf97135de70e0beb5f22378601861462493a7"
         }
       ]
     },
@@ -1948,7 +1935,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512"
+          "content": "93ff5260834141b6f9d8f2b846d427f3a5dc492dbdce8ebdad406e38a38f34bb"
         }
       ]
     },
@@ -1958,7 +1945,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+          "content": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3"
         }
       ]
     },
@@ -2074,26 +2061,6 @@
     },
     {
       "type": "file",
-      "name": "dist/vendor/pdfjs/wasm/quickjs-eval.js",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "fe7930418e869791ce892567dbd0bc4698152b7e550b5cefa553992c56ddc325"
-        }
-      ]
-    },
-    {
-      "type": "file",
-      "name": "dist/vendor/pdfjs/wasm/quickjs-eval.wasm",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "7bcacc9f22cacf7e9b23866d2a6d1639693d40c7f144e41b7c69ed37ba9cbe8f"
-        }
-      ]
-    },
-    {
-      "type": "file",
       "name": "dist/vendor/tesseract/LICENSE-tesseract.md",
       "hashes": [
         {
@@ -2108,17 +2075,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
-        }
-      ]
-    },
-    {
-      "type": "file",
-      "name": "dist/vendor/tesseract/eng-package.json",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "b603509212196b5d09e10519bf252c1e344b79704d065e0d62886846f8554c80"
+          "content": "d477f0dd1dbd2297eb09564411dddd5a5cbba3533dc238469d72cde4923b8829"
         }
       ]
     },
@@ -2189,16 +2146,6 @@
         {
           "alg": "SHA-256",
           "content": "9d7c43fb206dc9f48475228b46bf35f888fa9e6259da2e67d5a75c77049f2dc7"
-        }
-      ]
-    },
-    {
-      "type": "file",
-      "name": "dist/vendor/tesseract/eng-README.md",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "adcb325473fe124291951a0a3d29fcb54b341828881570e45c42dc2a3a61a45d"
         }
       ]
     },
@@ -2277,54 +2224,6 @@
     },
     {
       "type": "library",
-      "name": "QuickJS",
-      "version": "3d5e064e9dd67c70f7962836505a7fa067bf0a4e",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "pdf.js.quickjs",
-      "version": "b62f7cd527363ca2c1fe7467f274bc9acbf78c24",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "Liberation Sans",
-      "version": "1.07.4",
-      "licenses": [
-        {
-          "license": {
-            "name": "GPL-2.0 with Liberation font exception"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "naptha/tessdata English best_int",
-      "version": "b86746569320a6103cea84cc2b8d9ee74f0f45d3",
-      "licenses": [
-        {
-          "license": {
-            "name": "Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "torch",
       "version": "2.9.1+cpu",
       "scope": "optional",
@@ -2371,6 +2270,83 @@
       "version": "2.3.5",
       "scope": "optional",
       "purl": "pkg:pypi/numpy@2.3.5"
+    },
+    {
+      "type": "library",
+      "name": "Liberation Sans",
+      "version": "2.1.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "OFL-1.1"
+          }
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "name": "tessdata_best eng converted by combine_tessdata 5.5.0",
+      "version": "4.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tesseract native",
+      "version": "5.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "name": "leptonica native",
+      "version": "1.84.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "name": "tessdata_fast eng",
+      "version": "4.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "scope": "optional",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        }
+      ]
     },
     {
       "type": "file",
