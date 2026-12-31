@@ -1,3 +1,4 @@
+import {associate} from './longitudinal/association.js';
 import {setupTimeline} from './longitudinal/panel.js';
 import {faintInk,reconstruct,sections} from './longitudinal/layout.js';
 import {setupProtection} from './protected-export.js';
@@ -124,7 +125,7 @@ $('#pdf-ocr').addEventListener('click',async()=>{
   const recognized=await recognizeCanvas(prepared.canvas,{signal:pdfController.signal,onProgress:message=>{if(token===pdfToken)$('#pdf-status').textContent=message;}});
   if(token!==pdfToken)return;
   const mode=$('#ocr-layout').value;
-  const layout=reconstruct(recognized,prepared.transform,mode);
+  const layout=mode==='geometry'?associate(recognized,prepared.transform):reconstruct(recognized,prepared.transform,mode);
   const lines=layout.lines;
   for(const line of page.lines)pdfKeys.delete(`${page.number}:${line.line}`);
   page.lines=lines.map(line=>({...line,page:page.number,scanTransform:prepared.transform,
@@ -133,6 +134,7 @@ $('#pdf-ocr').addEventListener('click',async()=>{
   if(faded)page.warnings.push('Faint text detected. Contrast and deskew skipped to preserve the source.');
   if(mode!=='original')page.warnings.push(layout.applied?'Reconstructed reading order. Check every proposed row and dose against the page.':'Layout uncertain. Original order retained.');
   if(layout.possibleTable)page.warnings.push('Possible table. Cell associations need manual verification.');
+  if(lines.some(l=>l.layout?.reasons?.length))page.warnings.push('Unpaired cells or uncertain OCR. Inspect the original before selecting any line.');
   if(lines.some(line=>ambiguousNumber(line.text)))page.warnings.push('Possible OCR number or unit corruption. Verify the original without guessing.');
   for(const h of sections(session.pages).filter(h=>h.page===page.number&&h.role!=='body')){
     page.warnings.push('Line '+h.line+' may be a '+h.role+'. Verify context across pages.');

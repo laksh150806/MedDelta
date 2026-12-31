@@ -98,6 +98,10 @@ async function graph(parent){
         node(a,'p',p.reasons.join(' · ')||'Derived from written evidence');
         info(a,'Derivation and dependencies',p);
         const buttons=node(a,'div','','row');
+        action(buttons,'Inspect uncertainty',async()=>{
+          const details=info(a,'Barriers and prior view · excluded from decisions',await call('context',{id:p.id}));
+          details.open=true;
+        },'alt');
         for(const decision of ['checked','rejected'])if(decision==='rejected'||p.uncertainty==='derived')
           action(buttons,decision==='checked'?'Mark checked':'Reject',()=>mutate('decision',{id:p.id,decision}),'alt');
       }

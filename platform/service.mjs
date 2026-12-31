@@ -1,3 +1,4 @@
+import {priorEvidence,barriers} from './context.mjs';
 import {randomUUID} from 'node:crypto';
 import {Worker} from 'node:worker_threads';
 import {requireThat as check} from './store.mjs';
@@ -6,7 +7,7 @@ import {changes,extend,query} from './history.mjs';
 import {bounds} from '../dist/longitudinal/time.js';
 
 const schema={
-  create:'',view:'',restore:'pass backup',backup:'pass',remove:'revision',
+  context:'id',create:'',view:'',restore:'pass backup',backup:'pass',remove:'revision',
   append:'revision docs',query:'filter',decision:'revision id decision',grant:'revision role',
   experiment:'revision split selection seed',author:'revision docs',
   lock:'revision id spans relation identity confidence reason effort',
@@ -55,6 +56,12 @@ export function service(db){
     const {graph,reviews,runs}=body;
     if(op==='view')return {role,revision:rev,...(dev?{docs:graph.documents,issues:graph.issues,
       reviews,runs,audit,changes:body.changes,agreement:agreement(body.cases)}:packet(body,role))};
+    if(op==='context'){
+      check(dev,403);
+      const link=graph.links.find(l=>l.id===data.id);
+      check(link);
+      return {link,barriers:barriers(graph,link),earlier:priorEvidence(graph,link)};
+    }
     if(op==='query'){
       check(dev,403);
       fields(data.filter,'medication source start end contradictions identity dependency status');
