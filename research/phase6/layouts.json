@@ -1,0 +1,4 @@
+{
+ "development":[["plain",1,5,0],["twin",2,3,0],["small",1,4,0,0.55],["grid",1,5,520]],
+ "evaluation":[["triple",3,3,0],["unequal",2,5,0],["borderless",1,6,702],["merged",1,5,575],["stagger",1,5,603],["offset",1,5,655],["repeated",1,6,638],["book-a",1,4,674],["book-b",1,4,674],["faint",1,6,0],["shadow",1,6,0],["blur",1,5,0,0.44],["decimal",1,4,560],["units",1,6,0],["sparse",3,2,0],["tilted",2,4,0]]
+}
