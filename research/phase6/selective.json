@@ -1,0 +1,287 @@
+{
+  "version": "reliability-1",
+  "seed": 606,
+  "matched": 131,
+  "methods": {
+    "history": {
+      "n": 384,
+      "accepted": 168,
+      "errors": 0,
+      "falseAccept": 0,
+      "falseReject": 0,
+      "matchedErrors": 0,
+      "matchedRisk": 0,
+      "brier": 0,
+      "ece": 0,
+      "bins": [
+        {
+          "estimate": 1,
+          "n": 168,
+          "correct": 168
+        }
+      ],
+      "curve": [
+        {
+          "threshold": 0,
+          "n": 2,
+          "wrong": 0,
+          "coverage": 0.005208333333333333,
+          "risk": 0
+        },
+        {
+          "threshold": -1,
+          "n": 70,
+          "wrong": 0,
+          "coverage": 0.18229166666666666,
+          "risk": 0
+        },
+        {
+          "threshold": -2,
+          "n": 143,
+          "wrong": 0,
+          "coverage": 0.3723958333333333,
+          "risk": 0
+        },
+        {
+          "threshold": -3,
+          "n": 146,
+          "wrong": 0,
+          "coverage": 0.3802083333333333,
+          "risk": 0
+        },
+        {
+          "threshold": -4,
+          "n": 168,
+          "wrong": 0,
+          "coverage": 0.4375,
+          "risk": 0
+        }
+      ],
+      "model": [
+        {
+          "low": -4,
+          "high": 0,
+          "n": 64,
+          "hits": 64
+        }
+      ],
+      "leaveFamilyOutMaxRange": 0
+    },
+    "neural": {
+      "n": 384,
+      "accepted": 131,
+      "errors": 59,
+      "falseAccept": 59,
+      "falseReject": 96,
+      "matchedErrors": 59,
+      "matchedRisk": 0.45038167938931295,
+      "brier": 0.09923664122137404,
+      "ece": 0.09923664122137404,
+      "bins": [
+        {
+          "estimate": 0,
+          "n": 72,
+          "correct": 13
+        },
+        {
+          "estimate": 1,
+          "n": 59,
+          "correct": 59
+        }
+      ],
+      "curve": [
+        {
+          "threshold": 0,
+          "n": 2,
+          "wrong": 0,
+          "coverage": 0.005208333333333333,
+          "risk": 0
+        },
+        {
+          "threshold": -1,
+          "n": 59,
+          "wrong": 0,
+          "coverage": 0.15364583333333334,
+          "risk": 0
+        },
+        {
+          "threshold": -2,
+          "n": 73,
+          "wrong": 1,
+          "coverage": 0.19010416666666666,
+          "risk": 0.0136986301369863
+        },
+        {
+          "threshold": -3,
+          "n": 105,
+          "wrong": 33,
+          "coverage": 0.2734375,
+          "risk": 0.3142857142857143
+        },
+        {
+          "threshold": -4,
+          "n": 124,
+          "wrong": 52,
+          "coverage": 0.3229166666666667,
+          "risk": 0.41935483870967744
+        },
+        {
+          "threshold": -5,
+          "n": 131,
+          "wrong": 59,
+          "coverage": 0.3411458333333333,
+          "risk": 0.45038167938931295
+        }
+      ],
+      "model": [
+        {
+          "low": -5,
+          "high": -3,
+          "n": 22,
+          "hits": 0
+        },
+        {
+          "low": -1,
+          "high": 0,
+          "n": 28,
+          "hits": 28
+        }
+      ],
+      "leaveFamilyOutMaxRange": 0
+    },
+    "hybrid": {
+      "n": 384,
+      "accepted": 142,
+      "errors": 0,
+      "falseAccept": 0,
+      "falseReject": 26,
+      "matchedErrors": 0,
+      "matchedRisk": 0,
+      "brier": 0,
+      "ece": 0,
+      "bins": [
+        {
+          "estimate": 1,
+          "n": 142,
+          "correct": 142
+        }
+      ],
+      "curve": [
+        {
+          "threshold": 0,
+          "n": 2,
+          "wrong": 0,
+          "coverage": 0.005208333333333333,
+          "risk": 0
+        },
+        {
+          "threshold": -1,
+          "n": 64,
+          "wrong": 0,
+          "coverage": 0.16666666666666666,
+          "risk": 0
+        },
+        {
+          "threshold": -2,
+          "n": 118,
+          "wrong": 0,
+          "coverage": 0.3072916666666667,
+          "risk": 0
+        },
+        {
+          "threshold": -3,
+          "n": 120,
+          "wrong": 0,
+          "coverage": 0.3125,
+          "risk": 0
+        },
+        {
+          "threshold": -4,
+          "n": 142,
+          "wrong": 0,
+          "coverage": 0.3697916666666667,
+          "risk": 0
+        }
+      ],
+      "model": [
+        {
+          "low": -4,
+          "high": 0,
+          "n": 50,
+          "hits": 50
+        }
+      ],
+      "leaveFamilyOutMaxRange": 0
+    }
+  },
+  "perturbations": {
+    "unfamiliar": {
+      "methods": {
+        "history": {
+          "accepted": 168,
+          "decisionChanges": 0
+        },
+        "neural": {
+          "accepted": 152,
+          "decisionChanges": 21
+        },
+        "hybrid": {
+          "accepted": 152,
+          "decisionChanges": 10
+        }
+      },
+      "rankChanges": 347
+    },
+    "ocr": {
+      "methods": {
+        "history": {
+          "accepted": 0,
+          "decisionChanges": 168
+        },
+        "neural": {
+          "accepted": 131,
+          "decisionChanges": 0
+        },
+        "hybrid": {
+          "accepted": 0,
+          "decisionChanges": 142
+        }
+      },
+      "rankChanges": 352
+    },
+    "missing-date": {
+      "methods": {
+        "history": {
+          "accepted": 8,
+          "decisionChanges": 160
+        },
+        "neural": {
+          "accepted": 0,
+          "decisionChanges": 131
+        },
+        "hybrid": {
+          "accepted": 0,
+          "decisionChanges": 142
+        }
+      },
+      "rankChanges": 233
+    },
+    "spelling": {
+      "methods": {
+        "history": {
+          "accepted": 0,
+          "decisionChanges": 168
+        },
+        "neural": {
+          "accepted": 0,
+          "decisionChanges": 131
+        },
+        "hybrid": {
+          "accepted": 0,
+          "decisionChanges": 142
+        }
+      },
+      "rankChanges": 304
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "md-token-1-torch216-trial",
+  "historical": "38f7ede18569fa52c61449df77c29b01884983c7dfc90c293566562255843a28",
+  "candidate": "2c1d76ef1cda01b8e64ae2f5c0214bb76fe70be98920eaa3c8f3dfdeabebb6b2",
+  "docs": 1480,
+  "changed": 0,
+  "uniqueChanged": 0,
+  "neural": {
+    "identicalReport": true,
+    "exact": 229,
+    "accepted": 131,
+    "wrong": 59,
+    "edgeExact": 169
+  },
+  "hybrid": {
+    "identicalReport": true,
+    "exact": 358,
+    "accepted": 142,
+    "wrong": 0,
+    "edgeExact": 324
+  }
+}

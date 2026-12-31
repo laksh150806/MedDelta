@@ -12,8 +12,10 @@ import tempfile
 
 root=Path(__file__).resolve().parents[1]
 mode=sys.argv[1:]
-if not sys.flags.isolated or mode not in (['fixtures'],['historical'],['candidate']):
+if not sys.flags.isolated or mode not in (['fixtures'],['historical'],['candidate'],['compare']):
     raise SystemExit('Use isolated Python -I and fixtures, historical or candidate')
+compare=mode==['compare']
+if compare: mode=['candidate']
 def restrict():
     sec=c.CDLL('libseccomp.so.2')
     sec.seccomp_init.restype=c.c_void_p
@@ -72,5 +74,11 @@ with tempfile.TemporaryDirectory() as tmp:
         runpy.run_path(str(Path(script).absolute()),run_name='__main__')
         same=digest(artifact)==digest(root/artifact)
         print(expected,digest(artifact),'matches' if same else 'differs')
-        if not same:
+        if compare:
+            if digest(artifact)!='2c1d76ef1cda01b8e64ae2f5c0214bb76fe70be98920eaa3c8f3dfdeabebb6b2':
+                raise RuntimeError('Unexpected comparison model')
+            # Caller supplies a private temporary file descriptor. No repository write.
+            with os.fdopen(3,'wb') as target:
+                target.write(artifact.read_bytes())
+        elif not same:
             raise SystemExit(1)
