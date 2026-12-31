@@ -1,6 +1,13 @@
 import {client} from './sdk.js';
 const $=id=>document.getElementById(id);
-let call,view;
+let call,view,timer;
+function resetIdle(){
+  if(!view)return;
+  clearTimeout(timer);
+  timer=setTimeout(()=>location.replace(location.pathname),15*60*1000);
+}
+for(const type of ['pointerdown','keydown','touchstart'])addEventListener(type,resetIdle);
+addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 const text=(id,s)=>$(id).textContent=s;
 function node(parent,tag,s='',cls=''){
   const n=document.createElement(tag);
@@ -200,8 +207,16 @@ function annotate(parent){
   }
 }
 async function refresh(){
-  view=await call('view');const parent=$('desk');parent.replaceChildren();
+  view=await call('view');resetIdle();const parent=$('desk');parent.replaceChildren();
   text('title',view.role+' · revision '+view.revision);
+  if(view.role!=='developer'){
+    node(parent,'p','Simulation only. This grant expires after eight hours. The page resets after 15 minutes idle.');
+    action(parent,'Withdraw simulation data',async()=>{
+      if(confirm('Withdraw this role, remove its judgments and revoke access? Author withdrawal deletes the entire simulated case bank. Offline backups need separate deletion.')){
+        await call('withdraw',{revision:view.revision});location.reload();
+      }
+    },'alt');
+  }
   if(view.role==='developer'){
     editor(parent,false);await graph(parent);experiments(parent);controls(parent);
   }else if(view.role==='author')editor(parent,true);

@@ -7,7 +7,7 @@ import {changes,extend,query} from './history.mjs';
 import {bounds} from '../dist/longitudinal/time.js';
 
 const schema={
-  context:'id',create:'',view:'',restore:'pass backup',backup:'pass',remove:'revision',
+  withdraw:'revision',context:'id',create:'',view:'',restore:'pass backup',backup:'pass',remove:'revision',
   append:'revision docs',query:'filter',decision:'revision id decision',grant:'revision role',
   experiment:'revision split selection seed',author:'revision docs',
   lock:'revision id spans relation identity confidence reason effort',
@@ -76,7 +76,22 @@ export function service(db){
       check(['challenge','development'].includes(data.split)&&Number.isInteger(data.seed)&&typeof data.selection==='string');
       run={id:randomUUID(),at:new Date().toISOString(),...await experiment([data.split,data.selection,data.seed])};
     }
-    return db.update(token,revision,op,(s,who,grant)=>{
+    return db.update(token,revision,op,(s,who,grant,revoke)=>{
+      if(op==='withdraw'){
+        check(who!=='developer',403);
+        if(who==='author'){
+          s.cases=[];s.assignments={};
+        }else{
+          for(const c of s.cases){
+            delete c[who];delete c.final;
+          }
+          delete s.assignments[who];
+        }
+        s.withdrawn??=[];
+        s.withdrawn.push(who);
+        revoke(who);
+        return {withdrawn:true};
+      }
       if(op==='author'){
         check(who==='author',403);
         check(!Object.keys(s.assignments).length&&s.cases.length<100);
@@ -87,6 +102,7 @@ export function service(db){
       check(who==='developer',403);
       if(op==='grant'){
         const role=data.role;
+        check(!s.withdrawn?.includes(role),403);
         if(judges.includes(role)){
           check(s.cases.length);
           s.assignments[role]??=assign(s.cases,role);

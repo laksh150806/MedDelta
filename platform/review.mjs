@@ -14,7 +14,7 @@ export function assign(cases,role){
 export function packet(state,role){
   if(role==='author')return {authored:state.cases.length};
   check(judges.includes(role),403);
-  return {simulated:true,tasks:state.assignments[role].flatMap(({id,key})=>{
+  return {simulated:true,tasks:(state.assignments[role]??[]).flatMap(({id,key})=>{
     const c=state.cases.find(c=>c.id===key);
     if(role==='adjudicator'&&!ready(c))return [];
     return [{id,docs:c.docs,locked:!!c[role],...(role==='adjudicator'&&c[role]?
@@ -24,7 +24,7 @@ export function packet(state,role){
 export function lock(state,role,input,final=false){
   check(judges.includes(role),403);
   const {id,spans,relation,identity,confidence,reason,effort}=input;
-  const key=state.assignments[role].find(t=>t.id===id)?.key;
+  const key=state.assignments[role]?.find(t=>t.id===id)?.key;
   const c=state.cases.find(c=>c.id===key);
   check(c&&(role!=='adjudicator'||ready(c)));
   if(final)check(role==='adjudicator'&&c.adjudicator&&!c.final,403);
@@ -38,7 +38,7 @@ export function lock(state,role,input,final=false){
   check(['before','after','overlap','contradiction','withhold'].includes(relation)&&
     ['same','different','uncertain'].includes(identity)&&['low','medium','high'].includes(confidence)&&
     Number.isInteger(effort)&&effort>=0&&effort<=86400&&typeof reason==='string'&&reason.trim()&&reason.length<=500);
-  c[final?'final':role]={citations,relation,identity,confidence,effort,reason,at:new Date().toISOString()};
+  c[final?'final':role]={schema:'pair-v2',citations,relation,identity,confidence,effort,reason,at:new Date().toISOString()};
   return {locked:true};
 }
 export function agreement(cases){

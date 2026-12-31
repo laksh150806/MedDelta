@@ -1,5 +1,5 @@
 import {DatabaseSync} from 'node:sqlite';
-import {createHash,randomBytes,randomUUID,createCipheriv,createDecipheriv,scryptSync} from 'node:crypto';
+import {createHmac,hkdfSync,timingSafeEqual,createHash,randomBytes,randomUUID,createCipheriv,createDecipheriv,scryptSync} from 'node:crypto';
 import {mkdirSync,lstatSync,readFileSync,writeFileSync,statSync,existsSync,realpathSync} from 'node:fs';
 import {join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -30,7 +30,7 @@ function derive(pass,salt){
   return scryptSync(pass,salt,32,{N:131072,r:8,p:1,maxmem:192*1024*1024});
 }
 
-export function storage(dir){
+export function storage(dir,clock=Date.now){
   requireThat(typeof dir==='string'&&dir.length>0);
   mkdirSync(dir,{mode:0o700,recursive:true});
   const root=realpathSync(dir);
@@ -59,14 +59,31 @@ export function storage(dir){
     try {const result=fn();db.exec('COMMIT');return result;}
     catch(e){db.exec('ROLLBACK');throw e;}
   }
+  const audit=id=>db.prepare('SELECT rev,at,role,action FROM audit WHERE space=? ORDER BY id').all(id);
+  const integrityKey=hkdfSync('sha256',key,Buffer.alloc(0),'MedDelta workspace metadata v3',32);
+  function mac(id){
+    const row=db.prepare('SELECT rev,body FROM space WHERE id=?').get(id);
+    const grants=db.prepare('SELECT hash,role FROM grant_key WHERE space=? ORDER BY role').all(id);
+    const leases=db.prepare('SELECT role,expiry FROM lease WHERE space=? ORDER BY role').all(id);
+    return createHmac('sha256',integrityKey).update(JSON.stringify([id,row.rev,digest(row.body),grants,leases,audit(id)])).digest();
+  }
+  function stamp(id){
+    db.prepare('INSERT OR REPLACE INTO metadata_mac(space,tag) VALUES(?,?)').run(id,mac(id));
+  }
   const migrations=[
     'CREATE TABLE space(id TEXT PRIMARY KEY, rev INTEGER NOT NULL, body BLOB NOT NULL) STRICT; CREATE TABLE grant_key(hash TEXT PRIMARY KEY, space TEXT REFERENCES space(id) ON DELETE CASCADE, role TEXT NOT NULL, UNIQUE(space,role)) STRICT;',
-    'CREATE TABLE audit(id INTEGER PRIMARY KEY, space TEXT REFERENCES space(id) ON DELETE CASCADE, rev INTEGER NOT NULL, at TEXT NOT NULL, role TEXT NOT NULL, action TEXT NOT NULL) STRICT;'
+    'CREATE TABLE audit(id INTEGER PRIMARY KEY, space TEXT REFERENCES space(id) ON DELETE CASCADE, rev INTEGER NOT NULL, at TEXT NOT NULL, role TEXT NOT NULL, action TEXT NOT NULL) STRICT;',
+    'CREATE TABLE IF NOT EXISTS lease(space TEXT REFERENCES space(id) ON DELETE CASCADE, role TEXT, expiry INTEGER NOT NULL,PRIMARY KEY(space,role)) STRICT; CREATE TABLE IF NOT EXISTS metadata_mac(space TEXT PRIMARY KEY REFERENCES space(id) ON DELETE CASCADE,tag BLOB NOT NULL) STRICT;'
   ];
   transaction(()=>{
     const v=db.prepare('PRAGMA user_version').get().user_version;
     requireThat(v<=migrations.length);
     for(let i=v;i<migrations.length;i++)db.exec(migrations[i]+' PRAGMA user_version='+(i+1));
+    if(v<3){
+      // Establish integrity at migration only. Reissue older simulated-role credentials.
+      db.exec("DELETE FROM grant_key WHERE role!='developer'; DELETE FROM lease;");
+      for(const row of db.prepare('SELECT id FROM space').all())stamp(row.id);
+    }
   });
   const log=(id,rev,role,action)=>db.prepare('INSERT INTO audit(space,rev,at,role,action) VALUES(?,?,?,?,?)')
     .run(id,rev,new Date().toISOString(),role,action);
@@ -76,14 +93,20 @@ export function storage(dir){
     db.prepare('INSERT INTO grant_key VALUES(?,?,?)').run(digest(token),id,'developer');
     for(const e of prior)db.prepare('INSERT INTO audit(space,rev,at,role,action) VALUES(?,?,?,?,?)').run(id,e.rev,e.at,e.role,e.action);
     log(id,1,'operator',prior.length?'restore':'create');
+    stamp(id);
     return {id,token,revision:1};
   };
   function access(token){
     const row=db.prepare('SELECT space.id,role,rev,body FROM grant_key JOIN space ON grant_key.space=space.id WHERE hash=?').get(digest(token));
     requireThat(row,403);
+    const tag=db.prepare('SELECT tag FROM metadata_mac WHERE space=?').get(row.id)?.tag;
+    requireThat(tag?.length===32&&timingSafeEqual(tag,mac(row.id)),403);
+    if(row.role!=='developer'){
+      const lease=db.prepare('SELECT expiry FROM lease WHERE space=? AND role=?').get(row.id,row.role);
+      requireThat(lease?.expiry>clock(),403);
+    }
     return {...row,body:open(key,row.id+'@'+row.rev,row.body)};
   }
-  const audit=id=>db.prepare('SELECT rev,at,role,action FROM audit WHERE space=? ORDER BY id').all(id);
   return {
     close:()=>db.close(),
     create(token,body){requireThat(digest(token)===admin,403);return transaction(()=>insert(body));},
@@ -98,12 +121,18 @@ export function storage(dir){
           const value=secret();
           db.prepare('INSERT INTO grant_key VALUES(?,?,?) ON CONFLICT(space,role) DO UPDATE SET hash=excluded.hash')
             .run(digest(value),id,who);
+          db.prepare('INSERT OR REPLACE INTO lease VALUES(?,?,?)').run(id,who,clock()+8*60*60*1000);
           return value;
         };
-        const result=fn(body,role,grant);
+        const revoke=who=>{
+          requireThat(role===who&&role!=='developer',403);
+          db.prepare('DELETE FROM grant_key WHERE space=? AND role=?').run(id,role);
+          db.prepare('DELETE FROM lease WHERE space=? AND role=?').run(id,role);
+        };
+        const result=fn(body,role,grant,revoke);
         requireThat(!result?.then);
         db.prepare('UPDATE space SET rev=?,body=? WHERE id=?').run(rev+1,seal(key,id+'@'+(rev+1),body),id);
-        log(id,rev+1,role,action);
+        log(id,rev+1,role,action);stamp(id);
         return {revision:rev+1,result};
       });
     },
