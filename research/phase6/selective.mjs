@@ -40,7 +40,7 @@ function probe(row){
  const flags={...signals,disagreement:!agrees||history!==neural,unseen:events.some(e=>!seen.has(e?.fields.name.value)),
    sourceRisk:indices.some(i=>docs[i].kind!=='text')};
  delete flags.reviewRequired;
- const rank=-sum(Object.values(flags),v=>v);
+ const rank=0-sum(Object.values(flags),v=>v);
  const target=row.edges.find(x=>x.startsWith(focus+':'))?.slice(3)??abstain;
  return {family:row.family,target,rank,flags,tie:sha('606/'+row.id),history,neural,hybrid:agrees?history:abstain};
 }
