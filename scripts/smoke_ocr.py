@@ -3,12 +3,21 @@ Requires Python Playwright and Chromium. Uses vendored OCR, never a mock result.
 """
 import json
 import shutil
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURES=ROOT/'tests/fixtures/ocr'
+
+def assert_workers_closed(page, stage):
+    # Chromium sends detach events asynchronously after Worker.terminate().
+    # Pump Playwright callbacks with a bounded deadline before the next job.
+    deadline=time.monotonic()+2
+    while page.workers and time.monotonic()<deadline:
+        page.wait_for_timeout(20)
+    assert not page.workers, (stage, [urlparse(w.url).path for w in page.workers])
 
 def recognize(page):
     page.locator('#pdf-ocr').click()
@@ -98,13 +107,16 @@ with sync_playwright() as p:
     with page.expect_event('worker',timeout=15000):page.locator('#pdf-ocr').click()
     cancel(page)
     assert page.locator('#record-text').input_value()=='Preserve this draft.'
+    assert_workers_closed(page,'cancel during recognition')
     context.route('**/vendor/tesseract/eng.traineddata.gz',lambda route:route.abort())
     page.locator('#sample-scan').click();page.locator('#pdf-ocr').click()
     page.locator('#pdf-error:not(:empty)').first.wait_for(state='attached',timeout=15000)
     assert 'could not load' in page.locator('#pdf-error').inner_text()
     cancel(page);context.unroute('**/vendor/tesseract/eng.traineddata.gz')
+    assert_workers_closed(page,'failed language load')
     timeout_result=page.evaluate("""async()=>{const {recognizeCanvas}=await import('./ocr.js');const canvas=document.createElement('canvas');canvas.width=100;canvas.height=100;try{await recognizeCanvas(canvas,{timeoutMs:1});return 'unexpected success';}catch(e){return e.message;}}""")
     assert 'too long' in timeout_result
+    assert_workers_closed(page,'timeout')
     page.set_viewport_size({'width':390,'height':844});page.locator('#sample-scan').click();recognize(page)
     assert page.locator('#pdf-dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
     assert page.locator('#pdf-apply').is_visible()
@@ -113,6 +125,6 @@ with sync_playwright() as p:
     page.locator('#pdf-zoom').click()
     page.screenshot(path=str(ROOT/'artifacts/ocr-mobile.png'));cancel(page)
     assert not errors,errors
-    assert not page.workers, 'An OCR supervisor survived completion/cancellation.'
+    assert_workers_closed(page,'completed mobile retry')
     print('JPEG/WebP, blank/corrupt files, draft preservation, cancellation/retry, engine loading failure, timeout, worker teardown, and mobile layout passed.',flush=True)
     context.close();browser.close()
