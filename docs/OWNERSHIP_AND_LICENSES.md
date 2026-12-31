@@ -1,5 +1,9 @@
 # Ownership and dependency audit
 
+## Current rights decision
+
+Read the [Phase 6 component register](phase6/RIGHTS.md) and [current notices](../THIRD_PARTY_NOTICES.md) first. Earlier asset and ownership statements below reflect their original revisions. Project licensing remains conditional and distribution is blocked.
+
 ## Phase 2 supplement
 
 No project license selected. No additional runtime dependencies or third-party weights integrated. Phase 2 adds developer-authored fictional templates, generated references, scripts, original rules and a cue learner trained in memory. Confirm contribution rights and permitted academic AI assistance before distribution. Obtain explicit reuse and publication rights for any external annotations.

@@ -1,5 +1,9 @@
 # Privacy, security and clinical safety
 
+## v0.10 candidate
+
+Use the [current assessment and private reporting instructions](docs/phase6/SECURITY.md), [simulation-only protocol](docs/phase6/PROTOCOL.md) and [distribution restrictions](docs/phase6/RIGHTS.md). Protect the installation and pre-migration backup. Role expiry does not protect operator or developer keys. Do not expose the service, use real records, run untrusted models or send sensitive details in public issues. Earlier version notes are historical where superseded.
+
 ## v0.9 optional local service
 
 Use fictional material only. [Threat model, privacy, data handling, advisory ranges and reproduction](docs/phase5/SECURITY.md). The optional lab persists data in a private local directory. No internet exposure or shared accounts. Protect tokens, host keys, exports and backups. Simulated roles cannot establish independent review. The default browser-only app continues to use the controls below. Do not run the historical training or image generators directly.

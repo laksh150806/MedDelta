@@ -1,5 +1,9 @@
 # Printed English OCR in v0.4
 
+## Current engineering candidate
+
+Try **Detect rows and columns (experimental)** on fictional material only. Review every region against its source. Although it improved character recognition on our pages, grouping dropped correct associations and numeric fields. See [current observations](phase6/MANUSCRIPT.md) and [asset versions](phase6/RIGHTS.md). The following describes the earlier workflow.
+
 MedDelta can read PNG, JPEG, and WebP images and raster pages in PDFs locally. OCR produces a draft transcription; it does not determine which medicine or dose is appropriate. Handwriting and languages other than English are outside this release's scope.
 
 ## Try the complete workflow

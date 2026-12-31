@@ -4,7 +4,11 @@ A working medication-record comparison prototype. Open dated source records, ins
 
 ![MedDelta medication review workspace with fictional sample records](docs/preview.png)
 
-**v0.9.0 engineering candidate** on `phase-5-local-platform`. Main is at v0.8.0. Use fictional records only. Clinical effectiveness and independent performance are unknown.
+**v0.10.0-rc.1 research prototype** on `phase-6-research-reliability`. Main is at v0.9.0. Use fictional records only. Clinical effectiveness and independent performance are unknown.
+
+[Phase 6 report](docs/phase6/ACCEPTANCE.md) · [Manuscript](docs/phase6/MANUSCRIPT.md) · [Installation and release gates](docs/phase6/READINESS.md) · [Study protocol](docs/phase6/PROTOCOL.md) · [Security assessment](docs/phase6/SECURITY.md) · [Redistribution blockers](docs/phase6/RIGHTS.md)
+
+**Detect rows and columns (experimental)** preserves source boxes for review. In 93 controlled fictional rows this option recovered 50 correct associations and accepted zero wrong ones. The default recovered 54 correct associations with four errors. Inspect every source. No operating mode establishes treatment, clinical safety or the correctness of a model output.
 
 [Study and data card](docs/phase3/STUDY.md) · [Model cards and CPU measurements](docs/phase3/MODELS.md) · [Validation and ethics](docs/phase3/VALIDATION.md) · [Literature](docs/phase3/ACADEMIC.md) · [Rights status](docs/phase3/CLEARANCE.md)
 
@@ -26,14 +30,14 @@ On a private Linux workstation, run `npm run platform` with Node 22.24.0. Visit 
 
 [Acceptance report](docs/phase5/ACCEPTANCE.md) · [API and simulations](docs/phase5/API.md) · [Architecture](docs/phase5/ARCHITECTURE.md) · [Methods and results](docs/phase5/PAPER.md) · [Security and rights](docs/phase5/SECURITY.md)
 
-The multi-document rules matched 368/384 complete fictional edge sets. At equal coverage the hybrid had no observed error advantage. The calibration study produced a single pooled bin per method. OCR associations remain unreliable. Simulation only. No license grant or public release.
+The multi-document rules matched 368/384 complete fictional edge sets. At equal coverage the hybrid had no observed error advantage. The original Phase 5 calibration study produced a single pooled bin per method. OCR associations remain unreliable. Simulation only. No license grant or public release.
 
 ## Run locally
 
 Use Node.js 22.24.0 for the verified configuration. Start browser-only mode with
 
 ```sh
-git clone --branch phase-4-temporal-evidence https://github.com/laksh150806/MedDelta.git
+git clone --branch phase-6-research-reliability https://github.com/laksh150806/MedDelta.git
 cd MedDelta
 npm start
 ```
@@ -46,7 +50,7 @@ Open http://localhost:3000. No package installation, API key, database, or paid 
 npm run verify
 ```
 
-Verification uses Node 22 and Python 3.12. With Python Playwright, system Chromium and ports 3000 and 3217 free, run `npm run browser:check` for all eight browser suites. Stop any previous server first. The runner starts and stops its own server. Standard verification needs no PyTorch or external weights.
+Verification uses Node 22 and Python 3.12. With Python Playwright, system Chromium and ports 3000 and 3217 free, run `npm run browser:check` for all nine Chromium suites. Stop any previous server first. The runner starts and stops its own server. Standard verification needs no PyTorch or external weights.
 
 ## Evidence review
 

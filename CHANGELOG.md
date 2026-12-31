@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0-rc.1 · Reliability and custody
+
+- Added experimental row grouping, controlled OCR comparison and historical evidence context without increasing the reported recovered edge count.
+- Added selective prediction and CPU replay, simulated signed review packets, withdrawal, role expiry and authenticated database metadata. Back up private installations before schema 3 migration.
+- Replaced older Liberation and OCR packaging, removed unused QuickJS assets and expanded notices. [Engineering report](docs/phase6/ACCEPTANCE.md).
+
+## 0.9.0 · Engineering milestone
+
+Accepted the original Phase 5 candidate by fast-forward. No distributable release.
+
 ## 0.9.0-rc.1 · Phase 5 engineering review
 
 - Accepted v0.8.0 and clarified the Phase 4 positive denominator without changing reference labels.

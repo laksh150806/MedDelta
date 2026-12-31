@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the exact engineering revision used. AI-assisted research prototype with fictional examples and no independent clinical validation."
+title: "MedDelta — Longitudinal medication-document evidence research prototype"
+type: software
+authors:
+  - name: "MedDelta project"
+version: "0.10.0-rc.1"
+repository-code: "https://github.com/laksh150806/MedDelta"
+keywords:
+  - temporal reasoning
+  - evidence provenance
+  - selective prediction

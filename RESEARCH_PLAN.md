@@ -1,5 +1,9 @@
 # Research plan and reproducibility
 
+## Phase 6 · reliability and prospective evaluation
+
+[Design](research/phase6/PLAN.md) · [Measured findings](docs/phase6/MANUSCRIPT.md) · [Independent protocol](docs/phase6/PROTOCOL.md). Run `npm run phase6:check`. Shared vocabulary, reused developer examples and limited layout clusters preclude generalization claims. Calibration bins are experimental summaries. Obtain institutional determination, separate custody and consent before any participant work.
+
 ## Phase 5 · multi-document chains
 
 [Pre-inference design](research/phase5/PLAN.md) · [Manifest](research/phase5/manifest.json) · [Analysis and threats to validity](docs/phase5/PAPER.md) · [Reviewer simulation](docs/phase5/API.md). Run `npm run phase5:check`. Keep developer evaluation separate from independent authors and blinded adjudication. Preserve negative comparisons, one-bin calibration and the CPU training mismatch. Only synthetic simulation is authorized. Any new evaluation requires a new dataset version.

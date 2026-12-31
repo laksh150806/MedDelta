@@ -1,5 +1,9 @@
 # MedDelta architecture and repository audit
 
+## v0.10 evidence and custody
+
+[API changes](docs/phase6/READINESS.md) · [Trust boundaries](docs/phase6/SECURITY.md). Browser OCR can group existing tokens by geometry. The developer context endpoint rebuilds an earlier submission prefix for inspection only. Current graph decisions remain tied to current link IDs. SQLite schema 3 checks metadata integrity before projecting role-specific state. The signed offline research simulation is outside the service. No web endpoint exposes sealed reference labels.
+
 ## v0.9 local research platform
 
 The [architecture decision](docs/phase5/ARCHITECTURE.md) and [versioned API](docs/phase5/API.md) describe optional loopback processing, encrypted SQLite aggregates and revisions, append-only evidence sources, immutable run records and role projections. The original browser mode and older research artifacts remain separate.

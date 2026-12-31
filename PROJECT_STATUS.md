@@ -1,5 +1,9 @@
 # MedDelta project status
 
+## Phase 6 · engineering review
+
+Phase 5 fast-forwarded to main at 087a33a, tagged v0.9.0. The separate Phase 6 branch adds optional layout regrouping, source-linked explanations of withheld evidence, integrity protection for stored metadata and an offline simulation of sealed evaluation. [Results and remaining decisions](docs/phase6/ACCEPTANCE.md) · [Release gates](docs/phase6/READINESS.md). No independent performance data, institutional determination or project license. Earlier entries record historical states.
+
 ## Phase 5 · v0.9.0 engineering review
 
 Approved Phase 4 integrated on main at 10a20a8, tagged v0.8.0. The separate `phase-5-local-platform` branch adds optional local persistence, multi-document evidence queries, experiments and simulation roles. [Acceptance and open gates](docs/phase5/ACCEPTANCE.md) · [Benchmark findings](docs/phase5/PAPER.md) · [Operational limits](docs/phase5/SECURITY.md). No Phase 5 merge, public release, independent validation or Phase 6 work. Entries below are historical snapshots.
